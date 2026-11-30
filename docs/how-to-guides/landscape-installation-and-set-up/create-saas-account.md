@@ -78,7 +78,7 @@ You need to accept the pending registration from the web portal:
 
 1. Accept the pending computer using one of these methods:
 
-   **In the new web portal:**
+   **In the modern web portal:**
    - Click the **Pending** tile on the home page, or
    - Go to **Instances** > review pending instances > select your machine > click **Accept**
 
@@ -95,7 +95,7 @@ We recommend adding at least one secondary administrator to your Landscape accou
 
 1. Navigate to:
 
-    - New web portal: **Org. settings** > **Administrators** > **Invite administrator**
+    - Modern web portal: **Org. settings** > **Administrators** > **Invite administrator**
     - Classic web portal: **Administrators** > *Invite an administrator* section
 
 1. Complete the form, entering the name and email address of the person you want to invite

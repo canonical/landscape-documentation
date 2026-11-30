@@ -27,7 +27,7 @@ It's good practice to create and document a naming convention for access groups 
 
 ## Managing access groups
 
-### In the new web portal
+### In the modern web portal
 You can view, add, and delete access groups under **Org. settings** > **Access groups**. See how to [create access groups](/how-to-guides/web-portal/web-portal-24-04-or-later/manage-access-groups.md#create-access-groups), [add instances to access groups](/how-to-guides/web-portal/web-portal-24-04-or-later/manage-access-groups.md#add-instances-to-access-groups), and [associate roles with access groups](/how-to-guides/web-portal/web-portal-24-04-or-later/manage-access-groups.md#associate-roles-with-access-groups).
 
 ### In the classic web portal

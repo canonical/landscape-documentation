@@ -11,7 +11,7 @@ myst:
 
 ## Working with tags
 
-### In the new web portal
+### In the modern web portal
 You can assign tags from the **Instances** tab by selecting a list of instances and then selecting **Assign** > **Tags**. You can also add or remove tags from a single instance by navigating to its page and selecting **Edit**. 
 
 ### In the classic web portal
