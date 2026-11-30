@@ -1,13 +1,13 @@
 ---
 myst:
   html_meta:
-    description: "Learn to use Landscape's modern web portal (24.04+) with enhanced usability for managing instances, access groups, and system configurations."
+    description: "Learn to use Landscape's modern web portal with enhanced usability for managing instances, access groups, and system configurations."
 ---
 
 (how-to-guides-web-portal-web-portal-24-04-or-later-index)=
-# Web portal (24.04 or later)
+# Modern web portal
 
-The web portal (24.04 LTS or later) is Landscape's newer interface. For the older interface, see {ref}`how-to-guides-web-portal-classic-web-portal-index`.
+The modern web portal is Landscape's newer interface. In Landscape 24.04 LTS, it's an early-access interface that you can open by clicking **Try the new UI** in the header of the classic web portal. For the older interface, see {ref}`how-to-guides-web-portal-classic-web-portal-index`.
 
 ## Instance management
 

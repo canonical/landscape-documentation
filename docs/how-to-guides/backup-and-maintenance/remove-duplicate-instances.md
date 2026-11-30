@@ -15,7 +15,7 @@ This guide describes how to remove duplicate instances.
 
 If you have any duplicate client instances, you can manually remove them one-by-one in the web portal.
 
-### Web portal (24.04 LTS and later)
+### Modern web portal
 
 Duplicate instances will appear on the home page dashboard. To remove the duplicate, click the instances in the **Computer duplicates** tile, select your instance, and remove it from Landscape (**Remove**).
 

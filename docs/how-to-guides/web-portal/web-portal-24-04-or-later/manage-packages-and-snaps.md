@@ -1,7 +1,7 @@
 ---
 myst:
   html_meta:
-    description: "Install, upgrade, and remove packages and snaps, and hold snaps, for managed instances using Landscape's 24.04+ web portal."
+    description: "Install, upgrade, and remove packages and snaps, and hold snaps, for managed instances using Landscape's modern web portal."
 ---
 
 (how-to-web-portal-manage-snaps)=
