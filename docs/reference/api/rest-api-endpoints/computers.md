@@ -240,7 +240,6 @@ Example response:
   "total_memory": 1024,
   "total_swap": 1024,
   "reboot_required_flag": false,
-  "registered_at": "2024-07-10T22:22:16Z",
   "update_manager_prompt": "normal",
   "clone_id": null,
   "last_exchange_time": null,

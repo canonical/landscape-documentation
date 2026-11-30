@@ -26,7 +26,7 @@ All methods take a list of mandatory arguments which you need to pass every time
 
 The legacy API accepts two authentication methods:
 
-- **JWT**: JSON Web Token. The legacy API endpoint accepts either a token or a Landscape session JWT cookie.
+- **JWT**: JSON Web Token. The legacy API endpoint accepts a token in the `Authorization: Bearer` header.
 - **API Key and Secret**: The API Key and Secret method that requires signing requests.
 
 ### JWT

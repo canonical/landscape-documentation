@@ -16,7 +16,7 @@ The following table lists Landscape Server 24.04 LTS and older releases with sta
 ```{include} _includes/landscape-versions-table.md
 ```
 
-**LTS releases** are published every two years, typically in April of even years. Five point releases follow, typically in February and August. Recommended for production.
+**LTS releases** are published every two years, typically in April of even years. Point releases follow. Recommended for production.
 
 **Latest stable releases** are published every six months, typically in April and October. Support ends when the next release ships. Users must upgrade to maintain support.
 
