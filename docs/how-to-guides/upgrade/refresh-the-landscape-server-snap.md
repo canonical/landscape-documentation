@@ -67,7 +67,13 @@ After you release the hold, an automatic refresh to a revision with schema patch
     snap info landscape-server
     ```
 
-3. If the status is `blocked`, the refresh has completed and the snap has moved to the new revision, but the services stay down until you apply the pending schema patches:
+3. If the status is `okay`, the refresh succeeded and the new revision didn't require any schema changes.
+
+4. If the status is `blocked`, the refresh has completed and the snap has moved to the new revision, but the services stay down until you apply the pending schema patches.
+
+    ```{warning}
+    Applying schema patches isn't reversible. Back up the database before you apply them, following {ref}`how-to-backup-and-restore`; once the patches are applied you can't revert, so the backup is your only recovery point if the migration fails.
+    ```
 
     ```bash
     sudo snap run landscape-server.upgrade-schema
@@ -77,7 +83,15 @@ After you release the hold, an automatic refresh to a revision with schema patch
 
     After a successful migration, wait for the health check to run again (it runs once a minute), then confirm the status is `okay`. The services start again automatically as soon as the schema check passes.
 
-4. If the status is `error`, the running revision can't run against the current database. If the health message reports unknown patches, see {ref}`Diagnose an unsupported revert <snap-refresh-unsupported-revert>`; otherwise check the `health-check` logs.
+5. If the status is `error`, the running revision can't run against the current database. If the health message reports unknown patches, see {ref}`Diagnose an unsupported revert <snap-refresh-unsupported-revert>`; otherwise check the `health-check` logs.
+
+6. Confirm the snap moved to the new revision:
+
+    ```bash
+    snap list landscape-server
+    ```
+
+    The revision should have changed from the one you started on. If it hasn't, the refresh failed and rolled back; see {ref}`Diagnose a failed refresh <snap-refresh-failed-refresh>`.
 
 ```{note}
 While the status is `blocked`, the snap services can't stay running. Each service checks the schema before it starts and retries on a 15-second delay, so a service can briefly appear `active` between retries before going `inactive` again. A momentary `active` status doesn't mean the refresh succeeded. Rely on the health status.
@@ -93,12 +107,13 @@ sudo snap revert landscape-server
 
 The previous revision still matches the database schema, so the services start again. Once you apply the patches, the database has moved forward and a revert is unsupported.
 
+(snap-refresh-failed-refresh)=
 ## Diagnose a failed refresh
 
 Landscape Server doesn't support downgrades, so a refresh to a revision that doesn't know about patches already applied to the database fails and rolls back. The revision doesn't change and the services keep running. The failure is logged outside the snap's data directory so that the log survives the rollback:
 
 ```bash
-cat /var/snap/landscape-server/common/post-refresh.log
+sudo cat /var/snap/landscape-server/common/post-refresh.log
 ```
 
 The log records the revision the refresh tried to move to and the reason the refresh was rejected.
