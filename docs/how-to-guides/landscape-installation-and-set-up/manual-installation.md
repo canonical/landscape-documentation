@@ -330,7 +330,9 @@ If you're using a custom certificate authority for your SSL certificate, then yo
     </Directory>
 
     Alias /offline /opt/canonical/landscape/canonical/landscape/offline
-    Alias /static /opt/canonical/landscape/canonical/static
+    # Serve /static on port 80. This path must match the installed static
+    # directory, or /static requests return 404 here.
+    Alias /static /opt/canonical/landscape/canonical/landscape/static
     Alias /repository /var/lib/landscape/landscape-repository
 
 
