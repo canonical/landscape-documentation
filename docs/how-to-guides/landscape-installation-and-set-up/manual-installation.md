@@ -43,13 +43,13 @@ Run one of the following commands to install the database software.
 For an Ubuntu 22.04 ("jammy") database server:
 
 ```bash
-sudo apt install postgresql=14+238 postgresql-14-debversion=1.1.1-5 postgresql-plpython3-14=14.24-0ubuntu0.22.04.1 postgresql-contrib=14+238
+sudo apt install postgresql postgresql-14-debversion postgresql-plpython3-14 postgresql-contrib
 ```
 
 For an Ubuntu 24.04 ("noble") database server:
 
 ```bash
-sudo apt install postgresql=16+257build1.1 postgresql-16-debversion=1.1.2-3build2 postgresql-plpython3-16=16.15-0ubuntu0.24.04.1 postgresql-contrib=16+257build1.1
+sudo apt install postgresql postgresql-16-debversion postgresql-plpython3-16 postgresql-contrib
 ```
 
 ### Create a superuser Landscape can use
@@ -158,16 +158,10 @@ sudo add-apt-repository <LANDSCAPE_PPA>
 
 ### Install the server package
 
-On an Ubuntu 22.04 ("jammy") application server, install Landscape and RabbitMQ:
+On an Ubuntu 22.04 or 24.04 application server, install Landscape and RabbitMQ:
 
 ```bash
-sudo apt-get install landscape-server=24.04.15-0landscape0 rabbitmq-server=3.9.27-0ubuntu0.6 apache2=2.4.52-1ubuntu4.28
-```
-
-On an Ubuntu 24.04 ("noble") application server:
-
-```bash
-sudo apt-get install landscape-server=24.04.15-0landscape0 rabbitmq-server=3.12.1-1ubuntu1.7 apache2=2.4.58-1ubuntu8.20
+sudo apt-get install landscape-server rabbitmq-server apache2
 ```
 
 ### (If needed) Install the (legacy) license file
