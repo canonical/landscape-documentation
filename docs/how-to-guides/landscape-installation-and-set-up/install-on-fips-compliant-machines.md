@@ -15,7 +15,7 @@ Use the {ref}`Quickstart <how-to-quickstart-installation>` or {ref}`Manual <how-
 
 - **Use Ubuntu 22.04 LTS**
 - **Run `pro enable fips-updates`, then reboot**
-- **Install Landscape Server (24.04 LTS or 26.04 LTS)**
+- **Install Landscape 24.04 LTS**
 - **Use `apt` packages instead of `snap` packages**
   - Snap packages can only be used if they are installed on top of a FIPS-compliant core (e.g. `core22` from the `fips-updates/stable` channel)
 - **Use external authentication instead of username/password**
@@ -42,5 +42,5 @@ If you're {ref}`configuring Postfix for emails <how-to-configure-postfix>`, add 
 Outside of Landscape, there are additional steps you may need when setting up your full FIPS-compliant deployment. See the following related topics:
 
 - [Ubuntu Security | FIPS for Ubuntu](https://ubuntu.com/security/fips)
-- [Ubuntu Security | FIPS for Ubuntu 22.04](https://ubuntu.com/security/certifications/docs/2204/fips)
+- [Ubuntu Security | FIPS for Ubuntu 22.04](https://documentation.ubuntu.com/security/compliance/fips/fips-overview/#ubuntu-22-04-lts-jammy-jellyfish)
 - [Ubuntu Pro | How to manage FIPS](https://documentation.ubuntu.com/pro/pro-client/enable_fips/)

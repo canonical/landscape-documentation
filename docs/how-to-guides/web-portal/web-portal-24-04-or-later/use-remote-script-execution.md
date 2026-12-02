@@ -22,7 +22,7 @@ Before you can execute scripts from Landscape Server, you must have {ref}`remote
 To add a new script:
 
 1. Go to **Scripts** from the sidebar > **Add script**
-1. Copy your script into the editor or populate it from a file
+1. Copy your script into the editor
 1. Complete the other portions of a form, including a title for the script, access group, and optional attachments, then **Add script**
 
 You can run, duplicate, edit, or remove a script using the action icons for that script.

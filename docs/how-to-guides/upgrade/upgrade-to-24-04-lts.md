@@ -61,7 +61,7 @@ To configure Windows Subsystem for Linux (WSL), you should also complete the ste
 
 ## Manual installations
 
-If you're upgrading a Landscape Server instance that was manually installed (instead of Quickstart), you also need to complete the following steps. These changes are needed to access the new web portal introduced in Landscape 24.04 LTS.
+If you're upgrading a Landscape Server instance that was manually installed (instead of Quickstart), you also need to complete the following steps. These changes are needed to access the modern web portal introduced in Landscape 24.04 LTS.
 
 - In your `service.conf` file, add an entry for `secret-token` in the `[landscape]` section and set it as a random string. You can set any string you want, but it should be reasonably long. You can use `openssl` to create a random string. For example, `openssl rand -base64 128 | tr -d '\n'`.
 - Update your Apache vhost if it wasn't already auto-upgraded

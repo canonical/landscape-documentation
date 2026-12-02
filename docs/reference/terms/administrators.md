@@ -13,7 +13,7 @@ If you're running self-hosted Landscape, the first user you create automatically
 
 ## Managing administrators
 
-### In the new web portal
+### In the modern web portal
 You can manage administrators under **Org. settings** > **Administrators**. From this view you can add, remove, and invite administrators. You can also grant or revoke {ref}`roles <reference-terms-roles>` for each administrator. 
 
 ### In the classic web portal

@@ -1,7 +1,7 @@
 ---
 myst:
   html_meta:
-    description: "View, search, and manage instances in Landscape's 24.04+ portal. Learn to view instance details and perform bulk operations."
+    description: "View, search, and manage instances in Landscape's modern web portal. Learn to view instance details and perform bulk operations."
 ---
 
 (how-to-web-portal-manage-instances)=
@@ -16,7 +16,6 @@ Go to **Instances** from the sidebar to view your instances. The default view di
 - Instance hostname or title
 - Status (online/offline, alerts, reboot required, etc.)
 - Operating system and version
-- Tags
 
 You can also use the search bar to find specific client instances.
 
@@ -51,10 +50,8 @@ From the specific instance's page, click into any of the tabs to view informatio
 
 To view detailed information about a specific instance, click on the instance name to open its **Info** page. That page displays information such as:
 
-- Status
 - Last ping time
 - Access group
-- Registration details
 
 ## Perform actions on multiple instances
 

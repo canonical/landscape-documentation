@@ -58,7 +58,7 @@ Once Landscape Client receives the `execute-script` message, it executes the fol
 
 1. Save the message to the message store.
 1. Passes the message to the script execution manager plugin.
-1. Create a temporary file via `tempfile.mkstemp`. The directory location defaults to `/tmp/`. In Landscape Client 25.04+6542 and later, you can change it with the `script_tempdir` configuration option.
+1. Create a temporary file via `tempfile.mkstemp`. The directory location defaults to `/tmp/`.
     1. File permissions are set to `700`.
     1. If you're not using the Landscape Client snap, the specified user is given ownership.
 1. Set up environment variables:

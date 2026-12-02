@@ -15,7 +15,7 @@ You must have a Windows host machine registered with Landscape before making any
 
 ## Create and register new WSL instances in the Landscape web portal
 
-### Web portal (24.04 LTS and later)
+### Modern web portal
 
 1. Go to **Instances** > Open the Windows host machine > **Instances** tab > **Install new instance**
 1. Select the Ubuntu image under **Instance type**

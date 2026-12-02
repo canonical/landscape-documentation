@@ -40,7 +40,7 @@ For example, the following request queries computers that are tagged with 'serve
 curl -sk -X GET "https://localhost/api/v2/packages?query=tag:server&search=python&limit=2" -H "Authorization: Bearer $JWT"
 ```
 
-The handler returns a JSON serialized list of packages, with the list of computer IDs on which they are available, installed, or upgradable:
+The handler returns a JSON serialized list of packages, with the lists of computer IDs on which they are available, installed, available as upgrades, or held:
 
 ```json
 {
@@ -49,54 +49,26 @@ The handler returns a JSON serialized list of packages, with the list of compute
     "previous": null,
     "results": [
         {
-            "computers": [
-                {
-                    "available_version": "2.5.1-1ubuntu2",
-                    "current_version": "2.5.1-1ubuntu2",
-                    "id": 1,
-                    "status": "installed"
-                },
-                {
-                    "available_version": "2.5.1-1ubuntu2",
-                    "current_version": "2.5.1-1ubuntu2",
-                    "id": 2,
-                    "status": "installed"
-                },
-                {
-                    "available_version": "2.5.1-1ubuntu2",
-                    "current_version": "2.5.1-1ubuntu2",
-                    "id": 3,
-                    "status": "installed"
-                }
-            ],
-            "id": 1143,
             "name": "python",
-            "summary": "An interactive high-level object-oriented language (default version)"
+            "version": "2.5.1-1ubuntu2",
+            "summary": "An interactive high-level object-oriented language (default version)",
+            "computers": {
+                "available": [],
+                "installed": [1, 2, 3],
+                "upgrades": [],
+                "held": []
+            }
         },
         {
-            "computers": [
-                {
-                    "available_version": "0.1.9-2ubuntu1",
-                    "current_version": null,
-                    "id": 1,
-                    "status": "available"
-                },
-                {
-                    "available_version": "0.1.9-2ubuntu1",
-                    "current_version": null,
-                    "id": 2,
-                    "status": "available"
-                },
-                {
-                    "available_version": "0.1.9-2ubuntu1",
-                    "current_version": null,
-                    "id": 3,
-                    "status": "available"
-                }
-            ],
-            "id": 411,
             "name": "python-2play",
-            "summary": "peer-to-peer network game engine"
+            "version": "0.1.9-2ubuntu1",
+            "summary": "peer-to-peer network game engine",
+            "computers": {
+                "available": [1, 2, 3],
+                "installed": [],
+                "upgrades": [],
+                "held": []
+            }
         }
     ]
 }

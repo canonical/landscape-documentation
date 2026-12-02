@@ -17,7 +17,7 @@ You can apply security updates directly from the Landscape web portal, but the p
 
 You can also create an {ref}`reference-terms-upgrade-profile` to schedule security updates.
 
-### Web portal (24.04 LTS and later)
+### Modern web portal
 
 There are two options to view the instances that have security upgrades available:
 

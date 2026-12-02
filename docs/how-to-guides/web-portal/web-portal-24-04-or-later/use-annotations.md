@@ -1,7 +1,7 @@
 ---
 myst:
   html_meta:
-    description: "Use annotations in Landscape's 24.04+ portal to send custom metadata from clients, enabling device monitoring, grouping, and search."
+    description: "Use annotations in Landscape's modern web portal to send custom metadata from clients, enabling device monitoring, grouping, and search."
 ---
 
 (how-to-web-portal-use-annotations)=
@@ -31,7 +31,7 @@ Annotations for the Landscape Client deb are stored in the following directory:
 
 Inside the annotation folder, create a file. The file name should be the annotation key and the contents should be the annotation value(s).
 
-Any annotations created in this folder will automatically be sent to the Landscape server and are visible in the web portal: **Computers** (**Instances**) > Select computer > **Info** tab.
+Any annotations created in this folder will automatically be sent to the Landscape server and are visible in the web portal: **Instances** > Select instance > **Info** tab.
 
 Note that annotations and searching for keys and values are case-sensitive. Annotation search is a basic text search that doesn't consider word boundaries. For example, using the keys "attached" and "unattached" would be problematic because searching for "attached" will also return results labeled as "unattached".
 

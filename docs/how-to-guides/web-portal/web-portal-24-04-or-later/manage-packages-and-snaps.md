@@ -1,7 +1,7 @@
 ---
 myst:
   html_meta:
-    description: "Install, upgrade, remove, and hold packages and snaps for managed instances using Landscape's 24.04+ web portal."
+    description: "Install, upgrade, and remove packages and snaps, and hold snaps, for managed instances using Landscape's modern web portal."
 ---
 
 (how-to-web-portal-manage-snaps)=
@@ -19,13 +19,11 @@ This tab displays a list of installed packages, including the name, status, and 
 
 You can also search for specific packages using the search bar.
 
-### Manage packages: Install, hold, upgrade, and more
+### Manage packages: Install, upgrade, and more
 
 You can perform different actions with packages from an instance's **Packages** tab, either in bulk or on a single package. From the **Packages** tab, you can:
 
 - Install/uninstall
-- Hold/unhold
-   - "Holding" a package prevents the package from upgrading in the background. It’ll stay locked to that version until you remove the hold, but you can still manually upgrade the package.
 - Upgrade/Downgrade
    - You can only downgrade an individual package, not multiple packages at once.
 

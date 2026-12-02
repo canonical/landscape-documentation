@@ -165,14 +165,12 @@ Retrieves a list of repository profiles.
 
 Optional parameters:
 
-- `limit`: The maximum number of results returned. Defaults to 1000.
-- `offset`: The number of items to skip before starting to collect the result set.
 - `search`: Profile names to search for.
 
 Example request:
 
 ```bash
-curl -X GET "https://landscape.canonical.com/api/v2/repositoryprofiles?limit=2&search=noble" -H "Authorization: Bearer $JWT"
+curl -X GET "https://landscape.canonical.com/api/v2/repositoryprofiles?search=noble" -H "Authorization: Bearer $JWT"
 ```
 
 Example response:
@@ -228,7 +226,7 @@ Example response:
       "pending_count": 1
     }
   ],
-  "next": "/api/v2/repositoryprofiles?limit=2&search=noble&offset=2",
+  "next": null,
   "previous": null
 }
 ```

@@ -35,7 +35,7 @@ You can remotely shut down a list of one or more WSL instances via the legacy AP
 
 You can set a specific WSL instance as the default child computer. This will be the default instance you log into if you run `wsl` in PowerShell from the Windows host. You can set your default child computer in the Landscape web portal or via the API.
 
-### Web portal (24.04 LTS and later)
+### Modern web portal
 
 1. Go to **Instances** > Open the Windows host machine > **Instances** tab
 1. Click the pin icon (**Set default instance**) next to the WSL instance you want to set as default, then click **Set default**
@@ -74,7 +74,7 @@ If you're logging into your default child computer, you only need to run `wsl` i
 
 You can delete, or uninstall, any WSL instances from the Landscape web portal or via the API.
 
-### Web portal (24.04 LTS and later)
+### Modern web portal
 
 1. Go to **Instances** > Open the Windows host machine > **Instances** tab
 1. Click the delete icon (**Delete instance**) next to the WSL instance you want to delete, then click **Delete**
