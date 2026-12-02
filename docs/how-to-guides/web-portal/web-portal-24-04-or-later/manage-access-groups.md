@@ -29,9 +29,8 @@ When a new access group is first created, its administrators are those who have 
 To delete an existing access group:
 
 1. Click **Org. settings** > **Access groups** from the sidebar
-2. Click the name of the access group you want to edit
-3. Click the trash can icon in the row of the access group you want to delete. You will be asked to confirm this operation.
-4. Click **Delete** to confirm deleting the group
+2. Click the trash can icon in the row of the access group you want to delete. You will be asked to confirm this operation.
+3. Click **Delete** to confirm deleting the group
 
 When you delete an access group, its resources move to its parent access group.
 

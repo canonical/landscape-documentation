@@ -19,7 +19,7 @@ These guides describe how to manage additional administrators and roles.
 
 You can make someone an administrator by sending them an invitation via email. To invite an administrator:
 
-1. Click **Org. Settings** > **Administrators** from the side bar
+1. Click **Org. settings** > **Administrators** from the side bar
 2. Click **Invite administrator**
 3. Enter the requested information
 4. Click **Send invite**
@@ -36,7 +36,7 @@ Landscape SaaS accounts have a default limit of 5 administrators. Pending admini
 
 To remove an administrator from Landscape:
 
-1. Click **Org. Settings** > **Administrators** from the side bar
+1. Click **Org. settings** > **Administrators** from the side bar
 2. Click the name of the administrator you want to remove
 3. Click **Remove**
 
@@ -46,7 +46,7 @@ The administrator will be permanently removed from Landscape. Although this oper
 
 To add a new role:
 
-1. Click **Org. Settings** > **Roles** from the side bar
+1. Click **Org. settings** > **Roles** from the side bar
 2. Click **Add role**
 3. Complete the requested information for the role
 4. Click **Add**
