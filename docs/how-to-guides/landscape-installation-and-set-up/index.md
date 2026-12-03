@@ -65,7 +65,7 @@ Install in an airgapped environment <install-landscape-in-an-air-gapped-or-offli
 
 ### Interim Deployments
 
-Install Landscape Server for production use as a snap (interim releases only)
+Install Landscape Server as a snap (interim releases only)
 
 ```{toctree}
 :titlesonly:
