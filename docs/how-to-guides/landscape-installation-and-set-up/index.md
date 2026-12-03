@@ -34,6 +34,7 @@ Quickstart installation <quickstart-installation>
 SaaS account <create-saas-account>
 ```
 
+(production-deployments)=
 ### Production deployments
 
 Install Landscape Server for production use with manual configuration or Juju-managed deployments.
@@ -42,7 +43,7 @@ Install Landscape Server for production use with manual configuration or Juju-ma
 :titlesonly:
 :maxdepth: 1
 
-Manual installation <manual-installation>
+Manual installation (deb)<manual-installation>
 Juju installation <juju-installation>
 Juju HA installation <juju-ha-installation>
 Install in a LXD container <install-in-a-lxd-container>
@@ -60,6 +61,17 @@ Deploy Landscape in environments with specific compliance or connectivity requir
 Install on FIPS-compliant machines <install-on-fips-compliant-machines>
 Install in a DISA STIG compliant environment <disa-stig>
 Install in an airgapped environment <install-landscape-in-an-air-gapped-or-offline-environment>
+```
+
+### Interim Deployments
+
+Install Landscape Server as a snap (interim releases only)
+
+```{toctree}
+:titlesonly:
+:maxdepth: 1
+
+Manual installation (snap) <snap-installation>
 ```
 
 ## Landscape Client

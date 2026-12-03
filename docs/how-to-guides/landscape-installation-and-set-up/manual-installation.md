@@ -12,7 +12,7 @@ This is the production deployment recommendation for Landscape Server when Juju 
 For a manual installation of Landscape 24.04 LTS or 26.04 LTS:
 
 - **Database server**: Runs Ubuntu 22.04 LTS ("jammy") or Ubuntu 24.04 ("noble"), with the versions of PostgreSQL that are in the Ubuntu archives for Jammy and Noble. Jammy uses PostgreSQL 14 and Noble uses PostgreSQL 16. Landscape 26.04 LTS also runs on Ubuntu 26.04 ("resolute"), which uses PostgreSQL 18.
-- **Application server**: Runs Ubuntu 22.04 LTS ("jammy") or Ubuntu 24.04 ("noble") and hosts the Landscape services. Landscape 26.04 also runs Ubuntu 26.04 LTS ("resolute").
+- **Application server**: Runs Ubuntu 22.04 LTS ("jammy") or Ubuntu 24.04 ("noble") and hosts the Landscape services. The application server can also run Ubuntu 26.04 ("resolute"), but not together with RabbitMQ: resolute ships RabbitMQ 4.x, which Landscape doesn't support. If the application server runs resolute, RabbitMQ must run on a separate machine with Ubuntu 22.04 LTS or Ubuntu 24.04 LTS.
 
 You'll also need {ref}`certain PostgreSQL extensions <how-to-header-install-postgresql>` to setup Landscape. If you're using a managed PostgreSQL solution, check with your provider to make sure these extensions are available.
 
@@ -36,101 +36,9 @@ What you'll need:
 After having installed the basic server profile of Ubuntu Server, you need to install the PostgreSQL database and configure it for use by Landscape.
 
 (how-to-header-install-postgresql)=
-### Install PostgreSQL and required libraries
-
-Run one of the following commands to install the database software.
-
-For an Ubuntu 22.04 ("jammy") database server:
-
-```bash
-sudo apt install postgresql postgresql-14-debversion postgresql-plpython3-14 postgresql-contrib
+```{include} /reuse/manual-install-postgresql.md
 ```
 
-For an Ubuntu 24.04 ("noble") database server:
-
-```bash
-sudo apt install postgresql postgresql-16-debversion postgresql-plpython3-16 postgresql-contrib
-```
-
-For an Ubuntu 26.04 ("resolute") database server:
-
-```bash
-sudo apt install postgresql postgresql-18-debversion postgresql-plpython3-18
-```
-
-```{note}
-Starting with PostgreSQL 18 (the version packaged for Ubuntu 26.04 LTS "Resolute"), there's no separate `postgresql-contrib` package. Its extensions are now bundled directly into the `postgresql-<version>` package, so no extra package is required. This doesn't apply to earlier PostgreSQL versions, even if installed on Resolute.
-```
-
-### Create a superuser Landscape can use
-
-Landscape needs a database superuser in order to create the lower privilege users it needs to perform routine tasks and access the data, as well as alter the database schema whenever needed:
-
-```bash
-sudo -u postgres createuser --createdb --createrole --superuser --pwprompt landscape_superuser
-```
-
-You should use a strong password.
-
-```{note}
-**Warning!** Don't use an `@` symbol in the password.
-```
-
-If this database is going be shared with other services, it's recommended that another cluster is created instead for those services (or for Landscape). Refer to the PostgreSQL documentation for guidance.
-
-### Configure PostgreSQL
-
-Now allow the application server to access this database server. Landscape uses several users for this access, so you'll need to allow them all. Edit the `/etc/postgresql/<VERSION>/main/pg_hba.conf` file (where `<VERSION>` is the installed version of PostgreSQL for example `/etc/postgresql/12/...`) and add the following to the end:
-
-```text
-host all landscape,landscape_maintenance,landscape_superuser <IP-OF-APP> md5
-```
-
-Replace `<IP-OF-APP>` with the IP address of the application server, followed by `/32`. Alternatively, you can specify the network address using the CIDR notation. Some examples of valid values:
-
-- `192.168.122.199/32`: the IP address of the APP server
-- `192.168.122.0/24`: a network address
-
-Now come changes to the main PostgreSQL configuration file. Edit `/etc/postgresql/<VERSION>/main/postgresql.conf` and:
-
-- Find the `listen_addresses` parameter, which is probably commented, and change it to:
-
-    ```ini
-    listen_addresses = '*'
-    ```
-
-- Set `max_prepared_transactions` to the same value as `max_connections`. For example:
-
-    ```ini
-    max_connections = 400
-    ...
-    max_prepared_transactions = 400
-    ```
-
-Finally, restart the database service:
-
-```bash
-sudo systemctl restart postgresql
-```
-
-### Tune PostgreSQL
-
-It's strongly recommended to fine tune this PostgreSQL installation according to the hardware of the server. Keeping the default settings (especially of `max_connections`) is known to be problematic. For more information, visit [PostgreSQL's guide on tuning your PostgreSQL server](https://wiki.postgresql.org/wiki/Tuning_Your_PostgreSQL_Server).
-
-#### Landscape-specific tips for tuning PostgreSQL
-
-The following parameters at a minimum should be touched:
-
-- [`shared_buffers`](http://www.postgresql.org/docs/current/runtime-config-resource.html#GUC-SHARED-BUFFERS)
-- [`effective_cache_size`](https://www.postgresql.org/docs/current/runtime-config-query.html#GUC-EFFECTIVE-CACHE-SIZE)
-- [`wal_buffers`](http://www.postgresql.org/docs/current/runtime-config-wal.html#GUC-WAL-BUFFERS)
-- [`max_connections`](https://www.postgresql.org/docs/15/runtime-config-connection.html#GUC-MAX-CONNECTIONS)
-
-A good starting value for `max_connections` is 400, even on modest hardware. As your needs grow, this number should be adjusted and re-evaluated carefully. It may be helpful to use a tuning tool like [pgtune](https://pgtune.leopard.in.ua/).
-
-When you adjust `max_connections`, you're likely to overrun shared memory allowed by the kernel (per process) and may need to increase the [`SHMMAX`](https://www.postgresql.org/docs/current/kernel-resources.html#SYSVIPC) parameter.
-
-If the tuning changed the value of `max_connections`, make sure you also change `max_prepared_transactions` to the same value.
 
 ## Install the application server
 
@@ -202,30 +110,7 @@ The following steps configure a local RabbitMQ server on Ubuntu 22.04 or 24.04.
 
 If your application server runs Ubuntu 26.04 LTS, skip this section and set up RabbitMQ on a separate Ubuntu 22.04 LTS or Ubuntu 24.04 LTS machine instead. For details, see {ref}`how-to-configure-remote-rabbitmq`.
 
-```{note}
-You may want to change the default timeout of 30 minutes in RabbitMQ. See {ref}`how-to-configure-rabbitmq`.
-```
-
-Run the following commands, replacing `<PASSWORD>` with a password of your choice. You'll need it for later.
-
-```bash
-sudo rabbitmqctl add_user landscape <PASSWORD>
-sudo rabbitmqctl add_vhost landscape
-sudo rabbitmqctl set_permissions -p landscape landscape ".*" ".*" ".*"
-sudo rabbitmqctl add_vhost landscape-hostagent
-sudo rabbitmqctl set_permissions -p landscape-hostagent landscape ".*" ".*" ".*"
-```
-
-To make RabbitMQ listen only on the loopback interface (127.0.0.1), edit the file `/etc/rabbitmq/rabbitmq-env.conf` with the following content:
-
-```ini
-NODE_IP_ADDRESS=127.0.0.1
-```
-
-Then restart RabbitMQ:
-
-```bash
-sudo systemctl restart rabbitmq-server
+```{include} /reuse/manual-install-rabbitmq.md
 ```
 
 ### Configure database and broker access
@@ -256,6 +141,10 @@ If you want the services to allow only certain interfaces, you can set `allowed_
 ```ini
 allowed_interfaces = localhost 127.0.0.1 ::1
 ```
+
+Section `[global]` (Landscape 24.04 LTS) or `[system]` (Landscape 26.04 LTS):
+
+- Add an entry for `root-url` (Landscape 24.04 LTS) or `root_url` (Landscape 26.04 LTS) and set it to the URL you wish to access Landscape at. For example, `https://landscape.example.com/`.
 
 ### Run the Landscape setup script
 
@@ -483,6 +372,7 @@ If you're using a custom certificate authority for your SSL certificate, then yo
 
     RewriteEngine On
 
+    RewriteRule ^/favicon\.svg$ /static/dashboard/favicon.svg [L]
     RewriteRule ^/.*\+\+.* / [F]
     RewriteRule ^/r/([^/]+)/(.*) /$2
 
@@ -501,6 +391,10 @@ If you're using a custom certificate authority for your SSL certificate, then yo
     RewriteRule ^/(new_dashboard.*) http://localhost:8080/$1 [P,L]
     RewriteRule ^/(portal.*) http://localhost:8080/$1 [P,L]
     RewriteRule ^/(assets.*) http://localhost:8080/$1 [P,L]
+
+    # Landscape Debarchive
+    RewriteRule ^/debarchive$ /debarchive/ [R=permanent]
+    RewriteRule ^/debarchive/(.*) http://localhost:8100/$1 [P,L]
 
     RewriteCond %{REQUEST_URI} !^/robots.txt$
     RewriteCond %{REQUEST_URI} !^/favicon.ico$
@@ -594,6 +488,36 @@ Use `lsctl`:
 sudo lsctl restart
 ```
 
+### Create the additional service databases
+
+**Select your Landscape Server version:**
+
+`````{tab-set}
+
+````{tab-item} Landscape Server 26.04 LTS and later
+
+#### Create the task handler database
+
+The task handler requires its own database. On the database server, create the database and grant the `landscape` user access to it:
+
+```{include} /reuse/task-handler-create-database.md
+```
+
+#### Create the Debarchive database
+
+```{include} /reuse/manual-install-debarchive-database.md
+```
+
+````
+
+````{tab-item} Landscape Server 25.10 and earlier
+
+These database setup steps apply to Landscape 26.04 LTS and later only. Continue to the next section.
+
+````
+
+`````
+
 ### Install additional services
 
 **Select your Landscape Server version:**
@@ -610,12 +534,7 @@ Install the `landscape-task-handler` snap on the same machine as your Landscape 
 sudo snap install landscape-task-handler
 ```
 
-On the **database server**, create the task handler's own database and grant the `landscape` user access to it.
-
-```{include} /reuse/task-handler-create-database.md
-```
-
-On the **application server**, configure the snap with the connection details for the task handler database.
+On the **application server**, configure the snap with the connection details for the task handler database you created on the database server.
 
 ```bash
 sudo snap set landscape-task-handler \
@@ -629,7 +548,7 @@ sudo snap set landscape-task-handler \
   landscape.task-handler.server.host=localhost
 ```
 
-Replace `<DB-HOST>` with the IP address or hostname of the PostgreSQL server, `<DB-PORT>` with the port, and `<DB-PASSWORD>` with the database password you selected for the `landscape` database user.
+Replace `<DB-HOST>` with the IP address or hostname of the PostgreSQL server, `<DB-PORT>` with the port, and `<DB-PASSWORD>` with the database password of the `landscape` database user.
 
 ```{seealso}
 This example uses `ssl=disable` for simplicity. If your PostgreSQL connection requires SSL, see {ref}`task-handler-ssl-tls`.
@@ -685,7 +604,58 @@ sudo snap logs landscape-outbox -n 50
 
 #### Install the Debarchive snap
 
-The `landscape-debarchive` snap is required for repository management from Landscape 26.04 LTS onwards. Follow the instructions in the {ref}`dedicated guide <how-to-debarchive-repository-management>`.
+The `landscape-debarchive` snap is required for repository management from Landscape 26.04 LTS onwards. Install it on the application server:
+
+```bash
+sudo snap install landscape-debarchive
+```
+
+The Debarchive service uses the database and user you created earlier on the database server. Its schema is applied automatically on first successful connection.
+
+On the **application server**, configure the snap with the database name, user, and password you created on the database server. Replace `<PASSWORD>` with the password you set for `landscape_debarchive`:
+
+```bash
+sudo snap set landscape-debarchive \
+    deb.archive.database.name=landscape-standalone-debarchive \
+    deb.archive.database.user=landscape_debarchive \
+    deb.archive.database.password=<PASSWORD>
+```
+
+The snap reads the remaining database connection details and secrets from `/etc/landscape/service.conf` on the application server.
+
+```{note}
+The snap also supports SSL connections to the database. If your PostgreSQL server requires SSL, set `deb.archive.database.ssl` to the appropriate SSL mode and set the `deb.archive.database.ssl-cert`, `deb.archive.database.ssl-key`, and `deb.archive.database.ssl-root-cert` settings as needed. See the {ref}`dedicated guide <how-to-debarchive-repository-management>` for details.
+```
+
+Restart the service and confirm it is running:
+
+```bash
+sudo snap restart landscape-debarchive
+sudo snap services landscape-debarchive
+```
+
+The output should show the `debarchive` service as **active**:
+
+```text
+Service                              Startup  Current  Notes
+landscape-debarchive.debarchive      enabled  active   -
+```
+
+To view Debarchive logs, run:
+
+```bash
+sudo snap logs landscape-debarchive -n 50
+```
+
+The Apache virtual host from the Configure web server step already proxies `/debarchive` to the Debarchive service. If you modified an existing or custom virtual host instead, add the `/debarchive` rewrite rules as described in the {ref}`dedicated guide <how-to-debarchive-repository-management>`.
+
+To confirm Debarchive is reachable through the proxy, replace `$LANDSCAPE_FQDN` with the FQDN of your Landscape Server and run:
+
+```bash
+curl -sk -o /dev/null -w "%{http_code}" "https://$LANDSCAPE_FQDN/debarchive/v1/mirrors"
+```
+
+A response of `401` (unauthorized) confirms the Debarchive service is reachable through the reverse proxy.
 
 ````
 
@@ -697,16 +667,5 @@ These service installation steps apply to Landscape 26.04 LTS and later only. Co
 
 `````
 
-### Create the first user
-
-The first user that's created in Landscape automatically becomes the administrator of the "standalone" account. To create your first user, go to `https://<SERVER_NAME>` and complete the requested information.
-
-### Configure the first client
-
-Install and configure Landscape Client using the dedicated guides: {ref}`how-to-install-landscape-client` and {ref}`how-to-configure-landscape-client`.
-
-If your self-hosted Landscape server uses a self-signed or custom CA certificate, see {ref}`howto-heading-register-client-self-signed-certificate`.
-
-### (Optional) Add an email alias
-
-You can configure Postfix to handle Landscape Server email notifications and alerts. To ensure that important system emails get attention, you can also add an alias for Landscape on your local environment. For details, see {ref}`how-to-configure-postfix`.
+```{include} /reuse/manual-install-post-setup.md
+```
