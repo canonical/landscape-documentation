@@ -1,11 +1,11 @@
 ---
 myst:
   html_meta:
-    description: "Install Landscape Server manually, as a Snap, with separate database and application servers. Complete guide for production deployments with PostgreSQL and Ubuntu Pro. Currently only supported for Landscape Server 26.10+ (interim only)."
+    description: "Install Landscape Server manually, as a snap, with separate database and application servers. Complete guide for production deployments with PostgreSQL and Ubuntu Pro. Currently only supported for Landscape Server 26.10+ (interim only)."
 ---
 
 (how-to-snap-installation)=
-# How to install Landscape manually as a Snap
+# How to install Landscape manually as a snap
 
 ```{warning}
 Currently, installing Landscape as a snap is only supported for interim releases (Landscape Server 26.10+). If you are doing a production deployment, we recommend using an {ref}`LTS supported installation method <production-deployments>` instead.
