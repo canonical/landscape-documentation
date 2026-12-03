@@ -11,6 +11,8 @@ myst:
 Currently, installing Landscape as a snap is only supported for interim releases (Landscape Server 26.10+). If you are doing a production deployment, we recommend using an {ref}`LTS supported installation method <production-deployments>` instead.
 ```
 
+This guide shows you how to install Landscape Server as a snap. The snap is strictly confined, which means it runs in an isolated, containerized environment. You can read more about snap confinement and its benefits in the [snap documentation](https://snapcraft.io/docs/explanation/security/snap-confinement/). You can use this guide to evaluate this installation method, although we recommend exploring it in a test environment.
+
 A snapped installation of Landscape Server provides an isolated environment for the Landscape services to operate. Landscape Server is a strictly-confined snap, which means it only requires minimal access to the underlying host.
 
 At a minimum, you need two machines: the database server and application server.
