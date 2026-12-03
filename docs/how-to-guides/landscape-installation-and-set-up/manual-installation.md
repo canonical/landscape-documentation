@@ -14,8 +14,6 @@ For a manual installation of Landscape 24.04 LTS or 26.04 LTS:
 - **Database server**: Runs Ubuntu 22.04 LTS ("jammy") or Ubuntu 24.04 ("noble"), with the versions of PostgreSQL that are in the Ubuntu archives for Jammy and Noble. Jammy uses PostgreSQL 14 and Noble uses PostgreSQL 16. Landscape 26.04 LTS also runs on Ubuntu 26.04 ("resolute"), which uses PostgreSQL 18.
 - **Application server**: Runs Ubuntu 22.04 LTS ("jammy") or Ubuntu 24.04 ("noble") and hosts the Landscape services. The application server can also run Ubuntu 26.04 ("resolute"), but not together with RabbitMQ: resolute ships RabbitMQ 4.x, which Landscape doesn't support. If the application server runs resolute, RabbitMQ must run on a separate machine with Ubuntu 22.04 LTS or Ubuntu 24.04 LTS.
 
-For a manual installation of Landscape 26.10+, consider going with a {ref}`snapped installation <how-to-snap-installation>`.
-
 You'll also need {ref}`certain PostgreSQL extensions <how-to-header-install-postgresql>` to setup Landscape. If you're using a managed PostgreSQL solution, check with your provider to make sure these extensions are available.
 
 Note that manually setting up a Landscape Server Debian package deployment is a long process with many configuration steps.
