@@ -8,7 +8,7 @@ myst:
 # How to install Landscape manually as a Snap
 
 ```{warning}
-Currently, installing Landscape as a Snap is only supported for interim releases (Landscape Server 26.10+). If you are doing a production deployment, strongly consider using an {ref}`LTS supported installation method <production-deployments>` instead.
+Currently, installing Landscape as a snap is only supported for interim releases (Landscape Server 26.10+). If you are doing a production deployment, we recommend using an {ref}`LTS supported installation method <production-deployments>` instead.
 ```
 
 A snapped installation of Landscape Server provides an isolated environment for the Landscape services to operate. Landscape Server is a strictly-confined snap, which means it only requires minimal access to the underlying host.
