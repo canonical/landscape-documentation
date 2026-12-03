@@ -43,7 +43,7 @@ Install Landscape Server for production use with manual configuration or Juju-ma
 :titlesonly:
 :maxdepth: 1
 
-Manual installation <manual-installation>
+Manual installation (deb)<manual-installation>
 Juju installation <juju-installation>
 Juju HA installation <juju-ha-installation>
 Install in a LXD container <install-in-a-lxd-container>
@@ -71,7 +71,7 @@ Install Landscape Server as a snap (interim releases only)
 :titlesonly:
 :maxdepth: 1
 
-Snap installation <snap-installation>
+Manual installation (snap) <snap-installation>
 ```
 
 ## Landscape Client
