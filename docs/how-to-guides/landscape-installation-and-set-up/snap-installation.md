@@ -73,14 +73,20 @@ The `landscape-server` revision should be at least `111`.
 
 ### Install service dependencies
 
-You may have to run `sudo apt update` if you haven't already on this machine.
+```{note}
+Landscape requires RabbitMQ 3.x. RabbitMQ 4.0 dropped support for the AMQP 0-8 protocol that Landscape depends on, so RabbitMQ 4.0 and later are not supported. Ubuntu 26.04 LTS ("resolute") ships RabbitMQ 4.x, so if the application server runs resolute, RabbitMQ must run on a separate machine with Ubuntu 22.04 LTS or Ubuntu 24.04 LTS.
+```
+
+On an Ubuntu 22.04 or 24.04 application server, install both RabbitMQ and Apache:
 
 ```bash
 sudo apt-get install rabbitmq-server apache2
 ```
 
-```{note}
-Landscape requires RabbitMQ 3.x. RabbitMQ 4.0 dropped support for the AMQP 0-8 protocol that Landscape depends on, so RabbitMQ 4.0 and later are not supported. Ubuntu 26.04 LTS ("resolute") ships RabbitMQ 4.x, so if the application server runs resolute, RabbitMQ must run on a separate machine with Ubuntu 22.04 LTS or Ubuntu 24.04 LTS.
+On an Ubuntu 26.04 application server, install Apache and configure RabbitMQ on another machine:
+
+```bash
+sudo apt-get install apache2
 ```
 
 ### Configure rabbitmq
