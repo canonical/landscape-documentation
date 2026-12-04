@@ -100,7 +100,7 @@ sudo mv /etc/default/landscape-server /etc/default/landscape-server.deb
 
 ## Check the database schema
 
-First, apply any unapplied schema patches from the upgrade:
+First, apply any pending schema patches from the snap that your existing installation has not applied:
 
 ```bash
 sudo snap run landscape-server.upgrade-schema
