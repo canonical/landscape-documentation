@@ -19,11 +19,10 @@ Before upgrading, review {ref}`how-to-backup-and-restore` to ensure your existin
 
 ## Disable debian cron jobs
 
-On every machine where you have Landscape Server installed, rename cron job files, if present, with a `.deb` suffix so they won't run jobs and stay intact for now.
+On every machine where you have Landscape Server installed, rename cron job files with a `.disabled` suffix so they won't run jobs and stay intact for now.
 
 ```bash
-sudo mv /etc/cron.d/landscape-server /etc/cron.d/landscape-server.deb
-sudo mv /etc/cron.d/landscape-hosted /etc/cron.d/landscape-hosted.deb
+sudo mv /etc/cron.d/landscape-server /etc/cron.d/landscape-server.disabled
 ```
 
 ## Disable debian services
@@ -31,7 +30,7 @@ sudo mv /etc/cron.d/landscape-hosted /etc/cron.d/landscape-hosted.deb
 These services will be replaced by daemons running inside the snap.
 
 ```bash
-sudo lsctl stop
+sudo systemctl disable --now landscape-server.target
 ```
 
 ## Install snap
@@ -44,7 +43,9 @@ sudo snap install landscape-server
 
 ### (Optional) Install landscape-hashids component
 
-Install the `hash-id-databases` component to speed up package reporting. If your existing deployment already has clients who have reported large amounts of packages, or you've previously installed the `landscape-hashids` debian package, you can skip this step.
+If your existing deployment already has clients who have reported large amounts of packages, or you've previously installed the `landscape-hashids` debian package, you can skip this step.
+
+Otherwise, install the `hash-id-databases` component to speed up package reporting. 
 
 ```bash
 sudo snap install landscape-server+hash-id-databases
@@ -55,13 +56,13 @@ sudo snap install landscape-server+hash-id-databases
 If they are installed on the same machine as Landscape Server, ensure the existing `apache2`, `postgresql`, and `rabbitmq` packages stay installed.
 
 ```bash
-sudo apt-mark hold apache2 postgresql rabbitmq-server
+sudo apt-mark manual apache2 postgresql rabbitmq-server
 ```
 
 If your Landscape installation is sending mail through `postfix`, ensure the existing `postfix` package stays installed.
 
 ```bash
-sudo apt-mark hold postfix
+sudo apt-mark manual postfix
 ```
 
 ## Copy configuration and log files
@@ -92,10 +93,10 @@ sudo chown -R root:root /var/snap/landscape-server/current/var/log/landscape-ser
 
 ## Move the default configuration file
 
-The Landscape Server snap does not need to read this file. Rename it by adding a `.deb` suffix so it won't get read and stays intact for now.
+The Landscape Server snap does not need to read this file. Rename it by adding a `.disabled` suffix so it won't get read and stays intact for now.
 
 ```bash
-sudo mv /etc/default/landscape-server /etc/default/landscape-server.deb
+sudo mv /etc/default/landscape-server /etc/default/landscape-server.disabled
 ```
 
 ## Check the database schema
@@ -107,6 +108,7 @@ sudo snap run landscape-server.upgrade-schema
 ```
 
 Then, ensure the schema is bootstrapped:
+
 ```bash
 sudo snap run landscape-server.bootstrap-schema
 ```
@@ -129,7 +131,7 @@ sudo snap connect landscape-debarchive:landscape-conf landscape-server:landscape
 If you are not using Apache as a web server and reverse proxy in your Landscape installation, you can skip this step.
 ```
 
-Your Apache configuration file may need to be updated. Usually this file will be at `/etc/apache2/sites-available/landscape.conf`. Back it up if you haven't already as part of your backup before starting the migration. If you would like to overwrite your current configuration with a file that works with snapped installations without making manual changes, skip to the {ref}`example file <example-file>`.
+Your Apache configuration file may need to be updated. Usually this file will be in the  `/etc/apache2/sites-available/` directory. Back it up if you haven't already as part of your backup before starting the migration. If you would like to overwrite your current configuration with a file that works with snapped installations without making manual changes, skip to the {ref}`example file <example-file>`.
 
 ### Ensure Apache allows access to the modern web portal
 
@@ -189,6 +191,15 @@ sudo systemctl restart apache2.service
 ```{include} /reuse/start-landscape-snap-services.md
 ```
 
+## Check Landscape web portal
+
+Check the following functionality in the web portal to make sure the migration was successful:
+
+1. Navigate to `https://<LANDSCAPE_FQDN>/portal/account/general/` and verify the settings for your user are correct.
+1. Navigate to `https://<LANDSCAPE_FQDN>/portal/instances/` and make sure all the instances you expect to be there are present. If any instances are online, make sure the last ping time is getting updated.
+1. From the instances page, test a message exchange by scheduling a {ref}`client activity <client-activities>`. Wait for a response from a client machine. 
+
+
 ## Remove the debian package
 
 Once you are confident the migration is successful and everything is working as expected, remove the debian package:
@@ -197,17 +208,21 @@ Once you are confident the migration is successful and everything is working as 
 sudo apt purge landscape-server
 ```
 
-Remove files you renamed with a `.deb` suffix earlier in the guide.
+Remove files you renamed with a `.disabled` suffix earlier in the guide.
 
 ```bash
-sudo rm /etc/cron.d/landscape-server.deb
-sudo rm /etc/cron.d/landscape-hosted.deb
-sudo rm /etc/default/landscape-server.deb
+sudo rm /etc/cron.d/landscape-server.disabled
+sudo rm /etc/cron.d/landscape-hosted.disabled
+sudo rm /etc/default/landscape-server.disabled
 ```
 
 ## A note about charmed installations
 
-In charmed installations, you can trigger a deb to snap migration by running the following command. Only attempt this upgrade for Landscape deployments greater than or equal to 26.04 LTS.
+```{warning}
+Only attempt this upgrade for Landscape deployments greater than or equal to 26.04 LTS. Ensure the charm revision is greater than or equal to 689.
+```
+
+In charmed installations, you can trigger a deb to snap migration by running the following command. 
 
 ```bash
 juju config landscape-server landscape_install_source=snap
