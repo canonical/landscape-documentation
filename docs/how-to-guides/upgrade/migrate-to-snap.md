@@ -13,11 +13,15 @@ The Landscape Server snap currently does not have an LTS version and is supporte
 
 This guide shows you how to migrate an existing Landscape Server deb installation to the snap on the `latest/stable` channel. It applies to deployments running Landscape Server 26.04 LTS or later. If the `latest/stable` channel provides a newer release than the one you’re running, this migration also upgrades Landscape Server to that release. If you deployed Landscape Server with Juju, see {ref}`Migrate with Juju <migrate-to-snap-with-juju>`.
 
-## Back up existing installation
+## Before you begin
+
+There are a few steps you need to take before installing the snap.
+
+### Back up existing installation
 
 Before migrating, review {ref}`how-to-backup-and-restore` to ensure your existing installation is safe.
 
-## Disable debian cron jobs
+### Disable debian cron jobs
 
 On every machine where you have Landscape Server installed, rename cron job files with a `.disabled` suffix so they won't run jobs and stay intact for now.
 
@@ -25,7 +29,7 @@ On every machine where you have Landscape Server installed, rename cron job file
 sudo mv /etc/cron.d/landscape-server /etc/cron.d/landscape-server.disabled
 ```
 
-## Disable debian services
+### Disable debian services
 
 These services will be replaced by daemons running inside the snap.
 
