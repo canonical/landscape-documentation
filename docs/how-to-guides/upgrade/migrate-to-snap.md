@@ -8,7 +8,7 @@ myst:
 # How to migrate Landscape Server from debian to snap
 
 ```{warning}
-Please note that currently there is no LTS commitment for the Landscape Server snap.
+The Landscape Server snap currently does not have an LTS version and is supported only for interim releases (26.10 and later). For production deployments, we recommend using an {ref}`LTS-supported installation method <production-deployments>`
 ```
 
 This guide demonstrates how to take an existing debian installation of Landscape Server to a snap installation on the `latest/stable` channel. This upgrade procedure is only supported for non-charmed Landscape deployments greater than or equal to 26.04 LTS.
