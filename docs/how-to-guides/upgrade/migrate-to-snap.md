@@ -67,7 +67,7 @@ sudo apt-mark manual postfix
 
 ## Copy configuration and log files
 
-The Landscape Server snap is strictly confined, so copy configuration and log files, if present, from the host to directories the snap can access.
+The Landscape Server snap is strictly confined, so copy the following files, if present, from the host to directories the snap can access.
 
 ```bash
 sudo mkdir -p /var/snap/landscape-server/current/etc/landscape 
