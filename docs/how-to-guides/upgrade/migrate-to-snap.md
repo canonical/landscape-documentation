@@ -65,7 +65,7 @@ If your Landscape installation is sending mail through `postfix`, ensure the exi
 sudo apt-mark manual postfix
 ```
 
-## Copy configuration and log files
+## Copy configuration, data, and log files
 
 The Landscape Server snap is strictly confined, so copy the following files, if present, from the host to directories the snap can access.
 
