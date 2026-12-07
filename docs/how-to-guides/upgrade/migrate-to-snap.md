@@ -216,7 +216,7 @@ sudo rm /etc/cron.d/landscape-hosted.disabled
 sudo rm /etc/default/landscape-server.disabled
 ```
 
-## A note about charmed installations
+## Migrate with Juju
 
 ```{warning}
 Only attempt this upgrade for Landscape deployments greater than or equal to 26.04 LTS. Ensure the charm revision is greater than or equal to 689.
