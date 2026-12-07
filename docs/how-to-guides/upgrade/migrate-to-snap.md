@@ -205,6 +205,7 @@ Check the following functionality in the web portal to make sure the migration w
 After you have verified the services are running and the web portal is working as expected, remove the debian package:
 
 ```bash
+sudo rm -rf /opt/canonical/landscape
 sudo apt purge landscape-server
 ```
 
