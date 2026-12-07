@@ -11,11 +11,11 @@ myst:
 The Landscape Server snap currently does not have an LTS version and is supported only for interim releases (26.10 and later). For production deployments, we recommend using an {ref}`LTS-supported installation method <production-deployments>`
 ```
 
-This guide shows you how to migrate an existing Landscape Server deb installation to the snap on the `latest/stable` channel. It applies to non-charmed deployments running Landscape Server 26.04 LTS or later. If the `latest/stable` channel provides a newer release than the one you’re running, this migration also upgrades Landscape Server to that release.
+This guide shows you how to migrate an existing Landscape Server deb installation to the snap on the `latest/stable` channel. It applies to deployments running Landscape Server 26.04 LTS or later. If the `latest/stable` channel provides a newer release than the one you’re running, this migration also upgrades Landscape Server to that release. If you deployed Landscape Server with Juju, see {ref}`Migrate with Juju <migrate-to-snap-with-juju>`.
 
 ## Back up existing installation
 
-Before upgrading, review {ref}`how-to-backup-and-restore` to ensure your existing installation is safe.
+Before migrating, review {ref}`how-to-backup-and-restore` to ensure your existing installation is safe.
 
 ## Disable debian cron jobs
 
@@ -202,7 +202,7 @@ Check the following functionality in the web portal to make sure the migration w
 
 ## Remove the debian package
 
-Once you are confident the migration is successful and everything is working as expected, remove the debian package:
+After you have verified the services are running and the web portal is working as expected, remove the debian package:
 
 ```bash
 sudo apt purge landscape-server
@@ -216,13 +216,14 @@ sudo rm /etc/cron.d/landscape-hosted.disabled
 sudo rm /etc/default/landscape-server.disabled
 ```
 
+(migrate-to-snap-with-juju)=
 ## Migrate with Juju
 
 ```{warning}
-Only attempt this upgrade for Landscape deployments greater than or equal to 26.04 LTS. Ensure the charm revision is greater than or equal to 689.
+Only attempt this migration for Landscape deployments greater than or equal to 26.04 LTS. Ensure the charm revision is greater than or equal to 689.
 ```
 
-In charmed installations, you can trigger a deb to snap migration by running the following command. 
+If you deployed Landscape Server 26.04 LTS or later with Juju, run the following command to migrate from the deb package to the snap:
 
 ```bash
 juju config landscape-server landscape_install_source=snap
