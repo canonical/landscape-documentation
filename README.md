@@ -14,13 +14,30 @@ Landscape is used by system administrators, security teams, IT managers, and com
 
 ## In this documentation
 
-|                    |                                                                     |
-|--------------------|---------------------------------------------------------------------|
-| **Getting started** | {ref}`Tutorial <getting-started-with-landscape>` • {ref}`What is Landscape? <what-is-landscape>` |
-| **Deployment** | {ref}`Quickstart installation <how-to-quickstart-installation>` • {ref}`Manual installation <how-to-manual-installation>` • {ref}`Juju installation <how-to-juju-installation>` • {ref}`High availability <how-to-juju-ha-installation>` • {ref}`Cloud providers <how-to-guides-landscape-installation-and-set-up-cloud-index>` • {ref}`Offline environments <how-to-install-airgapped>` |
-| **Administration** | {ref}`Web portal guides <how-to-guides-web-portal-index>` • {ref}`API <reference-api-index>` • {ref}`Script execution <how-to-web-portal-use-remote-script-execution>` • {ref}`OIDC <how-to-external-auth-oidc>` • {ref}`PAM <how-to-external-auth-pam>` |
-| **Repositories** | {ref}`Manage repositories <how-to-manage-repos-web-portal>` • {ref}`Explanation <explanation-repo-mirroring>` |
-| **Security** | {ref}`Security patches and updates <how-to-apply-security-updates>` • {ref}`Hardening <how-to-harden-deployment>` • {ref}`Security overview <explanation-security-overview>` • {ref}`Cryptographic technology <explanation-cryptographic-technology>` |
+- **Getting started**
+  - {ref}`Tutorial <getting-started-with-landscape>`
+  - {ref}`What is Landscape? <what-is-landscape>`
+- **Deployment**
+  - {ref}`Quickstart installation <how-to-quickstart-installation>`
+  - {ref}`Manual installation <how-to-manual-installation>`
+  - {ref}`Juju installation <how-to-juju-installation>`
+  - {ref}`High availability <how-to-juju-ha-installation>`
+  - {ref}`Cloud providers <how-to-guides-landscape-installation-and-set-up-cloud-index>`
+  - {ref}`Offline environments <how-to-install-airgapped>`
+- **Administration**
+  - {ref}`Web portal guides <how-to-guides-web-portal-index>`
+  - {ref}`API <reference-api-index>`
+  - {ref}`Script execution <how-to-web-portal-use-remote-script-execution>`
+  - {ref}`OIDC <how-to-external-auth-oidc>`
+  - {ref}`PAM <how-to-external-auth-pam>`
+- **Repositories**
+  - {ref}`Manage repositories <how-to-manage-repos-web-portal>`
+  - {ref}`Explanation <explanation-repo-mirroring>`
+- **Security**
+  - {ref}`Security patches and updates <how-to-apply-security-updates>`
+  - {ref}`Hardening <how-to-harden-deployment>`
+  - {ref}`Security overview <explanation-security-overview>`
+  - {ref}`Cryptographic technology <explanation-cryptographic-technology>`
 
 ## How the documentation is organized
 

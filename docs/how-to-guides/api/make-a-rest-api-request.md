@@ -76,7 +76,7 @@ This method is for those using SSO (such as Ubuntu One or an external authentica
 
 To make a REST API request with `curl`:
 
-1. Provide an access and secret key to login with `POST`. You get your access and secret keys from your administrator settings page (e.g., [https://landscape.canonical.com/settings](https://landscape.canonical.com/settings)), or by clicking your user name from your Landscape portal.
+1. Provide an access and secret key to login with `POST`. You get your access and secret keys from your administrator settings page (e.g., `https://landscape.canonical.com/settings`), or by clicking your user name from your Landscape portal.
 
     Your request will be similar to the following
 

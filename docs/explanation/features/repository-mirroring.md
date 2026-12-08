@@ -40,12 +40,23 @@ Repository mirroring in Landscape is based on these main concepts:
 
 ```{mermaid}
 graph TD
+    accTitle: Relationships between repository mirroring entities
+    accDescr: Mirrors and local repositories are sources for publications, which publish to publication targets. Publication targets serve repositories to client machines, and repository profiles apply APT sources to them.
     A[Mirror] -->|Source for| C[Publication]
     B[Local Repository] -->|Source for| C
     C -->|Publishes to| D[Publication Target]
     D -->|Serves repository to| E[Client Machines]
     F[Repository Profile] -->|Applies APT sources to| E
     D -.->|Repository URL used in profile| F
+```
+
+```{dropdown} Diagram description
+- A mirror is a source for a publication.
+- A local repository is a source for a publication.
+- A publication publishes to a publication target.
+- A publication target serves the repository to client machines.
+- A repository profile applies APT sources to client machines.
+- The publication target's repository URL is used in the repository profile.
 ```
 
 (explanation-repo-mirroring-2604-mirrors)=

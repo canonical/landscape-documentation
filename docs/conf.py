@@ -213,6 +213,10 @@ myst_heading_anchors = 4
 # warning rather than hand-editing generated content.
 suppress_warnings = ["myst.xref_missing"]
 
+# sphinxcontrib-mermaid: disable the fullscreen diagram viewer. Its modal doesn't
+# trap keyboard focus, and every diagram's button has the same accessible name.
+mermaid_fullscreen = False
+
 # Custom Sphinx extensions; see
 # https://www.sphinx-doc.org/en/master/usage/extensions/index.html
 extensions = [

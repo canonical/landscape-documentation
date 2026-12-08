@@ -1,5 +1,7 @@
 ```{mermaid}
 flowchart TD
+    accTitle: Landscape Server 26.04 LTS and later charm architecture
+    accDescr: A client connects over HTTPS to HAProxy in a Juju model. HAProxy routes traffic to three Landscape Server units, Debarchive, and the task handler. A TLS provider supplies certificates.
     Client([Client])
     TLS[TLS Provider]
     subgraph model[Juju model]
@@ -26,4 +28,16 @@ flowchart TD
     LS0 -- task-handler --> TH
     TH --- PG
     HAProxy -- grpc-haproxy-route --> TH
+```
+
+```{dropdown} Diagram description
+The Juju model contains HAProxy (`2.8/stable`), three Landscape Server units (`landscape-server/0`, `landscape-server/1`, and `landscape-server/2`), PostgreSQL, RabbitMQ Server, `landscape-debarchive`, and `landscape-task-handler`. The client and the TLS provider are outside the model.
+
+- The client connects to HAProxy over HTTPS.
+- The TLS provider supplies certificates to HAProxy and `landscape-task-handler`.
+- HAProxy routes traffic to each Landscape Server unit using `haproxy-route`.
+- Each Landscape Server unit connects to PostgreSQL and RabbitMQ Server.
+- `landscape-server/0` connects to `landscape-debarchive` using `debarchive`, and to `landscape-task-handler` using `task-handler`.
+- HAProxy routes traffic to `landscape-debarchive` using `debarchive-haproxy-route`, and to `landscape-task-handler` using `grpc-haproxy-route`.
+- `landscape-debarchive` and `landscape-task-handler` connect to PostgreSQL.
 ```

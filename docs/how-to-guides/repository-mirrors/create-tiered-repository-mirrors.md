@@ -59,7 +59,7 @@ In this example, we discuss mirroring the Landscape PPA. Since the PPA is treate
 1. In your Mirror Server web portal, {ref}`create a new distribution <how-to-heading-create-new-repo>`.
 2. Then {ref}`how-to-heading-manage-repos-create-mirror`, with the following additional options:
     * Select **Third-party** as the **Type**
-    * Enter the PPA location under **Mirror URI**. For example, the Landscape Server 24.04 LTS mirror URI is [https://ppa.launchpadcontent.net/landscape/self-hosted-24.04/ubuntu](https://ppa.launchpadcontent.net/landscape/self-hosted-24.04/ubuntu)
+    * Enter the PPA location under **Mirror URI**. For example, the Landscape Server 24.04 LTS mirror URI is `https://ppa.launchpadcontent.net/landscape/self-hosted-24.04/ubuntu`
     * In the **Mirror GPG Key** dropdown menu, select the public key from the PPA that you just imported
 
 #### Step #5: Sync the mirror
@@ -128,7 +128,7 @@ If you’re mirroring the Ubuntu repositories, these keys are already known in L
 1. In your Tier 1 Global server web portal, {ref}`create a new distribution <how-to-heading-create-new-repo>`.
 2. Then {ref}`how-to-heading-manage-repos-create-mirror`, with the following additional options:
     * Select the appropriate mirror type. If you’re *not* mirroring an Ubuntu repository, the type is **Third party**. Otherwise, select the appropriate Ubuntu mirror type.
-    * Enter the URL for the repository location under **Mirror URI**. For example, the Landscape Server 24.04 LTS mirror URI is [https://ppa.launchpadcontent.net/landscape/self-hosted-24.04/ubuntu](https://ppa.launchpadcontent.net/landscape/self-hosted-24.04/ubuntu)
+    * Enter the URL for the repository location under **Mirror URI**. For example, the Landscape Server 24.04 LTS mirror URI is `https://ppa.launchpadcontent.net/landscape/self-hosted-24.04/ubuntu`
     * In the **Mirror GPG Key** dropdown menu, select the public key from the public repository that you just imported
     * In the **GPG Key** dropdown, select your private key that you created and imported on the Tier 1 server earlier.
 

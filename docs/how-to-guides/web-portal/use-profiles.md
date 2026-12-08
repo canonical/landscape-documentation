@@ -72,7 +72,7 @@ Once you've created your profile, you can edit, remove, and more using the dot m
 
 > Reference: {ref}`reference-terms-repository-profile`
 
-To create or manage a repository profile, see {ref}`how-to-heading-manage-repos-create-repo-profile`. Note that repository mirroring is only available for self-hosted Landscape users.
+To create or manage a repository profile, see the instructions for {ref}`Landscape Server 26.04 LTS and later <how-to-create-repo-profile>` or {ref}`Landscape Server 25.10 and earlier <how-to-heading-manage-repos-create-repo-profile>`. Note that repository mirroring is only available for self-hosted Landscape users.
 
 (how-to-web-portal-use-script-profiles)=
 ## Script profiles
