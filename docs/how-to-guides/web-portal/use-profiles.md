@@ -19,6 +19,7 @@ To create a new profile, click **Add [profile type]**, and complete the form. Th
 
 Once you've created your profile, you can edit, remove, and more using the dot menu under **Actions** for each profile.
 
+(how-to-web-portal-use-package-profiles)=
 ## Package profiles
 
 > Reference: {ref}`reference-terms-package-profile`
@@ -123,6 +124,7 @@ You can view archived script profiles using the **Status** filter.
 
 To create or manage USG profiles, see {ref}`how-to-security-use-usg-profiles`.
 
+(how-to-web-portal-use-upgrade-profiles)=
 ## Upgrade profiles
 
 > Reference: {ref}`reference-terms-upgrade-profile`
