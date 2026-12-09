@@ -35,7 +35,7 @@ Landscape doesn't listen on every port in the 8070-9100 range. For services conf
 
 ## Secure external traffic
 
-For more security, configure HAProxy or Apache with a TLS certificate. LetsEncrypt provides an easy way to create one: use it with HAProxy by following the {ref}`Juju HA installation guide <how-to-header-configure-haproxy-with-ssl-cert>`, or with Apache by acquiring the certificate the same way and installing it as described in the {ref}`configure web server <how-to-heading-manual-install-configure-web-server>` section of the manual installation guide. You can also use a self-signed certificate, but you'll then need to manually distribute it to any Landscape clients you want to register.
+For more security, configure HAProxy or Apache with a TLS certificate. LetsEncrypt provides an easy way to create one: use it with HAProxy by following the {ref}`Terraform and Juju deployment guide <how-to-header-configure-haproxy-with-ssl-cert>`, or with Apache by acquiring the certificate the same way and installing it as described in the {ref}`configure web server <how-to-heading-manual-install-configure-web-server>` section of the manual installation guide. You can also use a self-signed certificate, but you'll then need to manually distribute it to any Landscape clients you want to register.
 
 ### Restrict TLS versions and cipher suites
 

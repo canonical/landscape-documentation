@@ -20,7 +20,7 @@ We offer three installation options for self-hosted Landscape Server:
 | Method | Use case |
 |--------|----------|
 | {ref}`Quickstart <how-to-quickstart-installation>` | Single-machine deployment, evaluation, or smaller environments. Not recommended for production at scale. |
-| {ref}`Juju <how-to-juju-installation>` | Scalable, production-grade deployment with high availability. |
+| {ref}`Terraform and Juju <how-to-terraform-juju-deployment>` | Scalable, production-grade deployment with high availability. |
 | {ref}`Manual <how-to-manual-installation>` | Scalable deployment without Juju. Suitable when a Juju environment is not available. |
 
 ## Supported versions and release cycles

@@ -27,7 +27,7 @@ Single-server deployments should be installed using the {ref}`Quickstart <how-to
 
 This setup provides redundancy and scalability to production and large-scale deployments and can be used in high-availability environments. This deployment uses a load balancer (HAProxy) to distribute requests across multiple Landscape servers, and includes multiple instances of Landscape Server and its components (PostgreSQL and RabbitMQ). Landscape Clients communicate through HAProxy, which then distributes the requests to available Landscape Servers.
 
-Multi-server deployments are usually installed with {ref}`how-to-juju-installation`. For HA deployments, see {ref}`how-to-juju-ha-installation`.
+Multi-server deployments are usually installed with {ref}`how-to-terraform-juju-deployment`. For HA deployments, see {ref}`how-to-juju-ha-installation`.
 
 ![Landscape multi-server deployment with the scalable charm](https://assets.ubuntu.com/v1/fbb9e2c3-HA_Deployment_Landscape%20(1).png)
 

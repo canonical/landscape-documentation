@@ -8,7 +8,11 @@ myst:
 
 # How to backup and restore a charmed deployment
 
-This guide covers the complete process of backing up and restoring a Landscape deployment to a new Juju model using the Landscape Server charm and Charmed PostgreSQL. This guide uses Charmed PostgreSQL 14 because it is {ref}`compatible with the 24.04 LTS version of the Landscape Server charm <how-to-juju-installation>`.
+This guide covers the complete process of backing up and restoring a Landscape deployment to a new Juju model using the Landscape Server charm and Charmed PostgreSQL. This guide uses Charmed PostgreSQL 14 because it is {ref}`compatible with the 24.04 LTS version of the Landscape Server charm <how-to-terraform-juju-deployment>`.
+
+```{note}
+This guide assumes a deployment managed by Terraform (see {ref}`how-to-terraform-juju-deployment`). Commands such as `juju ssh`, `juju scp`, `juju run`, and `juju export-bundle` work the same on a Terraform-managed model, but creating models, deploying applications, and scaling units must be done with Terraform, not `juju deploy` or `juju add-unit`.
+```
 
 You might use this process when migrating your Landscape deployment to new infrastructure, performing a major upgrade, or moving to a different cloud environment.
 
@@ -24,7 +28,7 @@ For general backup and restore operations within an existing deployment, see [Ba
     juju export-bundle | tee bundle.yaml
     ```
 
-    This writes the bundle to `bundle.yaml`.
+    This writes the bundle to `bundle.yaml`. On a Terraform-managed model, the exported bundle is a snapshot for reference only; your `terraform.legacy.tfvars` file and the model UUID remain the source of truth for the deployment configuration.
 
 1. Back up the `service.conf` file on each `landscape-server` unit, replacing `<unit-id>` with the actual unit ID (e.g., 0, 1, 2):
 
@@ -110,7 +114,7 @@ For general backup and restore operations within an existing deployment, see [Ba
 
 ### Create a new deployment
 
-1. Create a new Landscape model and deploy Landscape the same way you did originally. Keep the Juju configuration consistent with your backup. Start with a single PostgreSQL unit and scale later if needed.
+1. Create a new Landscape model and deploy Landscape with Terraform, as described in {ref}`how-to-terraform-juju-deployment`. Keep the configuration in `terraform.legacy.tfvars` consistent with your backup. Start with a single PostgreSQL unit (`postgresql.units = 1`) and scale later if needed.
 
     ```{note}
     The `service.conf` file is generated automatically by the Landscape Server charm based on its configuration. The backup you created earlier is for reference only and the new deployment will have different passwords, endpoints, and database connection details. If your original deployment had custom settings in `service.conf`, you can add them to the new deployment using the [`additional_service_config`](https://charmhub.io/landscape-server/configurations#additional_service_config) charm configuration option.
@@ -187,11 +191,13 @@ For general backup and restore operations within an existing deployment, see [Ba
     done
     ```
 
-1. Scale PostgreSQL to the desired number of units (if needed):
+1. Scale PostgreSQL to the desired number of units (if needed) by setting `postgresql.units` in `terraform.legacy.tfvars` and applying the plan:
 
     ```sh
-    juju add-unit postgresql -n <num-units>
+    terraform apply -var model_uuid=<new-model-uuid> -var-file=terraform.legacy.tfvars
     ```
+
+    Do not use `juju add-unit` on a Terraform-managed model; the next `terraform apply` would reconcile the drift.
 
 1. Wait for all units to become active again:
 

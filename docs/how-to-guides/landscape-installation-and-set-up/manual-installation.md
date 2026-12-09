@@ -18,7 +18,7 @@ You'll also need {ref}`certain PostgreSQL extensions <how-to-header-install-post
 
 Note that manually setting up a Landscape Server Debian package deployment is a long process with many configuration steps.
 
-If you want a [Juju-managed](https://documentation.ubuntu.com/juju/), charmed deployment, you can install Landscape Server with Juju. See {ref}`how-to-juju-installation` or {ref}`how-to-juju-ha-installation`.
+If you want a [Juju-managed](https://documentation.ubuntu.com/juju/), charmed deployment, you can install Landscape Server with Juju and Terraform. See {ref}`how-to-terraform-juju-deployment`.
 
 If you're not setting up a real, production deployment and don't require scaling to a large number of client machines, you can instead install the `landscape-server-quickstart` package. For details, visit {ref}`how-to-quickstart-installation`.
 
