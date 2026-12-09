@@ -169,10 +169,12 @@ If the local repository doesn't contain the packages you want to publish, import
 ### Cancel an ongoing operation
 
 ```{note}
-This feature is available in Landscape 26.10 and later. It's only enabled when Debarchive runs long-running operations on Temporal. For more information, see {ref}`how-to-debarchive-temporal`.
+This feature is available in Landscape 26.10 and later.
 ```
 
-Mirror updates, local repository package imports, and publishing can take a long time. Only one of these operations can run at a time on each mirror, local repository, or publication, so when using Temporal, you can cancel an ongoing operation.
+If you’ve {ref}`configured Debarchive to use Temporal <how-to-debarchive-temporal>` for long-running repository operations, you can cancel a mirror update, package import, or publication from the web portal.
+
+To cancel an operation, go to the **Mirrors**, **Local repositories**, or **Publications** page and click **Cancel** for the chosen resource, either in the **Status** column of the table or inside the resource's details side panel."
 
 If you try to start a new operation while another is still running on the same resource, Landscape will prompt you to cancel the the ongoing operation before starting the new one.
 
