@@ -80,8 +80,6 @@ You also need the following, depending on your publication target type:
 
 This guide uses the `main` component and `amd64` architecture in `noble-backports` to keep the example mirror small. Larger distributions with more components and architectures require more storage.
 
-When you sync a mirror that doesn't preserve upstream signatures, Debarchive downloads the packages into its own storage (under `/var/snap/landscape-debarchive/common` by default), and they stay there after you publish. The Debarchive machine needs enough local disk space for the synced mirror even when the publication target is external, such as S3 or Swift: publishing uploads the packages from Debarchive's storage, so the published repository consumes storage at the target, not on the Debarchive machine. Plan for these two storage needs separately.
-
 ```{include} /reuse/filesystem-publication-target-disk-space.md
 ```
 

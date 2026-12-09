@@ -1,3 +1,5 @@
 ```{note}
-If you use a filesystem publication target for a mirror that doesn't preserve upstream signatures, the target system must have enough storage available for both the synced mirror and the published repository. Plan for roughly double the repository disk space. With S3 or Swift publication targets, the published repository consumes storage at the target instead, so the Debarchive machine needs local disk space only for the synced mirror.
+If your mirror doesn't preserve upstream signatures, syncing downloads the packages into Debarchive's own storage (under `/var/snap/landscape-debarchive/common` by default), and they stay there after you publish.
+
+With a filesystem publication target, the target system also stores the published repository, so plan for roughly double the repository disk space. With S3 or Swift publication targets, publishing uploads the packages from Debarchive's storage to the target, so the Debarchive machine needs local disk space only for the synced mirror.
 ```
