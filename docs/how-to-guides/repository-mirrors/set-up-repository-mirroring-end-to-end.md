@@ -83,8 +83,6 @@ This guide uses the `main` component and `amd64` architecture in `noble-backport
 ```{include} /reuse/filesystem-publication-target-disk-space.md
 ```
 
-Mirrors that preserve the upstream signing key aren't synced into Debarchive storage. When you publish, Debarchive downloads the packages from the upstream repository and writes them directly to the publication target. With an S3 or Swift target, this needs little local disk space on the Debarchive machine. With a filesystem target, the packages are written to the publication directory on the Debarchive machine, so plan for the full repository size there.
-
 For disk space estimates, see {ref}`how-to-heading-disk-space-requirements-2604`.
 
 ## Step 1: Create a publication target
