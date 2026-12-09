@@ -178,6 +178,14 @@ Release notes:
   implications, breaking changes, or security impact.
 - Never add notes for a later release than the one being documented.
 
+## Commit messages and PR titles
+
+Don't use `docs:` merely because a change affects documentation. This is a
+documentation-only repository, so that prefix would not distinguish the change.
+Choose the prefix that describes its intent and effect: for example, use `feat:`
+for new documentation, `fix:` for corrections, and `chore:` for repository
+maintenance.
+
 ## Versions
 
 Open PRs against `main`, including fixes that also apply to older releases. Use
