@@ -1,5 +1,5 @@
 ```{note}
-Mirrors that don't preserve upstream signatures require local disk space on the repository mirroring service machine. Syncing downloads the packages into the service's own storage (under `/var/snap/landscape-debarchive/common` by default), and the packages remain there after publication. The machine must have enough storage for the repository itself.
+Mirrors that don't preserve upstream signatures require local disk space on the repository mirroring service machine. Syncing downloads the packages into the service's own storage, and the packages remain there after publication. The machine must have enough storage for the repository itself.
 
 Mirrors that preserve the upstream signing key require much less. These mirrors aren't synced into the service's storage. Publishing downloads the packages from the upstream repository and writes them directly to the publication target, so local disk usage is small relative to the repository size.
 
