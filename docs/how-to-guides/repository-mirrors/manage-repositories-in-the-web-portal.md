@@ -35,6 +35,8 @@ This guide demonstrates how to mirror Ubuntu and other third-party debian reposi
 ```{include} /reuse/publication-target-disk-space.md
 ```
 
+### Ubuntu archive size estimates
+
 ```{include} /reuse/repository-disk-space.md
 ```
 
