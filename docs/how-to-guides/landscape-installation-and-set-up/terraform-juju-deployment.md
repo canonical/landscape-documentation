@@ -76,15 +76,6 @@ The `24.04` branch receives updates. For a reproducible module version, pin a sp
 
 Open `terraform.legacy.tfvars` and set `landscape_server.config.root_url` to your own domain name, for example `https://landscape.example.com/`. If `root_url` is left unset, the 24.04 charm falls back to the address of the first HAProxy unit, which is usually not what you want.
 
-The file deploys the following applications. The pinned channels and revisions are the ones deployment-tested for 24.04 on `amd64`:
-
-| Application | Channel | Revision | Base |
-|---|---|---|---|
-| `landscape-server` | `24.04/stable` | 134 | `ubuntu@24.04` |
-| `postgresql` | `14/stable` | 1217 | `ubuntu@22.04` |
-| `rabbitmq-server` | `3.12/stable` | 294 | `ubuntu@24.04` |
-| `haproxy` | `latest/stable` | 147 | `ubuntu@24.04` |
-
 The file also sets `landscape_debarchive`, `landscape_task_handler`, and `pgbouncer` to `null`. These components do not exist in Landscape 24.04 and must stay `null`.
 
 ```{warning}
