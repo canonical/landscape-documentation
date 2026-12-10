@@ -28,7 +28,7 @@ For general backup and restore operations within an existing deployment, see [Ba
     juju export-bundle | tee bundle.yaml
     ```
 
-    This writes the bundle to `bundle.yaml`. On a Terraform-managed model, the exported bundle is a snapshot for reference only; your `terraform.legacy.tfvars` file and the model UUID remain the source of truth for the deployment configuration.
+    This writes the bundle to `bundle.yaml`. On a Terraform-managed model, the exported bundle is a snapshot for reference only; your `terraform.tfvars` file and the model UUID remain the source of truth for the deployment configuration.
 
 1. Back up the `service.conf` file on each `landscape-server` unit, replacing `<unit-id>` with the actual unit ID (e.g., 0, 1, 2):
 
@@ -114,7 +114,7 @@ For general backup and restore operations within an existing deployment, see [Ba
 
 ### Create a new deployment
 
-1. Create a new Landscape model and deploy Landscape with Terraform, as described in {ref}`how-to-terraform-juju-deployment`. Keep the configuration in `terraform.legacy.tfvars` consistent with your backup. Start with a single PostgreSQL unit (`postgresql.units = 1`) and scale later if needed.
+1. Create a new Landscape model and deploy Landscape with Terraform, as described in {ref}`how-to-terraform-juju-deployment`. Keep the configuration in `terraform.tfvars` consistent with your backup. Start with a single PostgreSQL unit (`postgresql.units = 1`) and scale later if needed.
 
     ```{note}
     The `service.conf` file is generated automatically by the Landscape Server charm based on its configuration. The backup you created earlier is for reference only and the new deployment will have different passwords, endpoints, and database connection details. If your original deployment had custom settings in `service.conf`, you can add them to the new deployment using the [`additional_service_config`](https://charmhub.io/landscape-server/configurations#additional_service_config) charm configuration option.
@@ -191,10 +191,10 @@ For general backup and restore operations within an existing deployment, see [Ba
     done
     ```
 
-1. Scale PostgreSQL to the desired number of units (if needed) by setting `postgresql.units` in `terraform.legacy.tfvars` and applying the plan:
+1. Scale PostgreSQL to the desired number of units (if needed) by setting `postgresql.units` in `terraform.tfvars` and applying the plan:
 
     ```sh
-    terraform apply -var model_uuid=<new-model-uuid> -var-file=terraform.legacy.tfvars
+    terraform apply -var model_uuid=<new-model-uuid> -var-file=terraform.tfvars
     ```
 
     Do not use `juju add-unit` on a Terraform-managed model; the next `terraform apply` would reconcile the drift.
