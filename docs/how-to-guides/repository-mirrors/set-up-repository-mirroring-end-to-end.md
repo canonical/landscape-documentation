@@ -80,7 +80,7 @@ You also need the following, depending on your publication target type:
 
 This guide uses the `main` component and `amd64` architecture in `noble-backports` to keep the example mirror small. Larger distributions with more components and architectures require more storage.
 
-```{include} /reuse/filesystem-publication-target-disk-space.md
+```{include} /reuse/publication-target-disk-space.md
 ```
 
 For disk space estimates, see {ref}`how-to-heading-disk-space-requirements-2604`.
