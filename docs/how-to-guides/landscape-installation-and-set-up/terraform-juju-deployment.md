@@ -1,17 +1,18 @@
 ---
 myst:
   html_meta:
-    description: "Deploy Landscape 24.04 LTS with Terraform and Juju using the Landscape Scalable product module. Covers single-unit and high-availability deployments and HAProxy SSL configuration."
+    description: "Deploy Landscape with Terraform and Juju using the Landscape Scalable product module. Covers single-unit and high-availability deployments and HAProxy SSL configuration."
 ---
 
 (how-to-terraform-juju-deployment)=
-(how-to-juju-installation)=
 
 # How to deploy Landscape with Terraform and Juju
 
 Landscape can be deployed in a scalable, configurable, and reproducible way by using the {ref}`Landscape Scalable product module <reference-landscape-product-modules-landscape-scalable>`, which is powered by Juju and managed by Terraform.
 
-This guide covers Landscape 24.04 LTS using the `24.04` branch of the `landscape-server-operator` repository and the `24.04/stable` Landscape Server charm channel.
+This guide covers the `24.04` branch of the `landscape-server-operator` repository and the `24.04/stable` Landscape Server charm channel.
+
+By default, the module deploys a single unit of each application. This guide also covers high-availability deployments: if you're deploying with high availability, read {ref}`Deploying with high availability <how-to-juju-ha-installation>` before applying the plan, as unit counts are set in the variable file.
 
 In this deployment, Terraform manages the Landscape applications and their Juju integrations. You must first have a Juju controller and model available, and Terraform then deploys the Landscape module into that model.
 
@@ -71,12 +72,12 @@ cd landscape-server-operator/terraform/product/modules/landscape-scalable
 ```
 
 ```{tip}
-The `24.04` branch receives updates. For a reproducible module version, pin a specific commit from that branch. Pin the charm revisions separately using the module's `revision` inputs.
+The `24.04` branch may receive updates. For a reproducible module version, pin a specific commit from that branch. Pin the charm revisions separately using the module's `revision` inputs.
 ```
 
 This directory ships a ready-to-use variable file, `terraform.tfvars`, with the 24.04 channels and revisions.
 
-Open `terraform.tfvars` and adjust it for your deployment, at minimum setting `landscape_server.config.root_url` to your own domain name.
+Open `terraform.tfvars` and adjust it for your deployment, at minimum setting `landscape_server.config.root_url` to your own domain name. For a high-availability deployment, set the number of `units` for each application here too; see {ref}`Deploying with high availability <how-to-juju-ha-installation>`.
 
 ```{warning}
 Setting `min_install = "true"` configures the deployment to not install the `landscape-hashids` package, which means the hash-id database will not be set up, resulting in slower package reporting. This should not be used for production deployments.
@@ -174,7 +175,7 @@ terraform output registration_key
 ```
 
 ```{note}
-These commands will fail if these values were not set when the plan was applied. In that case, finish the setup at `/new-standalone-user` in the web portal.
+These commands will fail if these values were not set when the plan was applied. In that case, open Landscape in your browser using your `root_url` hostname. You're prompted to create the first administrator account, which becomes the administrator of the "standalone" account.
 ```
 
 The outputs also include `applications` (the deployed charms). See the {ref}`reference page <reference-landscape-product-modules-landscape-scalable>` for the full list.
@@ -246,7 +247,7 @@ sudo certbot certonly --standalone -d $FQDN --non-interactive --agree-tos --emai
 This produces `fullchain.pem` and `privkey.pem` files under `/etc/letsencrypt/live/$FQDN/`. Configure HAProxy with them as in Option 1, then apply the plan.
 
 ```{note}
-Certificate renewal must be handled manually for 24.04 deployments. Newer releases support automatic certificate management via the `tls-certificates` interface.
+Certificate renewal must be handled manually. Newer releases support automatic certificate management via the `tls-certificates` interface.
 ```
 
 Once your SSL certificate is in place, your Landscape Clients and browser should trust HTTPS connections to your Landscape Server deployment, so long as your certificate remains valid.

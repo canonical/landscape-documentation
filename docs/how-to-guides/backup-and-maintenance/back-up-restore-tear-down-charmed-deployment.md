@@ -8,10 +8,10 @@ myst:
 
 # How to backup and restore a charmed deployment
 
-This guide covers the complete process of backing up and restoring a Landscape deployment to a new Juju model using the Landscape Server charm and Charmed PostgreSQL. This guide uses Charmed PostgreSQL 14 because it is {ref}`compatible with the 24.04 LTS version of the Landscape Server charm <how-to-terraform-juju-deployment>`.
+This guide covers the complete process of backing up and restoring a Landscape deployment to a new Juju model using the Landscape Server charm and Charmed PostgreSQL. This guide uses Charmed PostgreSQL 14 because it is {ref}`compatible with the Landscape Server charm <how-to-terraform-juju-deployment>`.
 
 ```{note}
-This guide assumes a deployment managed by Terraform (see {ref}`how-to-terraform-juju-deployment`). Commands such as `juju ssh`, `juju scp`, `juju run`, and `juju export-bundle` work the same on a Terraform-managed model, but creating models, deploying applications, and scaling units must be done with Terraform, not `juju deploy` or `juju add-unit`.
+This guide assumes a deployment managed by Terraform (see {ref}`how-to-terraform-juju-deployment`). Commands such as `juju ssh`, `juju scp`, `juju run`, and `juju export-bundle` work the same on a Terraform-managed model, but deploying applications and scaling units must be done with Terraform, not `juju deploy` or `juju add-unit`.
 ```
 
 You might use this process when migrating your Landscape deployment to new infrastructure, performing a major upgrade, or moving to a different cloud environment.
@@ -19,6 +19,12 @@ You might use this process when migrating your Landscape deployment to new infra
 For general backup and restore operations within an existing deployment, see [Backup and restore](backup-and-restore).
 
 ## Backup
+
+The local commands in this section produce files (`bundle.yaml`, `service-conf/`, and the database dumps). Create a working directory for them and run the local commands from it. Keep this directory separate from any Terraform working directory:
+
+```sh
+mkdir landscape-backup && cd landscape-backup
+```
 
 ### Prepare your deployment
 
@@ -116,13 +122,13 @@ For general backup and restore operations within an existing deployment, see [Ba
     juju scp -- -r postgresql/leader:/var/snap/charmed-postgresql/current/backup .
     ```
 
-    Run this from a writable local directory. The `juju` snap cannot write to hidden paths in your home directory and the copy fails with a `Permission denied` error.
+    Run this from your backup working directory (or any writable, non-hidden local directory). The `juju` snap cannot write to hidden paths in your home directory and the copy fails with a `Permission denied` error.
 
 ## Restore
 
 ### Create a new deployment
 
-1. Create a new Landscape model and deploy Landscape with Terraform, as described in {ref}`how-to-terraform-juju-deployment`. Keep the configuration in `terraform.tfvars` consistent with your backup. Start with a single PostgreSQL unit (`postgresql.units = 1`) and scale later if needed.
+1. Create a new Landscape model and deploy Landscape with Terraform, as described in {ref}`how-to-terraform-juju-deployment`. Run Terraform from a separate directory so the new deployment's state and `terraform.tfvars` stay separate from the original deployment's. Keep the configuration in `terraform.tfvars` consistent with your backup. Start with a single PostgreSQL unit (`postgresql.units = 1`) and scale later if needed.
 
     ```{note}
     The `service.conf` file is generated automatically by the Landscape Server charm based on its configuration. The backup you created earlier is for reference only and the new deployment will have different passwords, endpoints, and database connection details. If your original deployment had custom settings in `service.conf`, you can add them to the new deployment using the [`additional_service_config`](https://charmhub.io/landscape-server/configurations#additional_service_config) charm configuration option.
@@ -157,6 +163,8 @@ For general backup and restore operations within an existing deployment, see [Ba
     ```sh
     juju scp -- -r backup postgresql/leader:/tmp/
     ```
+
+    Run this from your backup working directory; `backup` is the directory copied from the original PostgreSQL unit during the backup.
 
 1. Copy the backup files into the snap-accessible path:
 
@@ -199,7 +207,7 @@ For general backup and restore operations within an existing deployment, see [Ba
     done
     ```
 
-1. Scale PostgreSQL to the desired number of units (if needed) by setting `postgresql.units` in `terraform.tfvars` and applying the plan:
+1. Scale PostgreSQL to the desired number of units (if needed) by setting `postgresql.units` in the new deployment's `terraform.tfvars` and applying the plan from the new deployment's directory (where its Terraform state lives):
 
     ```sh
     terraform apply -var model_uuid=<new-model-uuid> -var-file=terraform.tfvars
@@ -273,12 +281,20 @@ For general backup and restore operations within an existing deployment, see [Ba
 
 ## Tear down the old model (optional)
 
-After confirming your restored deployment is working correctly and all data has been transferred, you can safely destroy the original model:
+After confirming your restored deployment is working correctly and all data has been transferred, tear down the original deployment. Run `terraform destroy` from the original deployment's Terraform working directory (where its state file and `terraform.tfvars` live):
+
+```sh
+terraform destroy -var model_uuid=<original-model-uuid> -var-file=terraform.tfvars
+```
+
+Terraform does not manage the Juju model itself (it was created with `juju add-model`), so destroy the model afterwards:
 
 ```sh
 juju destroy-model <original-model-name>
 ```
 
+Once the model is gone, the original Terraform working directory can be deleted.
+
 ```{caution}
-This removes all data from the original model and cannot be undone. Ensure the migration was successful before destroying the model.
+This removes all data from the original deployment and cannot be undone. Ensure the migration was successful before tearing it down.
 ```
