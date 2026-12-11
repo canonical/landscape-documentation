@@ -67,9 +67,11 @@ html_context = {
     # The docs are written in MyST Markdown; used to build the edit and view links on
     # generated pages without a source file
     "default_source_extension": ".md",
-    # Brand configuration for the leftmost entry in the banner
-    "logo_title": "Canonical",
-    "logo_link_URL": "https://canonical.com",
+    # Brand configuration for the leftmost entry in the banner. This points to the
+    # Landscape product page, as the Sphinx Stack guide recommends for projects that
+    # have their own product page.
+    "logo_title": "Landscape",
+    "logo_link_URL": "https://ubuntu.com/landscape",
     "logo_img_URL": "https://assets.ubuntu.com/v1/82818827-CoF_white.svg",
     # License information to be rendered in the footer
     "author": author,
