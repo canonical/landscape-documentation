@@ -348,7 +348,7 @@ Integrate `landscape-task-handler`'s gRPC route with the `haproxy-route-tcp` end
 juju integrate landscape-task-handler:grpc-haproxy-route lbaas-haproxy:haproxy-route-tcp
 ```
 
-If you enable the optional hostagent messenger or Ubuntu installer attach service, integrate its endpoint with `lbaas-haproxy:haproxy-route`. The external HAProxy connects to the `landscape-server` units over TLS, so also integrate `landscape-server:certificates` with a TLS certificates provider in the Landscape model, and offer that provider's CA endpoint so the external HAProxy can integrate it with `receive-ca-certs`. See {ref}`how-to-wsl-configure-juju-deployment` and {ref}`how-to-ubuntu-installer-configure-landscape-deployment`.
+If you enable the optional hostagent messenger or Ubuntu installer attach service, integrate its endpoint with `lbaas-haproxy:haproxy-route`. The external HAProxy connects to the `landscape-server` units over TLS, so also integrate `landscape-server:certificates` with a TLS certificates provider in the Landscape model, and offer that provider's CA endpoint so the external HAProxy can integrate it with `receive-ca-certs`. This provider must be able to issue certificates for private IP addresses; public ACME providers such as `lego` can't issue the unit certificates. See {ref}`how-to-wsl-configure-juju-deployment` and {ref}`how-to-ubuntu-installer-configure-landscape-deployment`.
 
 ```{important}
 The outbox component on the `landscape-server` units reaches Task Handler through this HAProxy route by hostname, not by IP. If that hostname doesn't resolve on the `landscape-server` units (for example, testing locally without a real domain), add an `/etc/hosts` entry there pointing it at the external HAProxy's IP address.

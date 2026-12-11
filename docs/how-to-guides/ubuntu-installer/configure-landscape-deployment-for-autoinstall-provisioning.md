@@ -52,13 +52,15 @@ This section requires Landscape Server charm revision 595 or later. With these r
 Earlier revisions don't have the `certificates` endpoint, and only support `haproxy-route-tcp` for this endpoint. The installer can't connect through that route, so refresh the charm as described in {ref}`how-to-ubuntu-installer-juju-upgrade`.
 ```
 
-The Ubuntu installer uses gRPC, which requires HTTP/2 to be negotiated with ALPN (`h2`) during the TLS handshake. To support this, the charm and HAProxy work together:
+The Ubuntu installer uses gRPC, which requires HTTP/2 to be negotiated with ALPN (`h2`) during the TLS handshake. To support this, the charm and HAProxy use three certificate-related relations:
 
-- The `ubuntu-installer-attach` service on each Landscape Server unit serves TLS itself, using a certificate that the charm requests from a TLS certificates provider through the `certificates` relation.
-- The `ubuntu-installer-attach-haproxy-route` endpoint uses the `haproxy-route` interface with the HTTPS protocol and external gRPC port `50051`. HAProxy negotiates ALPN `h2` with the installer on port 50051, and re-encrypts the traffic to the backend while verifying the backend certificate.
-- HAProxy must trust the certificate authority (CA) that signed the Landscape Server unit certificates.
+- `landscape-server:certificates` provides the certificate that the `ubuntu-installer-attach` service on each Landscape Server unit serves TLS with. The charm requests the certificate with the unit's private IP address as an IP SAN.
+- `haproxy:receive-ca-certs` provides the CA certificates that HAProxy uses to verify the Landscape Server unit certificates.
+- `haproxy:certificates` provides the certificate that HAProxy presents to the installer on port 50051.
 
-Use the same TLS certificates provider for HAProxy and Landscape Server. This example uses `self-signed-certificates`, which is only suitable for testing. If you already deployed a provider for HAProxy (see {ref}`how-to-migrate-to-26-04-charm`), reuse it.
+The `ubuntu-installer-attach-haproxy-route` endpoint uses the `haproxy-route` interface with the HTTPS protocol and external gRPC port `50051`. HAProxy negotiates ALPN `h2` with the installer, and re-encrypts the traffic to the backend while verifying the backend certificate.
+
+The same TLS certificates provider must issue the Landscape Server unit certificates and provide the CA certificate that HAProxy trusts to verify them. This requirement applies specifically to `landscape-server:certificates` and `haproxy:receive-ca-certs`. This example uses `self-signed-certificates`, which is only suitable for testing:
 
 ```sh
 juju integrate landscape-server:certificates self-signed-certificates:certificates
@@ -66,7 +68,11 @@ juju integrate haproxy:receive-ca-certs self-signed-certificates:send-ca-cert
 juju integrate landscape-server:ubuntu-installer-attach-haproxy-route haproxy:haproxy-route
 ```
 
-If you use a different provider, substitute it in the first two commands, using the endpoint names that provider documents. For example, `manual-tls-certificates` provides `trust_certificate` instead of `send-ca-cert`.
+Use a provider that can issue certificates for private IP addresses. Public ACME providers such as `lego` can't issue the Landscape Server unit certificates when their certificate requests contain private IP SANs.
+
+HAProxy's public-facing certificate is separate from this requirement. HAProxy can present a certificate from a different provider, such as `lego`, on port 50051. If you already integrated `haproxy:certificates` with a provider (see {ref}`how-to-migrate-to-26-04-charm`), keep that integration. For `landscape-server:certificates`, use a provider that can issue certificates for private IP addresses, and integrate the same provider with `haproxy:receive-ca-certs`.
+
+If you use a different provider for the unit certificates, substitute it in the first two commands, using the endpoint names that provider documents. For example, `manual-tls-certificates` provides `trust_certificate` instead of `send-ca-cert`.
 
 ```{important}
 The `haproxy:receive-ca-certs` integration is required. Without it, HAProxy rejects the Ubuntu Installer Attach route and doesn't serve port 50051.
@@ -101,7 +107,7 @@ Revision 595 and later replace that relation with `haproxy-route` over HTTPS. It
    juju refresh landscape-server --channel 26.10/stable
    ```
 
-1. Integrate `landscape-server:certificates` with your TLS certificates provider, and integrate `haproxy:receive-ca-certs` with the same provider, as shown above.
+1. Integrate `landscape-server:certificates` and `haproxy:receive-ca-certs` with the same provider, as described above. This provider must be able to issue certificates for private IP addresses; it doesn't have to be the provider that issues HAProxy's public certificate.
 1. Integrate the endpoint with `haproxy:haproxy-route`:
 
    ```sh
@@ -127,7 +133,7 @@ Then follow {ref}`how-to-ubuntu-installer-verify-connection` to confirm that a g
 
 - **The output has no `ALPN protocol: h2` line:** the endpoint might still be integrated with `haproxy:haproxy-route-tcp`. Run `juju status --relations` to check, and follow {ref}`how-to-ubuntu-installer-juju-upgrade`.
 - **Port 50051 doesn't accept connections:** the route isn't published or HAProxy rejected it. Landscape Server publishes the route only after the unit has a certificate from the `certificates` relation, so confirm that `enable_ubuntu_installer_attach` is `true` and that `landscape-server:certificates` is integrated. HAProxy rejects the route if `haproxy:receive-ca-certs` isn't integrated.
-- **The HAProxy backend is `DOWN`:** HAProxy can't verify the Landscape Server unit certificates. Confirm that `landscape-server:certificates` and `haproxy:receive-ca-certs` are integrated with the same provider.
+- **The HAProxy backend is `DOWN`:** HAProxy can't verify the Landscape Server unit certificates. Confirm that `landscape-server:certificates` and `haproxy:receive-ca-certs` are integrated with the same provider, and that the provider can issue certificates for private IP addresses.
 - **The installer rejects the certificate:** the certificate on port 50051 isn't signed by a CA in the installer's trust store.
 
 ## On a manual install
