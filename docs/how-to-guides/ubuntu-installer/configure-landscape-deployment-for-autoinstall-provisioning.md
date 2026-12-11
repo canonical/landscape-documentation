@@ -70,7 +70,7 @@ juju integrate landscape-server:ubuntu-installer-attach-haproxy-route haproxy:ha
 
 Use a provider that can issue certificates for private IP addresses. Public ACME providers such as `lego` can't issue the Landscape Server unit certificates when their certificate requests contain private IP SANs.
 
-HAProxy's public-facing certificate is separate from this requirement. HAProxy can present a certificate from a different provider, such as `lego`, on port 50051. If you already integrated `haproxy:certificates` with a provider such as `lego` (see {ref}`how-to-migrate-to-26-04-charm`), keep that integration. For `landscape-server:certificates`, use a provider that can issue certificates for private IP addresses, and integrate the same provider with `haproxy:receive-ca-certs`.
+HAProxy's public-facing certificate is separate from this requirement. HAProxy can present a certificate from a different provider, such as `lego`, on port 50051. If you already integrated `haproxy:certificates` with a provider (see {ref}`how-to-migrate-to-26-04-charm`), keep that integration. For `landscape-server:certificates`, use a provider that can issue certificates for private IP addresses, and integrate the same provider with `haproxy:receive-ca-certs`.
 
 If you use a different provider for the unit certificates, substitute it in the first two commands, using the endpoint names that provider documents. For example, `manual-tls-certificates` provides `trust_certificate` instead of `send-ca-cert`.
 
