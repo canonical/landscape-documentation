@@ -331,6 +331,7 @@ SaaS
 sandboxed
 Sanitization
 sanitization
+SANs
 scalable
 scalability
 SDK
