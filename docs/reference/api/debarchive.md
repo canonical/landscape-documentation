@@ -42,7 +42,8 @@ In the request examples, replace `landscape.example.com` with your Landscape Ser
   }
 </style>
 <div id="scalar-app"></div>
-<script src="https://cdn.jsdelivr.net/npm/@scalar/api-reference"></script>
+<!-- Pinned so Scalar updates can't silently change the color overrides below; retest contrast when you update it. -->
+<script src="https://cdn.jsdelivr.net/npm/@scalar/api-reference@1.87.1"></script>
 <script>
   Scalar.createApiReference('#scalar-app', {
     url: '../../../_static/openapi-with-examples.yaml',
@@ -56,9 +57,37 @@ In the request examples, replace `landscape.example.com` with your Landscape Ser
     hideSearch: true,
     hideModels: true,
     hideTestRequestButton: true,
+    documentDownloadType: 'yaml',
     agent: {
       disabled: true,
     },
   });
 </script>
+```
+
+```{raw} html
+<style>
+  /* Accessibility overrides for the Scalar embed (WCAG 1.4.3 and 1.4.1).
+     Scalar sets .light-mode or .dark-mode on the page body and always renders
+     request examples in a .dark-mode card. Its defaults are in CSS cascade
+     layers, so these unlayered rules take precedence. */
+
+  /* HTTP method labels and code literals: at least 4.5:1 on #ffffff and #f2f2f2 */
+  .light-mode {
+    --scalar-color-green: #0e7a20;
+    --scalar-color-red: #c7162b;
+    --scalar-color-yellow: #8f5c00;
+    --scalar-color-orange: #a84400;
+  }
+
+  /* DELETE method labels: at least 4.5:1 on Scalar's dark backgrounds */
+  .dark-mode {
+    --scalar-color-red: #ff6b6b;
+  }
+
+  /* Links in descriptions use the body text color, so the underline must be clearly visible */
+  #scalar-app .markdown a {
+    text-decoration-color: currentColor;
+  }
+</style>
 ```
