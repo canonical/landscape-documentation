@@ -1,0 +1,14 @@
+/* MyST renders headings inside directives (such as tab items) as rubrics, which the
+   Ulwazi theme doesn't style. Style them like h3 headings. */
+p.rubric {
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 2rem;
+  margin: 0 0 1.03083rem;
+  padding-top: 0.46917rem;
+  padding-bottom: 0;
+}
+
+* + p.rubric {
+  padding-top: 1.96917rem;
+}

@@ -10,28 +10,26 @@ import yaml
 # A complete list of built-in Sphinx configuration values:
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
 #
-# The Sphinx Stack uses the Canonical Sphinx theme to keep all documentation consistent
-# and on brand:
-# https://github.com/canonical/canonical-sphinx
+# The Sphinx Stack uses the Ulwazi theme:
+# https://github.com/canonical/ulwazi
 
 #######################
 # Project information #
 #######################
 
-# Project name
-project = "Landscape"
+# Project name. Ulwazi renders this in the header as the link to the documentation
+# home page, so it includes the word "documentation".
+project = "Landscape documentation"
 
 # Author name; used in the default copyright statement in the page footer
 author = "Canonical Ltd."
 
-# The year in the copyright statement. The canonical-sphinx footer renders this as
-# "© {copyright} {author}" (e.g. "© 2026 Canonical Ltd."), matching other Canonical
-# documentation. The documentation content remains licensed under CC-BY-SA.
+# The year in the copyright statement. Ulwazi renders this as "© {copyright} {author}"
+# (e.g. "© 2026 Canonical Ltd.") and shows the license on its own line.
 copyright = f"{datetime.date.today().year}"
 
-# Sidebar documentation title
-# To disable the title, set it to an empty string.
-html_title = project + " documentation"
+# String appended to the title of individual HTML pages
+html_title = project
 
 # Documentation website URL
 # NOTE: The Landscape documentation is published at ubuntu.com/landscape/docs, so the
@@ -46,47 +44,50 @@ ogp_site_name = project
 ogp_image = "https://assets.ubuntu.com/v1/cc828679-docs_illustration.svg"
 
 # Product favicon; shown in bookmarks, browser tabs, etc.
-# html_favicon = "_static/favicon.png"
+# Ulwazi doesn't provide a default favicon, so this keeps the Ubuntu favicon that the
+# previous canonical-sphinx theme supplied.
+html_favicon = "_static/favicon.png"
 
-# Dictionary of values to pass into the Sphinx context for all pages:
-# https://www.sphinx-doc.org/en/master/usage/configuration.html#confval-html_context
+# The theme for the HTML output
+html_theme = "ulwazi"
+
+# Dictionary of values to pass into every page's template.
 html_context = {
-    # Product page URL; can be different from product docs URL
-    "product_page": "ubuntu.com/landscape",
-    # Product tag image; the orange part of your logo, shown in the page header
-    # 'product_tag': '_static/tag.png',
-    # Your Discourse instance URL
+    # Community links for the 'Resources' dropdown menu.
     "discourse": "https://discourse.ubuntu.com/c/project/landscape/89",
-    # Your Mattermost channel URL
     "mattermost": "",
-    # Your Matrix channel URL
     "matrix": "",
-    # Your documentation GitHub repository URL If set, links for viewing the
-    # documentation source files and creating GitHub issues are added at the bottom of
-    # each page.
     "github_url": "https://github.com/canonical/landscape-documentation",
-    # Docs branch in the repo; used in links for viewing the source files
-    "repo_default_branch": "main",
-    # Docs location in the repo; used in links for viewing the source files
+    # Feedback and edit/view links require a valid `github_url`.
+    "feedback": True,
+    # Docs branch and location in the repo; used in links for viewing and editing the
+    # source files
+    "repo_branch": "main",
     "repo_folder": "/docs/",
-    # To enable or disable the Previous / Next buttons at the bottom of pages
-    # Valid options: none, prev, next, both
-    # "sequential_nav": "",
-    # To enable listing contributors on individual pages, set to True
-    "display_contributors": False,
-    # Required for feedback button
-    "github_issues": "enabled",
-    # Passes the top-level 'author' value to the theme
+    # The docs are written in MyST Markdown; used to build the edit and view links on
+    # generated pages without a source file
+    "default_source_extension": ".md",
+    # Brand configuration for the leftmost entry in the banner
+    "logo_title": "Canonical",
+    "logo_link_URL": "https://canonical.com",
+    "logo_img_URL": "https://assets.ubuntu.com/v1/82818827-CoF_white.svg",
+    # License information to be rendered in the footer
     "author": author,
+    "license": {
+        "name": "Apache-2.0",
+        "url": "https://github.com/canonical/landscape-documentation/blob/main/LICENSE",
+    },
+    # Ulwazi's default tracker settings link points to a missing '#tracker-settings'
+    # anchor, which fails WCAG 2.4.1 checks. Use the same markup as ubuntu.com and the
+    # previous footer; the cookie banner script handles the click.
+    # https://github.com/canonical/ulwazi/issues/235
+    "footer": {
+        "entries": [
+            '<a href="" class="js-revoke-cookie-manager muted-link">'
+            "Manage your tracker settings</a>",
+        ],
+    },
 }
-
-# Enables the edit button on pages, linking to the documentation source on GitHub.
-html_theme_options = {
-    "source_edit_link": "https://github.com/canonical/landscape-documentation",
-}
-
-# Project slug; used by canonical-sphinx for the documentation feedback path.
-slug = "landscape/docs"
 
 #######################
 # Sitemap configuration: https://sphinx-sitemap.readthedocs.io/
@@ -117,11 +118,6 @@ sitemap_excludes = [
 ################################
 
 html_static_path = ["_static"]
-# _templates overrides the canonical-sphinx built-in header and footer to add the
-# Google Analytics tag (header) and the "Manage your tracker settings" link
-# (footer). header.html is the built-in template with only the tag added; see
-# https://documentation.ubuntu.com/sphinx-stack/latest/how-to/optional-customisation/enable-google-analytics/
-templates_path = ["_templates"]
 
 #############
 # Redirects #
@@ -138,6 +134,7 @@ rediraffe_redirects = "redirects.txt"
 # Strips '/index.html' from destination URLs when building with 'dirhtml'
 rediraffe_dir_only = True
 
+
 ############################
 # sphinx-llm configuration #
 ############################
@@ -151,6 +148,12 @@ llms_txt_description = textwrap.dedent(
     instances, and IoT devices.
     """
 )
+
+# Generate an 'llms-full.txt' file containing all of the documentation content
+llms_txt_full_build = True
+
+# Suppress warnings from upstream markdown builder
+llms_txt_suppress_unknown_node_warnings = True
 
 # The base URL for references built by sphinx-markdown-builder.
 if os.environ.get("READTHEDOCS"):
@@ -196,15 +199,12 @@ linkcheck_retries = 3
 # Configuration extras #
 ########################
 
-# Custom MyST syntax extensions; see
-# https://myst-parser.readthedocs.io/en/latest/syntax/optional.html
-# NOTE: By default, the following MyST extensions are enabled:
+# MyST configuration
+# NOTE: Ulwazi enables the following MyST extensions when myst_enable_extensions is
+# unset:
 #   - substitution
 #   - deflist
 #   - linkify
-# myst_enable_extensions = set()
-
-# MyST configuration
 myst_heading_anchors = 4
 
 # terraform-docs generates tables with `<a name="...">` HTML anchors and
@@ -215,17 +215,20 @@ suppress_warnings = ["myst.xref_missing"]
 
 # Custom Sphinx extensions; see
 # https://www.sphinx-doc.org/en/master/usage/extensions/index.html
+# NOTE: "ulwazi" must be listed before "sphinx_modern_pdf_style" for the Canonical
+# PDF branding to apply.
 extensions = [
-    "canonical_sphinx",
-    "notfound.extension",
+    "ulwazi",
+    "myst_parser",
+    "sphinx_copybutton",
     "sphinx_design",
     "sphinx_rerediraffe",
     "sphinxcontrib.jquery",
     "sphinxext.opengraph",
     "sphinx_llm.txt",
+    "sphinx_modern_pdf_style",
     "sphinx_roles",
     "sphinxcontrib.cairosvgconverter",
-    "sphinx_last_updated_by_git",
     "sphinx.ext.intersphinx",
     "sphinx_sitemap",
     "sphinxcontrib.mermaid",
@@ -237,13 +240,16 @@ extensions = [
 exclude_patterns = [
     "doc-cheat-sheet*",
     ".venv*",
+    "_dev",
     "reuse/**",
     "**/_includes/**",
 ]
 
 # Adds custom CSS files, located remotely or in 'html_static_path'.
+# custom.css styles rubrics, which the Ulwazi theme doesn't style.
 html_css_files = [
     "https://assets.ubuntu.com/v1/d86746ef-cookie_banner.css",
+    "custom.css",
 ]
 
 # Adds custom JavaScript files, located remotely or in 'html_static_path'.
@@ -253,6 +259,18 @@ html_js_files = [
     "https://assets.ubuntu.com/v1/287a5e8f-bundle.js",
     "overwrite_links.js",
 ]
+
+# Don't publish copies of the source files under '_sources'. Nothing links to them
+# (the view and edit links point to GitHub), and the previous canonical-sphinx theme
+# disabled them too.
+html_copy_source = False
+html_show_sourcelink = False
+
+# Project slug; used by Ulwazi to prefix the links on the 404 page.
+slug = "landscape/docs"
+
+# Apply modern PDF styling and configuration
+set_modern_pdf_config = True
 
 # Specifies a reST snippet to be prepended to each .rst file
 # This defines a :center: role that centers table cell content.
@@ -283,3 +301,23 @@ rst_prolog = """
 if os.path.exists("./reuse/substitutions.yaml"):
     with open("./reuse/substitutions.yaml", "r") as fd:
         myst_substitutions = yaml.safe_load(fd.read())
+
+#########################
+# Canonical URL fix-up #
+#########################
+
+# With the dirhtml builder, Sphinx versions earlier than 8.1 generate canonical URLs
+# that end in '.html', which don't exist on the published site. Furo corrected this,
+# but Ulwazi doesn't yet, so set the canonical URL to the page's directory URL.
+# Remove this once the stack uses Sphinx 8.1 or later, or Ulwazi includes the fix:
+# https://github.com/canonical/sphinx-stack/issues/657
+# https://github.com/canonical/ulwazi/pull/233
+def fix_dirhtml_canonical_url(app, pagename, templatename, context, doctree):
+    if app.builder.name == "dirhtml" and app.config.html_baseurl:
+        context["pageurl"] = app.config.html_baseurl + app.builder.get_target_uri(
+            pagename
+        )
+
+
+def setup(app):
+    app.connect("html-page-context", fix_dirhtml_canonical_url, priority=900)
