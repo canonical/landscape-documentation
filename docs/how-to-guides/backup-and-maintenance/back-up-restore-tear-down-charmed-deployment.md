@@ -34,7 +34,13 @@ For general backup and restore operations within an existing deployment, see [Ba
 
     ```sh
     mkdir -p service-conf
-    juju ssh landscape-server/<unit-id> -- sudo cat /etc/landscape/service.conf > service-conf/<unit-id>.conf
+    juju ssh landscape-server/<unit-id> -- sudo cat /etc/landscape/service.conf | tee service-conf/<unit-id>.conf > /dev/null
+    ```
+
+    A redirect from `juju ssh` can silently produce an empty file. Verify the backup is not empty:
+
+    ```sh
+    wc -l service-conf/<unit-id>.conf
     ```
 
 1. Record the PostgreSQL `operator` password:
@@ -109,6 +115,8 @@ For general backup and restore operations within an existing deployment, see [Ba
     ```sh
     juju scp -- -r postgresql/leader:/var/snap/charmed-postgresql/current/backup .
     ```
+
+    Run this from a writable local directory. The `juju` snap cannot write to hidden paths in your home directory and the copy fails with a `Permission denied` error.
 
 ## Restore
 
@@ -210,6 +218,10 @@ For general backup and restore operations within an existing deployment, see [Ba
     ```sh
     juju ssh landscape-server/leader -- "sudo rm -rf /var/lib/landscape/hash-id-databases/*"
     juju run landscape-server/leader hash-id-databases --wait=30m
+    ```
+
+    ```{note}
+    This step depends on the unit's network access to the archive. On slow or unreliable networks it can exceed the 30-minute wait; if it stalls, check the unit's connectivity to `archive.ubuntu.com` and re-run the action if needed.
     ```
 
 1. Resume Landscape on all units:
