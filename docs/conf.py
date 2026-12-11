@@ -269,6 +269,16 @@ html_show_sourcelink = False
 # Project slug; used by Ulwazi to prefix the links on the 404 page.
 slug = "landscape/docs"
 
+# Read the Docs pull request previews are served from the root of their own domain,
+# not under the slug, so the slug prefix breaks the 404 page's styles and links there.
+# Use the preview's own path instead; other builds keep Ulwazi's slug-based prefix.
+# Remove this once the stack uses an Ulwazi release that includes the fix:
+# https://github.com/canonical/ulwazi/pull/226
+if os.environ.get("READTHEDOCS_VERSION_TYPE") == "external":
+    _preview_path = os.environ.get("READTHEDOCS_CANONICAL_URL", "").split("/")[3:]
+    _preview_path = "/".join(segment for segment in _preview_path if segment)
+    notfound_urls_prefix = f"/{_preview_path}/" if _preview_path else "/"
+
 # Apply modern PDF styling and configuration
 set_modern_pdf_config = True
 
