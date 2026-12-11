@@ -85,3 +85,7 @@ reference/terms/repositories/ explanation/features/repository-mirroring/
 reference/terms/scripts/ explanation/features/remote-script-execution/
 
 reference/terms/series/ explanation/features/repository-mirroring/
+
+how-to-guides/landscape-installation-and-set-up/juju-installation/ how-to-guides/landscape-installation-and-set-up/terraform-juju-deployment/
+
+how-to-guides/landscape-installation-and-set-up/juju-ha-installation/ how-to-guides/landscape-installation-and-set-up/terraform-juju-deployment/

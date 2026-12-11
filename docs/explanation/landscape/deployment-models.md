@@ -12,7 +12,7 @@ myst:
 Landscape can be deployed in different ways depending on the scale and reliability requirements of your deployment. There are two primary deployment models: single-server and multi-server.
 
 - **Single-Server Deployment**: A minimal setup where Landscape Server, PostgreSQL, and RabbitMQ all run on the same machine. This is ideal for small-scale deployments or testing purposes.
-- **Multi-Server Deployment**: A scalable setup with multiple Landscape servers, and multiple instances of HAProxy, PostgreSQL, and RabbitMQ. This is ideal for large-scale, production deployments and can be set up for high-availability deployments.
+- **Multi-Server Deployment**: A scalable setup with multiple instances of Landscape Server, PostgreSQL, and RabbitMQ behind a load balancer (HAProxy). This is ideal for large-scale, production deployments and can be set up for high-availability deployments.
 
 Landscape is also commonly used with other Canonical products.
 
@@ -27,7 +27,7 @@ Single-server deployments should be installed using the {ref}`Quickstart <how-to
 
 This setup provides redundancy and scalability to production and large-scale deployments and can be used in high-availability environments. This deployment uses a load balancer (HAProxy) to distribute requests across multiple Landscape servers, and includes multiple instances of Landscape Server and its components (PostgreSQL and RabbitMQ). Landscape Clients communicate through HAProxy, which then distributes the requests to available Landscape Servers.
 
-Multi-server deployments are usually installed with {ref}`how-to-juju-installation`. For HA deployments, see {ref}`how-to-juju-ha-installation`.
+Multi-server deployments are usually installed with {ref}`how-to-terraform-juju-deployment`, which also covers high-availability setups.
 
 ![Landscape multi-server deployment with the scalable charm](https://assets.ubuntu.com/v1/fbb9e2c3-HA_Deployment_Landscape%20(1).png)
 
