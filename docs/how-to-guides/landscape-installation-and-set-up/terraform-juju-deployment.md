@@ -204,30 +204,24 @@ rabbitmq_server = {
 Do not use `juju add-unit` to scale a Terraform-managed model; the next `terraform apply` would reconcile the drift.
 
 (how-to-header-configure-haproxy-with-ssl-cert)=
-## Configure HAProxy with an SSL certificate
+## Configure SSL certificates
 
-By default, the HAProxy application in this deployment uses a self-signed SSL certificate for HTTPS (`ssl_cert = "SELFSIGNED"` in the variable file). Landscape Clients and your browser won't trust this certificate by default.
+The HAProxy application in this deployment uses self-signed SSL certificates by default (`ssl_cert = "SELFSIGNED"` in the variable file). Landscape Clients and your browser won't trust this certificate.
 
-If you have a valid SSL certificate, configure HAProxy to use it by setting `ssl_cert` and `ssl_key` in the `haproxy` configuration map in `terraform.tfvars`. `fullchain.pem` is the public, full-chain SSL certificate and `privkey.pem` is the certificate's private key. Both values are base64-encoded:
+**Option 1: Manual certificate configuration**
+
+If you have a valid SSL certificate, configure HAProxy to use it by setting `ssl_cert` and `ssl_key` in the `haproxy` configuration map in `terraform.tfvars`. `fullchain.pem` is the public, full-chain SSL certificate and `privkey.pem` is the certificate's private key. Both values are base64-encoded (`base64 fullchain.pem` and `base64 privkey.pem`):
 
 ```hcl
 haproxy = {
   # ...
   config = {
-    default_timeouts            = "queue 60000, connect 5000, client 120000, server 120000"
-    services                    = ""
-    ssl_cert                    = "<base64-encoded fullchain.pem>"
-    ssl_key                     = "<base64-encoded privkey.pem>"
-    global_default_bind_options = "no-tlsv10"
+    # ...
+    ssl_cert = "<base64-encoded fullchain.pem>"
+    ssl_key  = "<base64-encoded privkey.pem>"
+    # ...
   }
 }
-```
-
-You can base64-encode the files with:
-
-```bash
-base64 fullchain.pem
-base64 privkey.pem
 ```
 
 Apply the plan for the change to take effect:
@@ -238,6 +232,21 @@ terraform apply -var model_uuid=<model-uuid> -var-file=terraform.tfvars
 
 ```{warning}
 Do not set `ssl_cert` or `ssl_key` with `juju config`. Terraform owns the application configuration, and a later `terraform apply` can revert values set outside the variable file.
+```
+
+**Option 2: Let's Encrypt with certbot**
+
+If your Landscape instance has a public IP and your FQDN resolves to it:
+
+```bash
+# On a machine with port 80 accessible
+sudo certbot certonly --standalone -d $FQDN --non-interactive --agree-tos --email admin@example.com
+```
+
+This produces `fullchain.pem` and `privkey.pem` files under `/etc/letsencrypt/live/$FQDN/`. Configure HAProxy with them as in Option 1, then apply the plan.
+
+```{note}
+Certificate renewal must be handled manually for 24.04 deployments. Newer releases support automatic certificate management via the `tls-certificates` interface.
 ```
 
 Once your SSL certificate is in place, your Landscape Clients and browser should trust HTTPS connections to your Landscape Server deployment, so long as your certificate remains valid.
