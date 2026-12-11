@@ -23,12 +23,13 @@ alerts
 
 ## Package and repository management
 
-Landscape enables you to control software across your instances, including mirroring repositories and reporting on package state.
+Landscape enables you to control software across your instances, including mirroring repositories and reporting on package state. Start with software management for how these features work together.
 
 ```{toctree}
 :titlesonly:
 :maxdepth: 2
 
+Software management <software-management>
 Repository mirroring <repository-mirroring>
 Package reporting <package-reporting>
 Bulk package management <bulk-package-management>
