@@ -61,7 +61,7 @@ jobs:
           for source_branch in 24.04 26.04 main; do
             docs_version="${source_branch}"
             if [ "${source_branch}" = "main" ]; then
-              docs_version="latest-stable"
+              docs_version="edge"
             fi
 
             for module in charm product; do
@@ -114,5 +114,5 @@ jobs:
               --base main \
               --head "${branch}" \
               --title "chore(docs): update Terraform module reference docs" \
-              --body "Automated regeneration of the Terraform module reference pages for Landscape 24.04 LTS, 26.04 LTS, and latest stable from the 24.04, 26.04, and main branches of canonical/landscape-server-operator."
+              --body "Automated regeneration of the Terraform module reference pages for Landscape 24.04 LTS, 26.04 LTS, and edge from the 24.04, 26.04, and main branches of canonical/landscape-server-operator."
           fi
