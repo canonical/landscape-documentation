@@ -22,7 +22,7 @@ This is the simplest deployment model where Landscape Server and its components 
 {ref}`Debarchive <explanation-server-architecture-deb-archive>` is typically installed on the same machine as Landscape Server, though it can be installed on a separate machine if needed.
 Single-server deployments should be installed using the {ref}`Quickstart <how-to-quickstart-installation>` guide.
 
-![Single-server deployment: three Landscape Clients connect to one Landscape Server, which connects to RabbitMQ and PostgreSQL.](https://assets.ubuntu.com/v1/efcf89cc-Deployment_Landscape%20(1).png)
+![Single-server deployment: three Landscape Clients connect to one Landscape Server, which connects to RabbitMQ and PostgreSQL.](/assets/images/deployment-single-server.png)
 
 ## Multi-Server Deployment
 
@@ -32,7 +32,7 @@ In Juju deployments, the {ref}`Debarchive <explanation-server-architecture-deb-a
 
 Multi-server deployments are usually installed with {ref}`how-to-juju-installation`. For HA deployments, see {ref}`how-to-juju-ha-installation`.
 
-![Multi-server deployment with the scalable charm: Landscape Clients connect to HAProxy, which routes to two Landscape Server units. Both units connect to RabbitMQ and PostgreSQL.](https://assets.ubuntu.com/v1/fbb9e2c3-HA_Deployment_Landscape%20(1).png)
+![Multi-server deployment with the scalable charm: Landscape Clients connect to HAProxy, which routes to two Landscape Server units. Both units connect to RabbitMQ and PostgreSQL.](/assets/images/deployment-multi-server-charm.png)
 
 You can also use the {ref}`Manual <how-to-manual-installation>` installation method for multi-server deployments instead of Juju, but this isn't recommended for HA deployments.
 

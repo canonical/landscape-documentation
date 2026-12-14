@@ -26,7 +26,7 @@ The conceptual information here generally applies across all versions of Landsca
 
 You may want to separate your servers by their role or function. See the following diagram for an example of how this could be configured.
 
-![Role-isolated configuration: a public repository feeds two mirror servers. A separate management server manages the clients, and clients with different profiles get packages from different mirror servers.](https://assets.ubuntu.com/v1/f2e33f10-Role-isolated-repo-mirrors-landscape.png)
+![Role-isolated configuration: a public repository feeds two mirror servers. A separate management server manages the clients, and clients with different profiles get packages from different mirror servers.](/assets/images/tiered-mirrors-role-isolated.png)
 
 In the diagram, there are three separate Landscape Server instances. The management server functions as a global management server that manages the clients, which can also be grouped into different repository profiles that are assigned by the management server. The repository mirror servers are separated from the management server and contain the packages available to the clients based on the clients’ profiles.
 
@@ -91,7 +91,7 @@ In the **Activities** menu in the sidebar, a new activity named "Apply repositor
 
 You may want completely isolated networks. See the following diagram for an example of how this could be configured.
 
-![Network-isolated configuration: a public repository feeds a Tier 1 global server, which feeds three Tier 2 network servers. Each Tier 2 server is in its own network and serves its own clients.](https://assets.ubuntu.com/v1/354e4a2c-Network-isolated-repo-mirrors-landscape%20(1).png)
+![Network-isolated configuration: a public repository feeds a Tier 1 global server, which feeds three Tier 2 network servers. Each Tier 2 server is in its own network and serves its own clients.](/assets/images/tiered-mirrors-network-isolated.png)
 
 In the diagram, there are two layers of Landscape Server instances: Tier 1 and Tier 2. The Tier 1 server acts as a global server that filters packages from the public repositories, and the Tier 2 servers contain the packages that will be distributed to the clients.
 

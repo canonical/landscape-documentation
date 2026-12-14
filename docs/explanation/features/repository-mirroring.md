@@ -141,7 +141,7 @@ The following example illustrates how a Landscape administrator could use reposi
 
 **Repository mirroring process**
 
-![Example mirroring process: mirrors of the Resolute 26.04 release, updates, and security pockets are published to test-target and prod-target. The test-profile and prod-profile apply them to clients tagged test-tag and prod-tag.](/assets/images/repository-mirroring-2604.jpg)
+![Example mirroring process: mirrors of an Ubuntu series' release, updates, and security pockets are published to test-target and prod-target. The test-profile and prod-profile apply them to clients tagged test-tag and prod-tag.](/assets/images/repository-mirroring-2604.jpg)
 
 Consider the following example scenario which illustrates how a user could use repository mirroring in Landscape:
 
@@ -221,7 +221,7 @@ The following image demonstrates an example hierarchy of the previous terms, sho
 
 **Repository mirror hierarchy**
 
-![Repository hierarchy: a repository contains a series, which contains the release, updates, and security pockets. Each pocket contains the main, restricted, universe, and multiverse components, which contain packages.](https://assets.ubuntu.com/v1/abfbe7d9-Landscape_RepoMirrorHierarchy_v4.png)
+![Repository hierarchy: a repository contains a series, which contains the release, updates, and security pockets. Each pocket contains the main, restricted, universe, and multiverse components, which contain packages.](/assets/images/repository-mirror-hierarchy.png)
 
 ## An example repository mirroring process
 
@@ -232,7 +232,7 @@ The following diagram provides an example of how packages from the Ubuntu reposi
 
 **Repository mirroring process**
 
-![Example mirroring process: the release, updates, and security pockets of the Jammy 22.04 series feed a pull pocket. A profile applies the pull pocket to tagged clients.](https://assets.ubuntu.com/v1/091b20af-Landscape_RepoMirroringProcess_Final.png)
+![Example mirroring process: the release, updates, and security pockets of an Ubuntu series feed a pull pocket. A profile applies the pull pocket to tagged clients.](/assets/images/repository-mirroring-pre-2604.png)
 
 Using this diagram as a reference, consider the following example scenario which illustrates how a user could use repository mirroring in Landscape:
 
