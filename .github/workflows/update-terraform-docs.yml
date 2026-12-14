@@ -23,6 +23,13 @@ jobs:
         with:
           token: ${{ secrets.LANDSCAPE_SYNC_TOKEN }}
 
+      - name: Checkout landscape-server-operator 24.04
+        uses: actions/checkout@v5
+        with:
+          repository: canonical/landscape-server-operator
+          ref: "24.04"
+          path: vendor/landscape-server-operator-24.04
+
       - name: Checkout landscape-server-operator 26.04
         uses: actions/checkout@v5
         with:
@@ -51,10 +58,9 @@ jobs:
         run: |
           mkdir -p docs/reference/charm/_includes
 
-          for source_branch in 26.04 main; do
-            if [ "${source_branch}" = "26.04" ]; then
-              docs_version="26.04"
-            else
+          for source_branch in 24.04 26.04 main; do
+            docs_version="${source_branch}"
+            if [ "${source_branch}" = "main" ]; then
               docs_version="26.10"
             fi
 
@@ -108,5 +114,5 @@ jobs:
               --base main \
               --head "${branch}" \
               --title "chore(docs): update Terraform module reference docs" \
-              --body "Automated regeneration of the Terraform module reference pages for Landscape 26.04 LTS and 26.10+ from the 26.04 and main branches of canonical/landscape-server-operator."
+              --body "Automated regeneration of the Terraform module reference pages for Landscape 24.04 LTS, 26.04 LTS, and 26.10+ from the 24.04, 26.04, and main branches of canonical/landscape-server-operator."
           fi
