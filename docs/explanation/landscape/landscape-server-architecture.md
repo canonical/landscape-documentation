@@ -9,19 +9,7 @@ myst:
 
 Landscape Server is the server-side component of the Landscape ecosystem. It is made up of a collection of services. This document explains these services, their purposes, and their relationships to each other and external components.
 
-![Landscape Service Diagram](/assets/images/landscape-services.jpg "Landscape Services")
-
-```{dropdown} Diagram description
-Clients connect through the reverse proxy to the services in a Landscape Server unit:
-
-- Web browsers: Appserver and Async frontend
-- API clients: API
-- dput or FTP clients: Package upload
-- Landscape Clients: Pingserver and Message system
-- Ubuntu Pro for WSL: Hostagent messenger, over gRPC
-
-Most services connect to PostgreSQL over TCP/IP, and several connect to RabbitMQ Server over AMQP. Appserver and API also connect to Package search, and Secrets connects to HashiCorp Vault.
-```
+![Web browsers, API clients, dput or FTP clients, Landscape Clients, and Ubuntu Pro for WSL connect through a reverse proxy to the services in a Landscape Server unit. Most services connect to PostgreSQL, several connect to RabbitMQ Server, and Secrets connects to HashiCorp Vault.](/assets/images/landscape-services.jpg "Landscape Services")
 
 A Landscape Server deployment has eight required services:
 
