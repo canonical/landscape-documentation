@@ -28,7 +28,14 @@ jobs:
         with:
           repository: canonical/landscape-server-operator
           ref: "26.04"
-          path: vendor/landscape-server-operator
+          path: vendor/landscape-server-operator-26.04
+
+      - name: Checkout landscape-server-operator main
+        uses: actions/checkout@v5
+        with:
+          repository: canonical/landscape-server-operator
+          ref: main
+          path: vendor/landscape-server-operator-main
 
       - name: Install terraform-docs
         run: |
@@ -40,21 +47,31 @@ jobs:
           chmod +x terraform-docs
           sudo mv terraform-docs /usr/local/bin/terraform-docs
 
-      - name: Render charm module docs
+      - name: Render versioned module docs
         run: |
-          terraform-docs markdown table \
-            --hide-empty \
-            vendor/landscape-server-operator/terraform/charm \
-            --output-file "$(pwd)/docs/reference/charm/terraform-charm-module.md" \
-            --output-mode inject
+          mkdir -p docs/reference/charm/_includes
 
-      - name: Render landscape-scalable product module docs
-        run: |
-          terraform-docs markdown table \
-            --hide-empty \
-            vendor/landscape-server-operator/terraform/product/modules/landscape-scalable \
-            --output-file "$(pwd)/docs/reference/charm/terraform-product-modules.md" \
-            --output-mode inject
+          for source_branch in 26.04 main; do
+            if [ "${source_branch}" = "26.04" ]; then
+              docs_version="26.04"
+            else
+              docs_version="26.10"
+            fi
+
+            for module in charm product; do
+              if [ "${module}" = "charm" ]; then
+                module_path="terraform/charm"
+              else
+                module_path="terraform/product/modules/landscape-scalable"
+              fi
+
+              terraform-docs markdown table \
+                --anchor=false \
+                --hide-empty \
+                "vendor/landscape-server-operator-${source_branch}/${module_path}" \
+                --output-file "$(pwd)/docs/reference/charm/_includes/terraform-${module}-module-${docs_version}.md"
+            done
+          done
 
       - name: Remove vendored checkout
         run: rm -rf vendor
@@ -71,7 +88,7 @@ jobs:
 
           branch="terraform-module-docs"
           git checkout -B "${branch}"
-          git add docs/reference/charm/terraform-charm-module.md docs/reference/charm/terraform-product-modules.md
+          git add docs/reference/charm/_includes/terraform-*.md
           git commit -m "chore(docs): update Terraform module reference docs"
           git push -f origin "${branch}"
 
@@ -91,5 +108,5 @@ jobs:
               --base main \
               --head "${branch}" \
               --title "chore(docs): update Terraform module reference docs" \
-              --body "Automated regeneration of the Terraform module reference pages for Landscape 26.04 LTS from the 26.04 branch of canonical/landscape-server-operator."
+              --body "Automated regeneration of the Terraform module reference pages for Landscape 26.04 LTS and 26.10+ from the 26.04 and main branches of canonical/landscape-server-operator."
           fi
