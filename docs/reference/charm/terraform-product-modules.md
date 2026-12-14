@@ -26,11 +26,11 @@ This reference covers the module on the `26.04` branch of the `landscape-server-
 
 ````
 
-````{tab-item} Landscape Server 26.10+
+````{tab-item} Landscape Server latest stable (latest-stable/stable channel)
 
 This reference covers the module on the `main` branch of the `landscape-server-operator` repository. See the [module source](https://github.com/canonical/landscape-server-operator/tree/main/terraform/product/modules/landscape-scalable) for its implementation.
 
-```{include} _includes/terraform-product-module-26.10.md
+```{include} _includes/terraform-product-module-latest-stable.md
 ```
 
 ````
