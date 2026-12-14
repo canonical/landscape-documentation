@@ -41,22 +41,13 @@ Repository mirroring in Landscape is based on these main concepts:
 ```{mermaid}
 graph TD
     accTitle: Relationships between repository mirroring entities
-    accDescr: Mirrors and local repositories are sources for publications, which publish to publication targets. Publication targets serve repositories to client machines, and repository profiles apply APT sources to them.
+    accDescr: Mirrors and local repositories are sources for publications. Publications publish to publication targets, which serve repositories to client machines. Repository profiles apply APT sources to client machines and use the publication target's repository URL.
     A[Mirror] -->|Source for| C[Publication]
     B[Local Repository] -->|Source for| C
     C -->|Publishes to| D[Publication Target]
     D -->|Serves repository to| E[Client Machines]
     F[Repository Profile] -->|Applies APT sources to| E
     D -.->|Repository URL used in profile| F
-```
-
-```{dropdown} Diagram description
-- A mirror is a source for a publication.
-- A local repository is a source for a publication.
-- A publication publishes to a publication target.
-- A publication target serves the repository to client machines.
-- A repository profile applies APT sources to client machines.
-- The publication target's repository URL is used in the repository profile.
 ```
 
 (explanation-repo-mirroring-2604-mirrors)=
@@ -150,7 +141,7 @@ The following example illustrates how a Landscape administrator could use reposi
 
 **Repository mirroring process**
 
-![Repository mirror process](/assets/images/repository-mirroring-2604.jpg)
+![Example mirroring process: mirrors of the Resolute 26.04 release, updates, and security pockets are published to test-target and prod-target. The test-profile and prod-profile apply them to clients tagged test-tag and prod-tag.](/assets/images/repository-mirroring-2604.jpg)
 
 Consider the following example scenario which illustrates how a user could use repository mirroring in Landscape:
 
@@ -230,7 +221,7 @@ The following image demonstrates an example hierarchy of the previous terms, sho
 
 **Repository mirror hierarchy**
 
-![Repository mirror hierarchy](https://assets.ubuntu.com/v1/abfbe7d9-Landscape_RepoMirrorHierarchy_v4.png)
+![Repository hierarchy: a repository contains a series, which contains the release, updates, and security pockets. Each pocket contains the main, restricted, universe, and multiverse components, which contain packages.](https://assets.ubuntu.com/v1/abfbe7d9-Landscape_RepoMirrorHierarchy_v4.png)
 
 ## An example repository mirroring process
 
@@ -241,7 +232,7 @@ The following diagram provides an example of how packages from the Ubuntu reposi
 
 **Repository mirroring process**
 
-![Repository mirror process](https://assets.ubuntu.com/v1/091b20af-Landscape_RepoMirroringProcess_Final.png)
+![Example mirroring process: the release, updates, and security pockets of the Jammy 22.04 series feed a pull pocket. A profile applies the pull pocket to tagged clients.](https://assets.ubuntu.com/v1/091b20af-Landscape_RepoMirroringProcess_Final.png)
 
 Using this diagram as a reference, consider the following example scenario which illustrates how a user could use repository mirroring in Landscape:
 
