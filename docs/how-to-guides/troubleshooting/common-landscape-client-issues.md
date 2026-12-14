@@ -326,9 +326,9 @@ A pending registration can belong to an existing machine instead of a new one. T
 
 ### Solution
 
-Note that this must be done in the *classic* web portal.
+Map the pending registration to the existing machine entry instead of accepting it as a new machine. In the web portal, {ref}`replace the existing instance from its pending registration <how-to-web-portal-replace-existing-instances>`.
 
-Map the pending registration to the existing machine entry instead of accepting it as a new machine. In the legacy web portal, use the **Computer** field on the pending registration form to select the existing registered computer. Then **Accept** the registration.
+Alternatively, in the legacy web portal, use the **Computer** field on the pending registration form to select the existing registered computer. Then **Accept** the registration.
 
 (heading-client-duplicate-instances)=
 ## Client appears as a duplicate instance/machine
