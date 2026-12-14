@@ -102,7 +102,9 @@ If an existing instance loses its registration (for example, after a reinstall o
 No duplicate instance is created. Each existing instance keeps its access group and takes the pending instance's title and hostname. Its package, user, and network inventory is re-synchronized.
 
 ```{note}
-WSL instances may be matched automatically to an existing instance with the same name on their host, regardless of the existing instance selected in this workflow.
+For a pending WSL instance, Landscape looks for a registered WSL instance on the same host with exactly the same title. Matching is case-sensitive and does not use the hostname.
+
+If an exact match exists, Landscape replaces it instead of any different instance you selected. If no exact match exists, Landscape replaces the selected instance. If multiple instances on the host have the same title, the replacement target can depend on the Landscape Server version.
 ```
 
 ## Remove instances
