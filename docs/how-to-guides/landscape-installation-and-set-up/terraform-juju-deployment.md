@@ -227,6 +227,8 @@ tls_certificates = {
 }
 ```
 
+When the Hostagent Messenger or Ubuntu Installer Attach service is enabled, the module also integrates `tls_certificates` with `landscape-server:certificates`, so the provider must be able to issue certificates for private IP addresses. Public ACME providers such as `lego` can't issue the Landscape Server unit certificates.
+
 ## Using a shared, cross-model HAProxy (LBaaS)
 
 Instead of deploying a dedicated HAProxy into the same model, you can integrate Landscape Server with an HAProxy already deployed in another model and shared out as a [Juju cross-model offer](https://canonical.com/juju/docs/juju-cli/latest/howto/manage-offers/) of its `haproxy-route` endpoint. This is useful when a single HAProxy fronts multiple applications or models.
