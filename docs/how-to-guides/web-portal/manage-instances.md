@@ -104,7 +104,7 @@ No duplicate instance is created. Each existing instance keeps its access group 
 ```{note}
 For a pending WSL instance, Landscape automatically looks for a registered WSL instance on the same host with exactly the same title. Matching is case-sensitive and does not use the hostname.
 
-If an exact match exists, Landscape replaces it instead of the selected instance. If no exact match exists, Landscape replaces the selected instance. If multiple instances on the host have the same title, the replacement target can depend on the Landscape Server version.
+If an exact match exists, Landscape replaces it instead of the selected instance. If no exact match exists, Landscape replaces the selected instance.
 ```
 
 ## Remove instances
