@@ -161,7 +161,7 @@ When using HAProxy charm from the `2.8/x` track, the `ssl_cert` and `ssl_key` ch
 
 #### Hostagent Messenger (WSL)
 
-The Hostagent Messenger service is optional and only needs to be enabled if using {ref}`Landscape's WSL integration <how-to-guides-wsl-integration-index>`. To use the service with the charm, enable it via [the `enable_hostagent_messenger` charm config option](https://charmhub.io/landscape-server/configurations?channel=26.04/stable#enable_hostagent_messenger) and integrate it with HAProxy via the `haproxy-route` interface. The service is served over HTTPS, so also integrate the Landscape Server units with your TLS certificates provider (from Step 3), and HAProxy with the provider's CA:
+The Hostagent Messenger service is optional and only needs to be enabled if using {ref}`Landscape's WSL integration <how-to-guides-wsl-integration-index>`. To use the service with the charm, enable it via [the `enable_hostagent_messenger` charm config option](https://charmhub.io/landscape-server/configurations?channel=26.04/stable#enable_hostagent_messenger) and integrate it with HAProxy via the `haproxy-route` interface. The service is served over HTTPS, so also integrate the Landscape Server units with a TLS certificates provider, and HAProxy with the same provider's CA. This provider must be able to issue certificates for private IP addresses; it doesn't have to be the provider from Step 3 that issues HAProxy's public certificate, and public ACME providers such as `lego` can't issue the unit certificates:
 
 ```sh
 juju config landscape-server enable_hostagent_messenger=true
@@ -174,7 +174,7 @@ See {ref}`how-to-wsl-configure-juju-deployment` for the CA endpoint of each prov
 
 #### Ubuntu Installer Attach
 
-The Ubuntu Installer Attach service is optional and requires the `landscape-ubuntu-installer-attach` package. If you are {ref}`using Landscape to provision an autoinstall file <how-to-ubuntu-installer-set-up-landscape>`, enable the service via [the `enable_ubuntu_installer_attach` charm config option](https://charmhub.io/landscape-server/configurations?channel=26.04/stable#enable_ubuntu_installer_attach) and integrate it with HAProxy via the `haproxy-route` interface. The service is served over HTTPS, so also integrate the Landscape Server units with your TLS certificates provider (from Step 3), and HAProxy with the provider's CA:
+The Ubuntu Installer Attach service is optional and requires the `landscape-ubuntu-installer-attach` package. If you are {ref}`using Landscape to provision an autoinstall file <how-to-ubuntu-installer-set-up-landscape>`, enable the service via [the `enable_ubuntu_installer_attach` charm config option](https://charmhub.io/landscape-server/configurations?channel=26.04/stable#enable_ubuntu_installer_attach) and integrate it with HAProxy via the `haproxy-route` interface. The service is served over HTTPS, so also integrate the Landscape Server units with a TLS certificates provider, and HAProxy with the same provider's CA. This provider must be able to issue certificates for private IP addresses; it doesn't have to be the provider from Step 3 that issues HAProxy's public certificate, and public ACME providers such as `lego` can't issue the unit certificates:
 
 ```bash
 juju config landscape-server enable_ubuntu_installer_attach=true
