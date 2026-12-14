@@ -9,13 +9,7 @@ myst:
 
 Landscape consists of several services and dependencies. This document lists the network settings and protocols required for communication between the Landscape Server components, as well as between Landscape Clients and the Server. For details on each Landscape Server component, see the {ref}`explanation-server-architecture`.
 
-![Landscape Network Diagram](/assets/images/landscape-server-networking.jpg "Landscape Networking")
-
-```{dropdown} Diagram description
-- Web browsers, API clients, dput or FTP clients, Landscape Clients, and Ubuntu Pro for WSL connect to the reverse proxy over HTTP or HTTPS.
-- The reverse proxy forwards this traffic to Landscape Server over HTTP or HTTPS.
-- Landscape Server connects to PostgreSQL over TCP/IP and to RabbitMQ Server over AMQP.
-```
+![Web browsers, API clients, dput or FTP clients, Landscape Clients, and Ubuntu Pro for WSL connect over HTTP or HTTPS to a reverse proxy, which forwards traffic to Landscape Server. Landscape Server connects to PostgreSQL over TCP/IP and to RabbitMQ Server over AMQP.](/assets/images/landscape-server-networking.jpg "Landscape Networking")
 
 ## External network traffic
 

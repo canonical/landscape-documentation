@@ -89,5 +89,11 @@ In the request examples, replace `landscape.example.com` with your Landscape Ser
   #scalar-app .markdown a {
     text-decoration-color: currentColor;
   }
+
+  /* The operation links in each endpoint list use the body text color and have no other cue */
+  #scalar-app a.endpoint .endpoint-path {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
 </style>
 ```
