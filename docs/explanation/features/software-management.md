@@ -17,11 +17,11 @@ This page explains how to use Landscape to understand and manage software across
 
 ## Understand the software on your instances
 
-Landscape shows the software installed on each managed instance and the deb package versions available to it. Landscape Client reports this information from each managed instance to Landscape Server. For deb packages, you can see the installed version, other available versions, and whether an upgrade is available. For snaps, you can see the installed version, the tracked channel, and whether the snap is held.
+Landscape shows the software installed on each managed instance. For deb packages, you can see the installed version, other available versions, and whether an upgrade is available. For snaps, you can see the installed version, tracked channel, and hold status.
 
-Two instances with the same package installed might not have the same versions or upgrades available. Differences in package availability can result from how the instances receive their software, which is explained later in {ref}`explanation-software-management-sources`.
+This information helps you identify differences across your estate. Two instances can have the same package installed but have different versions or upgrades available. Package availability can differ between instances, as explained later in {ref}`explanation-software-management-sources`.
 
-Landscape shows the software information most recently reported by each instance rather than querying the instance when you view it. If an instance hasn't reported recently, the information might no longer reflect its current state.
+Landscape shows the latest software information it has received from each instance. If an instance hasn't reported recently, the information might not reflect its current state.
 
 This information helps you decide what needs to change across your estate.
 
