@@ -13,7 +13,7 @@ In this deployment, Terraform manages the Landscape applications and their Juju 
 Make sure you have `juju` installed. You can install it as a snap with the following command:
 
 ```bash
-sudo snap install juju --classic
+sudo snap install juju --classic --channel=3/stable
 ```
 
 Make sure you also have [Terraform](https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli) or [OpenTofu](https://opentofu.org/docs/intro/install/) installed.
@@ -214,7 +214,8 @@ postgresql = {
 }
 
 rabbitmq_server = {
-  units = 3
+  channel = "3.12/stable"
+  units   = 3
 }
 ```
 
@@ -223,7 +224,7 @@ TLS is not configured on the `haproxy` object itself: the `2.8/stable` HAProxy c
 ```hcl
 tls_certificates = {
   charm_name = "manual-tls-certificates"
-  channel    = "latest/stable"
+  channel    = "1/stable"
 }
 ```
 
