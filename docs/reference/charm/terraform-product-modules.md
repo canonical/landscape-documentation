@@ -8,16 +8,7 @@ The Landscape Scalable product module deploys a complete self-hosted Landscape e
 
 `````{tab-set}
 
-````{tab-item} Landscape Server 24.04 LTS
-
-This reference covers the module on the `24.04` branch of the `landscape-server-operator` repository. See the [24.04 branch](https://github.com/canonical/landscape-server-operator/tree/24.04) for its implementation.
-
-```{include} _includes/terraform-product-module-24.04.md
-```
-
-````
-
-````{tab-item} Landscape Server 26.04 LTS
+````{tab-item} 26.04 LTS
 
 This reference covers the module on the `26.04` branch of the `landscape-server-operator` repository. See the [module source](https://github.com/canonical/landscape-server-operator/tree/26.04/terraform/product/modules/landscape-scalable) for its implementation.
 
@@ -26,7 +17,16 @@ This reference covers the module on the `26.04` branch of the `landscape-server-
 
 ````
 
-````{tab-item} Landscape Server edge
+````{tab-item} 24.04 LTS
+
+This reference covers the module on the `24.04` branch of the `landscape-server-operator` repository. See the [24.04 branch](https://github.com/canonical/landscape-server-operator/tree/24.04) for its implementation.
+
+```{include} _includes/terraform-product-module-24.04.md
+```
+
+````
+
+````{tab-item} Development
 
 This reference covers the module on the `main` branch of the `landscape-server-operator` repository. See the [module source](https://github.com/canonical/landscape-server-operator/tree/main/terraform/product/modules/landscape-scalable) for its implementation.
 
