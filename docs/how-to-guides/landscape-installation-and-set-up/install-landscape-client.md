@@ -137,7 +137,7 @@ This method is suitable if it's available during a machine's provisioning stage.
    apt:
      sources:
        trunk-testing-ppa:
-         source: ppa:landscape/self-hosted-24.04
+         source: ppa:landscape/self-hosted-26.04
    ```
 
 1. Configure `landscape-client`. Landscape SaaS users should omit `url` and `ping_url`:
