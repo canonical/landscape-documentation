@@ -27,7 +27,7 @@ This information helps you decide what needs to change across your estate.
 
 ## Change and maintain installed software
 
-Once you know which instances need attention, you can change their software now or define how Landscape should maintain it over time.
+Landscape provides different ways to manage installed software depending on whether you need to make a change now, maintain an ongoing package requirement, or apply available upgrades on a schedule.
 
 ### Make an immediate change
 
@@ -43,7 +43,7 @@ Every package profile belongs to an {ref}`access group <how-to-web-portal-manage
 
 ### Keep installed software updated
 
-Package requirements maintain whether specific packages are installed or absent. Regular upgrade schedules serve a different purpose: they keep eligible software current without requiring an administrator to start each upgrade. An {ref}`upgrade profile <how-to-web-portal-use-upgrade-profiles>` can apply all available deb package upgrades or only security upgrades. Different groups of instances can follow schedules that match their maintenance needs.
+You can use an {ref}`upgrade profile <how-to-web-portal-use-upgrade-profiles>` to apply available deb package upgrades on a recurring schedule. The profile can apply all available upgrades or limit the schedule to security upgrades. Different groups of instances can follow schedules that match their maintenance needs.
 
 Landscape starts upgrades according to the schedule, although the installation time can vary between instances. For other ways to apply security updates, see {ref}`how-to-apply-security-updates`. For kernel updates and Livepatch, see {ref}`how-to-web-portal-manage-livepatch`.
 
@@ -56,7 +56,7 @@ Installing or upgrading a deb package depends on whether the requested package o
 
 An instance gets deb packages from its configured repositories. Its APT sources identify those repositories and determine which packages and versions are available. If the configured repositories provide the software you need, you can use Landscape to install packages, maintain package requirements, and schedule upgrades without changing the sources.
 
-Repository management becomes useful when your organization needs more control over the packages it distributes. For example, you might want to limit the content copied from an upstream repository, make new content available to a test group before production, or distribute deb packages that your organization builds. Repository management is available in self-hosted Landscape, but not in Landscape SaaS.
+Repository management gives your organization more control over the packages it distributes. For example, you might want to limit the content copied from an upstream repository, make new content available to a test group before production, or distribute deb packages that your organization builds. Repository management is available in self-hosted Landscape, but not in Landscape SaaS.
 
 Repository management controls which packages are available to instances. The package operations, requirements, and upgrade schedules described earlier control what Landscape installs or updates.
 
