@@ -142,6 +142,7 @@ HAProxy
 haproxy
 HashiCorp
 hardcoded
+Hardlink
 HashiCorp’s
 HashiCorp's
 hashid
@@ -332,6 +333,7 @@ SaaS
 sandboxed
 Sanitization
 sanitization
+SANs
 scalable
 scalability
 SDK

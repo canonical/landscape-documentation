@@ -855,10 +855,10 @@ Landscape leverages Apache as the front-end web service to access Landscape Serv
 
 Modify the configuration file `/etc/apache2/apache2.conf`. See the sample provided here {ref}`header-sample-apache2-files`. The following modifications are changed from the default `/etc/apache2/apache2.conf` file:
 
-- The common log format is modified to:
+- A dedicated STIG log format is added:
 
     ```ini
-    LogFormat "%a %A %h %H %l %m %s %t %u %U \"%{Referer}i\" "
+    LogFormat "%a %A %h %H %l %m %s %t %u %U \"%{Referer}i\" " disa_stig
     ```
 
 - `HTTPOnly` and `Secure` headers are added to prevent all cookies from access to client-side scripting to reduce XSS and session hijacking.
@@ -1553,7 +1553,7 @@ sudo snap restart landscape-outbox
 See {ref}`how to configure the outbox <how-to-configure-outbox>` for additional information.
 
 
-#### Install and configure the Landscape Deb Archive
+#### Install and configure Debarchive
 
 The `landscape-debarchive` snap is required for repository management from Landscape 26.04 LTS onwards. Follow the instructions in the {ref}`dedicated guide <how-to-debarchive-repository-management>`. When configuring connections to the database, be sure to follow the instructions to connect using SSL. It is recommended to create a separate `landscape_debarchive` user for the database, which will require its own client certificates.
 

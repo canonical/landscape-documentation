@@ -12,7 +12,7 @@ This guide walks you through installing and configuring the `landscape-debarchiv
 Debarchive was introduced in **Landscape 26.04 LTS**.
 
 ```{note}
-This guide covers snap-based Manual and Quickstart installations. If you deployed Landscape with Juju, see {ref}`how-to-juju-ha-installation` instead.
+This guide covers Manual and Quickstart installations, where you install Debarchive as the `landscape-debarchive` snap. If you deployed Landscape with Juju, see {ref}`how-to-juju-ha-installation` instead.
 ```
 
 ## Prerequisites
@@ -125,10 +125,13 @@ The available settings and their defaults are:
 | Database SSL client key | `deb.archive.database.ssl-key` | *(empty)* — path to the private key for the client certificate; must be set together with the SSL certificate |
 | Logging level | `deb.archive.logging.level` | `info` |
 | Human-readable logs | `deb.archive.logging.human-readable` | `false` |
+| Allow private IP addresses | `deb.archive.allow-private-ips` | `false` |
 | Filesystem storage path | `deb.archive.filesystem-storage-path` | `$SNAP_COMMON/filesystem_storage` |
 | Filesystem published root | `deb.archive.filesystem-published-root` | `$SNAP_COMMON/publications` |
 | Pagination secret | `deb.archive.pagination.secret` | *(empty, read from service.conf)* |
 | JWT secret | `deb.archive.jwt.secret` | *(empty, read from service.conf)* |
+| Temporal address | `deb.archive.temporal.address` | *(empty)*. See {ref}`how-to-debarchive-temporal` |
+| Temporal namespace | `deb.archive.temporal.namespace` | `debarchive` |
 
 For example, to point at a database server on a different host:
 
@@ -148,6 +151,32 @@ sudo snap restart landscape-debarchive
 
 The snap automatically restarts when configuration changes are applied via `snap set`.
 
+(how-to-debarchive-allow-private-ips)=
+### (Optional) Allow private-network object storage endpoints
+
+For security, Debarchive blocks publication targets whose endpoints resolve to private, loopback, link-local, or unspecified network addresses. This protects against server-side request forgery (SSRF), where an attacker with access to the web portal could make the service send requests to internal hosts. The check applies to the endpoint URL of S3 publication targets and to the authentication and storage URLs of Swift publication targets.
+
+If you use an object store on your internal network (for example, MinIO or OpenStack Swift on a private subnet), creating or publishing to the publication target fails with an error such as:
+
+```text
+storage credentials validation failed: publication target backend configuration is invalid: invalid S3 endpoint URL: cannot allow host "<hostname>": address blocked for security: private network address
+```
+
+For Swift publication targets, the error instead refers to the invalid Swift auth URL or storage URL.
+
+To allow endpoints on private networks, enable the setting:
+
+```bash
+sudo snap set landscape-debarchive deb.archive.allow-private-ips=true
+```
+
+When this setting is enabled, `http://` URLs are also accepted for S3 endpoints and Swift authentication and storage URLs; otherwise, only `https://` URLs are accepted.
+
+```{warning}
+Keep `deb.archive.allow-private-ips` set to `false` unless you need to publish to an object store on a private network. Enabling it removes the SSRF protection, so anyone who can create or edit publication targets can point Debarchive at arbitrary internal hosts, including localhost and link-local addresses such as cloud metadata services.
+```
+
+(how-to-debarchive-filesystem-publications)=
 ## Configure the root directory for filesystem publications
 
 When you publish a repository to a filesystem target, Debarchive writes the published repository tree to a location on disk. The `filesystem-published-root` setting defines the base directory that is combined with each publication target's configured path to form the full output location.
@@ -160,95 +189,15 @@ sudo snap set landscape-debarchive deb.archive.filesystem-published-root=/srv/pu
 
 The directory must exist and be writable by the snap. After the setting is applied, any new filesystem publication will write its repository tree under the specified root, joined with the target path configured in the publication.
 
-For example, if the published root is `/srv/published-repos` and a publication target has the path `myrepo/ubuntu`, the resulting published repository will be located at `/srv/published-repos/myrepo/ubuntu`.
+For example, if the published root is `/srv/published-repos` and a publication target has the path `/myrepo/ubuntu`, the resulting published repository will be located at `/srv/published-repos/myrepo/ubuntu`. The web portal requires a filesystem publication target's path to start with `/`, but the path is still relative to the published root, not to the root of the filesystem.
 
-Landscape itself does not serve filesystem publication targets. Instead, you must configure a web server to serve your packages from your filesystem. The example configurations for Apache and Nginx below illustrate how you can achieve this. Both examples configure the service to listen on port 8000 to avoid conflicts with Landscape Server.
+Landscape itself does not serve filesystem publication targets. To make published repositories available to clients, serve them with a web server. The following example configurations for Apache and Nginx show how to do this. Both examples configure the service to listen on port 8000 to avoid conflicts with Landscape Server.
+
+With these example configurations, client machines use `http://<FQDN>:8000/` as the repository URL in the `deb` line of a {ref}`repository profile <how-to-create-repo-profile>`, where `<FQDN>` is the fully qualified domain name of the web server.
 
 If the published repositories should not be publicly accessible, restrict access at the web server and/or network layer (e.g. firewall rules, IP allowlists, or HTTP authentication).
-### Apache
 
-If Apache isn't already listening on port 8000, add `Listen 8000` to `/etc/apache2/ports.conf` (or another included config file) before enabling the site.
-
-Install the file below as `/etc/apache2/sites-available/filesystem-repo.conf` and change the following values:
-
-- `@hostname@`: The fully qualified domain name for your server.
-- `@publication_target_file_path@`: The path of the local directory you chose when creating the filesystem publication target (e.g. `/srv/published-repos/myrepo/ubuntu`).
-
-```apache
-<VirtualHost *:8000>
-    ServerName @hostname@
-
-    DocumentRoot @publication_target_file_path@
-
-    <Directory @publication_target_file_path@>
-        Options +Indexes
-
-        # Optional: Makes the directory listings look a bit cleaner
-        IndexOptions FancyIndexing NameWidth=* FoldersFirst
-        
-        Require all granted
-    </Directory>
-
-    # Optional: Logging configuration for easier troubleshooting
-    ErrorLog /var/log/apache2/repo_error.log
-    CustomLog /var/log/apache2/repo_access.log combined
-</VirtualHost>
-```
-
-Then enable it:
-
-```bash
-sudo a2ensite filesystem-repo.conf
-```
-
-And restart Apache:
-
-```bash
-sudo systemctl restart apache2
-```
-
-### Nginx
-
-Create `/etc/nginx/sites-available/filesystem-repo.conf` with the following contents, then replace:
-
-- `<YOUR_FQDN>`: The fully qualified domain name for your server.
-- `<PUBLICATION_TARGET_FILE_PATH>`: The path of the local directory you chose when creating the filesystem publication target (e.g. `/srv/published-repos/myrepo/ubuntu`).
-
-```nginx
-server {
-    listen 8000;
-    listen [::]:8000;
-
-    server_name <YOUR_FQDN>;
-
-    root <PUBLICATION_TARGET_FILE_PATH>;
-
-    location / {
-        autoindex on;
-        
-        # Optional: Makes the directory listings look a bit cleaner
-        autoindex_exact_size off;
-        autoindex_localtime on;
-
-        try_files $uri $uri/ =404;
-    }
-
-    # Optional: Logging configuration for easier troubleshooting
-    access_log /var/log/nginx/repo_access.log;
-    error_log /var/log/nginx/repo_error.log;
-}
-```
-
-Then enable it:
-
-```bash
-sudo ln -s /etc/nginx/sites-available/filesystem-repo.conf /etc/nginx/sites-enabled/
-```
-
-And restart Nginx:
-
-```bash
-sudo systemctl restart nginx
+```{include} /reuse/filesystem-web-server-config.md
 ```
 
 ## Configure the reverse proxy
@@ -340,10 +289,141 @@ curl -s -o /dev/null -w "%{http_code}" http://localhost:8100/v1/mirrors
 ### Verify in the Landscape web portal
 
 1. Log in to the Landscape web portal at `https://$LANDSCAPE_FQDN`
-2. Navigate to the **Repository management** page
-3. Confirm that you can create or add a new repository mirror
+2. From the sidebar, navigate to **Repositories** > **Mirrors**
+3. Confirm that you can add a mirror
 
-If the repository management page loads and allows you to begin adding mirrors, the Debarchive service is fully operational.
+If the **Mirrors** page loads and allows you to begin adding mirrors, the Debarchive service is fully operational.
+
+(how-to-debarchive-temporal)=
+## (Optional) Run long-running operations with Temporal
+
+By default, Debarchive runs long-running operations, such as mirror syncs, in memory. If the Debarchive service restarts, any operation that's in progress is lost.
+
+You can configure Debarchive to run these operations on [Temporal](https://docs.temporal.io/temporal), a durable workflow engine. Debarchive then records each operation in its database and runs it as a Temporal workflow, so the operation continues after the Debarchive service restarts. Operations that run on Temporal can also be cancelled.
+
+Using Temporal is optional. If you don't configure it, Debarchive keeps running long-running operations in memory.
+
+Temporal requires Debarchive to use a PostgreSQL database, as described in this guide.
+
+You can use Temporal in one of two ways:
+
+- Run the Temporal server that's bundled in the `landscape-debarchive` snap. This is the recommended option.
+- Connect Debarchive to an external Temporal server that you deploy and manage yourself.
+
+### Use the bundled Temporal server (recommended)
+
+The `landscape-debarchive` snap includes a Temporal server. When you enable it, the snap:
+
+- Creates two databases, `temporal` and `temporal_visibility`, in the same PostgreSQL server as the Debarchive database, and keeps their schemas up to date
+- Starts the Temporal server, which listens only on the loopback interface (`127.0.0.1`)
+- Registers the Temporal namespace that Debarchive uses
+- Starts Debarchive and connects it to the bundled server
+
+The bundled server uses the same database user and password as Debarchive. It runs as a single process on the Debarchive machine.
+
+#### Allow the Debarchive database user to create databases
+
+The snap creates the Temporal databases with the database user that Debarchive connects as (`landscape_debarchive` if you followed this guide), so this user needs permission to create databases.
+
+- For Quickstart installations, run the following command on the Landscape Server machine.
+- For Manual installations, run the command on the PostgreSQL database server.
+
+```bash
+sudo -u postgres psql -c "ALTER ROLE landscape_debarchive CREATEDB;"
+```
+
+For **Manual installations** where the PostgreSQL server is on a separate host, also allow the Debarchive database user to connect to the `postgres`, `temporal`, and `temporal_visibility` databases from the application server. Add the following line to `/etc/postgresql/<VERSION>/main/pg_hba.conf` on the database server:
+
+```text
+host postgres,temporal,temporal_visibility landscape_debarchive <IP-OF-APP>/32 scram-sha-256
+```
+
+Then reload PostgreSQL:
+
+```bash
+sudo systemctl reload postgresql
+```
+
+#### Enable the bundled Temporal server
+
+Set the Temporal address to `internal`:
+
+```bash
+sudo snap set landscape-debarchive deb.archive.temporal.address=internal
+```
+
+The snap restarts its services when the configuration changes. On startup, the bundled Temporal server sets up its databases, so the first start can take longer than later ones.
+
+The bundled server listens on the following TCP ports on `127.0.0.1`. These ports must be available on the Debarchive machine: `6933`, `6934`, `6935`, `6939`, `7233`, `7234`, `7235`, and `7239`.
+
+#### Verify the bundled Temporal server
+
+Check the snap services:
+
+```bash
+sudo snap services landscape-debarchive
+```
+
+The `temporal` and `debarchive` services should be **active**. The `temporal-setup` service runs once to register the Temporal namespace and then exits, so it shows as **inactive**:
+
+```text
+Service                              Startup  Current   Notes
+landscape-debarchive.debarchive      enabled  active    -
+landscape-debarchive.temporal        enabled  active    -
+landscape-debarchive.temporal-setup  enabled  inactive  -
+```
+
+Check the Temporal server logs:
+
+```bash
+sudo snap logs landscape-debarchive.temporal -n 50
+```
+
+The logs should include `temporal address is internal; starting bundled temporal-server`.
+
+Check that the namespace was registered:
+
+```bash
+sudo snap logs landscape-debarchive.temporal-setup -n 50
+```
+
+The logs should include `temporal namespace "debarchive" created`, or `temporal namespace "debarchive" already exists` if the namespace was registered on an earlier start.
+
+Then check that Debarchive connected to Temporal:
+
+```bash
+sudo snap logs landscape-debarchive.debarchive -n 50
+```
+
+The logs should include a `temporal worker started` message.
+
+### Use an external Temporal server
+
+If you already run a Temporal server, or you need a Temporal deployment that you can scale or make highly available, you can connect Debarchive to it instead of using the bundled server. When you set an external address, the bundled Temporal server doesn't run.
+
+To set up a Temporal server, see the [Temporal self-hosted guide](https://docs.temporal.io/self-hosted-guide).
+
+Debarchive doesn't create the namespace on an external Temporal server. Before you configure Debarchive, create a [namespace](https://docs.temporal.io/namespaces) for it on your Temporal server. By default, Debarchive uses a namespace called `debarchive`.
+
+Set the address of your Temporal server's frontend service in `<HOST>:<PORT>` format. If your namespace isn't called `debarchive`, also set the namespace:
+
+```bash
+sudo snap set landscape-debarchive \
+    deb.archive.temporal.address=<HOST>:<PORT> \
+    deb.archive.temporal.namespace=<NAMESPACE>
+```
+
+```{note}
+The snap doesn't provide settings for TLS or authentication between Debarchive and an external Temporal server.
+```
+
+To verify the connection, check the Debarchive logs:
+
+```bash
+sudo snap logs landscape-debarchive.debarchive -n 50
+```
+
+The logs should include a `temporal worker started` message.
 
 ## Troubleshooting
 

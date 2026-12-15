@@ -4,6 +4,8 @@
 
 Landscape can be deployed in a scalable, configurable, and reproducible way by using the {ref}`Landscape Scalable product module <reference-landscape-product-modules-landscape-scalable>`, which is powered by Juju and managed by Terraform.
 
+This guide covers Landscape 26.04 LTS using the `26.04` branch of the `landscape-server-operator` repository and the `26.04/stable` Landscape Server charm channel.
+
 In this deployment, Terraform manages the Landscape applications and their Juju integrations. You must first have a Juju controller and model available, and Terraform then deploys the Landscape module into that model.
 
 ## Install prerequisites
@@ -57,12 +59,12 @@ The Landscape Scalable product module is a Terraform module that deploys the Lan
 Clone the `landscape-server-operator` repository, which contains the module itself along with a ready-to-use Terraform root configuration for it:
 
 ```sh
-git clone https://github.com/canonical/landscape-server-operator.git
+git clone --branch 26.04 https://github.com/canonical/landscape-server-operator.git
 cd landscape-server-operator/terraform/product/modules/landscape-scalable
 ```
 
 ```{tip}
-Check out a tagged revision (e.g. `git checkout rev505`) rather than using the default branch, so the module version, and the `landscape-server` revision it deploys, doesn't shift under you. See the repository's tags for available revisions: https://github.com/canonical/landscape-server-operator/tags
+The `26.04` branch receives updates. For a reproducible module version, pin a specific commit from that branch. Pin the charm revisions separately using the module's `revision` inputs.
 ```
 
 This directory ships two example variable files:
@@ -107,8 +109,8 @@ variable "model_uuid" {
   type = string
 }
 
-module "landscape_landscape-scalable" {
-  source = "git::https://github.com/canonical/landscape-server-operator//terraform/product/modules/landscape-scalable?ref=rev505"
+module "landscape_scalable" {
+  source = "git::https://github.com/canonical/landscape-server-operator//terraform/product/modules/landscape-scalable?ref=26.04"
 
   model_uuid = var.model_uuid
 
@@ -225,6 +227,8 @@ tls_certificates = {
 }
 ```
 
+When the Hostagent Messenger or Ubuntu Installer Attach service is enabled, the module also integrates `tls_certificates` with `landscape-server:certificates`, so the provider must be able to issue certificates for private IP addresses. Public ACME providers such as `lego` can't issue the Landscape Server unit certificates.
+
 ## Using a shared, cross-model HAProxy (LBaaS)
 
 Instead of deploying a dedicated HAProxy into the same model, you can integrate Landscape Server with an HAProxy already deployed in another model and shared out as a [Juju cross-model offer](https://canonical.com/juju/docs/juju-cli/latest/howto/manage-offers/) of its `haproxy-route` endpoint. This is useful when a single HAProxy fronts multiple applications or models.
@@ -236,11 +240,19 @@ haproxy                 = null
 haproxy_route_offer_url = "<model-owner>/<offering-model>.<offer-name>"
 ```
 
-If `enable_hostagent_messenger` or `enable_ubuntu_installer_attach` are enabled in `landscape_server.config`, those endpoints use the separate `haproxy-route-tcp` interface (for gRPC/TCP passthrough) and need their own offer, consumed via `haproxy_route_tcp_offer_url`:
+The Landscape Task Handler gRPC endpoint uses the separate `haproxy-route-tcp` interface (for gRPC/TCP passthrough) and needs its own offer, consumed via `haproxy_route_tcp_offer_url`.
 
 ```hcl
 haproxy_route_tcp_offer_url = "<model-owner>/<offering-model>.<tcp-offer-name>"
 ```
+
+The Hostagent Messenger (`enable_hostagent_messenger`) and Ubuntu Installer Attach (`enable_ubuntu_installer_attach`) endpoints use `haproxy-route` over HTTPS through `haproxy_route_offer_url` for a Landscape Server charm revision over 599. If you are at an earlier revision, you will use `haproxy_route_tcp_offer_url` for these services as well. The module relates `landscape-server:certificates` to `tls_certificates`, but the external HAProxy must also trust that provider's CA, or it can't verify the Landscape Server units and doesn't serve these endpoints. The module offers the provider's `send-ca-cert` endpoint and returns the offer URL in the `tls_certificates_ca_offer_url` output. Integrate it with the external HAProxy's `receive-ca-certs` endpoint from the HAProxy model:
+
+```bash
+juju integrate -m <haproxy-model> <haproxy-app>:receive-ca-certs "$(terraform output -raw tls_certificates_ca_offer_url)"
+```
+
+See {ref}`how-to-wsl-configure-juju-deployment` and {ref}`how-to-ubuntu-installer-configure-landscape-deployment`. With `tls_certificates = null`, the module doesn't integrate these endpoints with HAProxy, because they can't be served without a certificate.
 
 `haproxy_route_offer_url` and `haproxy_route_tcp_offer_url` are independent of each other and of `haproxy`: `haproxy` controls whether this module deploys its own HAProxy, while the offer URLs control whether Landscape Server's `*-haproxy-route`/`*-haproxy-route-tcp` endpoints are integrated with that in-model HAProxy or with an external offer instead.
 
@@ -267,7 +279,7 @@ resource "juju_integration" "pgbouncer_postgresql" {
   model_uuid = var.model_uuid
 
   application {
-    name     = module.landscape_landscape-scalable.applications.pgbouncer.name
+    name     = module.landscape_scalable.applications.pgbouncer.name
     endpoint = "backend-database"
   }
 
@@ -285,7 +297,7 @@ resource "juju_integration" "debarchive_postgresql" {
   model_uuid = var.model_uuid
 
   application {
-    name     = module.landscape_landscape-scalable.applications.landscape_debarchive.name
+    name     = module.landscape_scalable.applications.landscape_debarchive.name
     endpoint = "database"
   }
 
@@ -299,7 +311,7 @@ resource "juju_integration" "task_handler_postgresql" {
   model_uuid = var.model_uuid
 
   application {
-    name     = module.landscape_landscape-scalable.applications.landscape_task_handler.name
+    name     = module.landscape_scalable.applications.landscape_task_handler.name
     endpoint = "task-db"
   }
 

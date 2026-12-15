@@ -24,10 +24,18 @@ See the {ref}`reference-release-notes-26-04-lts` for details on our changes to r
 
 The repository mirroring feature in Landscape lets you mirror Ubuntu and third-party repositories, create local repositories for personal packages, and publish repositories to different targets. This adds an extra layer of control over the software versions available to your client machines. If you're not familiar with repository mirroring in Landscape, read our explanation before continuing through this how-to guide: {ref}`explanation-repo-mirroring-2604`.
 
-This guide demonstrates how to mirror Ubuntu and other third-party debian repositories. For a complete guide that publishes a mirror to object storage and installs a package from it on a client, see {ref}`how-to-set-up-repository-mirroring-end-to-end`.
+```{include} /reuse/debarchive-setup-links.md
+```
+
+This guide demonstrates how to mirror Ubuntu and other third-party debian repositories. For a complete guide that publishes a mirror to S3 or a local filesystem and installs a package from it on a client, see {ref}`how-to-set-up-repository-mirroring-end-to-end`.
 
 (how-to-heading-disk-space-requirements-2604)=
 ## Disk space requirements
+
+```{include} /reuse/publication-target-disk-space.md
+```
+
+### Ubuntu archive size estimates
 
 ```{include} /reuse/repository-disk-space.md
 ```
@@ -42,6 +50,7 @@ To create a new mirror:
 1. Enter the name of the mirror. For example, `noble-backports-mirror`.
     - Note: You can't use the same name for multiple mirrors, so you should make this name unique and descriptive of the repository. If you want to reuse a name later, you'll have to delete the original mirror.
 1. Select the type of mirror from the **Source Type** dropdown menu. For example, select **Ubuntu archive** if you're mirroring an Ubuntu repository.
+    - If you select **Ubuntu Pro**, enter the bearer token for the Pro service you want to mirror in the **Bearer token** field. This is not your Ubuntu Pro subscription token. For ESM repositories, you can find the token in `/etc/apt/auth.conf.d/90ubuntu-advantage` on a machine attached to Ubuntu Pro.
 1. In the **Source URL** field, use the default mirror URL if you're mirroring an Ubuntu repository. Otherwise, enter the URL for the Debian repository you want to mirror. For example, `https://deb.debian.org/debian/`.
 1. (Optional) For signature preserving mirrors, select the **Preserve upstream signing key** checkbox.
 1. Enter the distribution you want to mirror. If you're mirroring an Ubuntu repository, select the distribution from the dropdown menu. Otherwise, enter the distribution name. For example, `bookworm`.
@@ -78,9 +87,18 @@ To create a new publication target:
 1. Enter the name of the publication target. For example, `s3-target-1`.
 1. In the **Type** dropdown menu, select the type of publication target you want to create and enter the required information for your publication target.
 
-```{note}
-If you use a filesystem publication target for a mirror that doesn't preserve upstream signatures, the target system must have enough storage available for both the synced mirror and the published repository. Plan for roughly double the repository disk space.
+For filesystem publication targets:
+
+```{include} /reuse/filesystem-publication-target-path.md
 ```
+
+Landscape doesn't serve filesystem publication targets. To serve them with Apache or Nginx or to change the published root, see {ref}`how-to-debarchive-filesystem-publications`.
+
+For S3 publication targets, if you use an S3-compatible object store other than Amazon S3, enter the object store's hostname in the **Endpoint** field. If you set a **Prefix**, the repository is published under that path in the bucket, and the URL in your repository profile must include it.
+
+For S3 and Swift publication targets, if the object store's endpoint or authentication URL is on a private network, endpoint validation fails unless you enable `deb.archive.allow-private-ips` on the Debarchive snap; see {ref}`how-to-debarchive-allow-private-ips`.
+
+For a complete example with S3 and filesystem publication targets, see {ref}`how-to-set-up-repository-mirroring-end-to-end`.
 
 (how-to-heading-create-new-publication)=
 ## Create a new publication
@@ -94,6 +112,8 @@ To create a new publication:
     - In the **Source** dropdown menu, select the mirror or local repository you want to publish.
 1. In the **Publication target** dropdown menu, select the publication target you want to publish to.
 1. To resign packages in your publication target, enter the ASCII-armored GPG private key you want to use in the **Signing GPG key** text box.
+
+For guidance on signing keys, see {ref}`how-to-harden-deployment-secure-gpg-keys`.
 
 (how-to-create-repo-profile)=
 ## Create a repository profile and associate client machines to the profile
