@@ -111,12 +111,6 @@ First, apply any pending schema patches from the snap that your existing install
 sudo snap run landscape-server.upgrade-schema
 ```
 
-Then, ensure the schema is bootstrapped:
-
-```bash
-sudo snap run landscape-server.bootstrap-schema
-```
-
 For more information on how the snap manages schema patches, see {ref}`how-to-refresh-landscape-server-snap`.
 
 ## Configure additional Landscape snaps
