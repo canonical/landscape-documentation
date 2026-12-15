@@ -211,7 +211,6 @@ Remove files you renamed with a `.disabled` suffix earlier in the guide.
 
 ```bash
 sudo rm /etc/cron.d/landscape-server.disabled
-sudo rm /etc/cron.d/landscape-hosted.disabled
 sudo rm /etc/default/landscape-server.disabled
 ```
 
