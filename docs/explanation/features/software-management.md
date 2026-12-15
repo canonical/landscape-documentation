@@ -9,11 +9,11 @@ myst:
 
 Landscape helps you understand and manage software across your Ubuntu estate. It reports the deb packages and snaps installed on each managed instance, helping you identify where software needs to be installed, removed, or updated.
 
-This information helps you decide how to manage the software on your estate. You can make changes on selected instances, keep required deb packages installed or absent as your estate changes, and schedule regular upgrades. Landscape records these operations and continues to report each instance's software, giving you an ongoing view of the software across your estate.
+You can use this information to make changes on selected instances, keep required deb packages installed or absent as your estate changes, and schedule regular upgrades. Landscape records these operations and continues to report each instance's software, giving you an ongoing view of the software across your estate.
 
 The packages available to each instance determine what Landscape can install or update. Existing repositories may already provide everything your instances need. {ref}`Self-hosted Landscape <explanation-about-self-hosted>` also provides repository management for organizations that need to control which repositories their instances use, mirror selected upstream content, or distribute internal packages.
 
-This page explains how Landscape helps you understand the software across your estate, decide what needs to change, and maintain the software you expect.
+This page explains how to use Landscape to understand the software across your estate, decide what needs to change, and maintain the software you expect.
 
 ## Understand the software on your instances
 
