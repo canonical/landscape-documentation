@@ -13,7 +13,7 @@ These reports help you decide how to manage the software on your estate. You can
 
 The packages available to each instance determine what Landscape can install or update. Existing repositories may already provide everything your instances need. {ref}`Self-hosted Landscape <explanation-about-self-hosted>` also provides repository management for organizations that need to control which repositories their instances use, mirror selected upstream content, or distribute internal packages.
 
-This page explains how these parts of software management work together.
+This page explains how Landscape helps you understand the software across your estate, decide what needs to change, and maintain the software you expect.
 
 ## Understand the software on your instances
 
