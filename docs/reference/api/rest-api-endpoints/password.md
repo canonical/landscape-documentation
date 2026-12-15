@@ -18,7 +18,7 @@ Path parameters:
 Required parameters:
 
 - `password`: The current password.
-- `new_password`: The new password with a minimum length of 3 and maximum length of 30.
+- `new_password`: The new password with a minimum length of 3 and maximum length of 50.
 
 Optional parameters:
 
@@ -35,9 +35,11 @@ curl -X PUT "https://landscape.canonical.com/api/v2/password" \
 
 ## POST `/password-reset/request`
 
+Landscape version: 27.04 and later
+
 Request a password reset email for a local account on a self-hosted Landscape deployment. This endpoint does not require authentication.
 
-The response is the same for eligible accounts, unknown email addresses, and accounts without a local password. A recovery email is sent only when the email address belongs to an account with a local password. Repeated requests within five minutes do not replace the existing recovery token or send another email.
+The `202` response is the same for eligible accounts, unknown email addresses, accounts without a local password, and failures to queue the recovery email. A recovery email is sent only when the email address belongs to an account with a local password. Repeated requests within five minutes do not replace the existing recovery token or send another email.
 
 Required parameters:
 
@@ -56,9 +58,10 @@ Response codes:
 - `202`: The request was accepted. There is no response body.
 - `400`: The request body or email address is invalid.
 - `404`: Password recovery is unavailable on this deployment.
-- `500`: The recovery email could not be queued.
 
 ## GET `/password-reset/<secure-token>/status`
+
+Landscape version: 27.04 and later
 
 Check whether a password reset token is valid without consuming it. This endpoint does not require authentication and is available only on self-hosted deployments with local password authentication.
 
@@ -90,15 +93,17 @@ Response codes:
 
 ## POST `/password-reset/confirm`
 
+Landscape version: 27.04 and later
+
 Set a new local password using a valid recovery token. This endpoint does not require authentication and is available only on self-hosted deployments with local password authentication.
 
-The email address must match the account associated with the token. A successful reset consumes the token and invalidates all existing API authentication tokens for the account. It does not log the user in.
+The email address must match the account associated with the token. A successful reset consumes the token and invalidates all existing API and web-portal JWTs for that user across all Landscape accounts. JWTs belonging to other users are unaffected. It does not log the user in.
 
 Required parameters:
 
 - `token`: The opaque token from the password reset email.
 - `email_address`: The email address associated with the token.
-- `new_password`: The new password with a minimum length of 3 and maximum length of 30.
+- `new_password`: The new password with a minimum length of 3 and maximum length of 50.
 
 Example request:
 
