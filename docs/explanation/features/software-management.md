@@ -13,7 +13,7 @@ You can use this information to make changes on selected instances, keep require
 
 The packages available to each instance determine what Landscape can install or update. Existing repositories may already provide everything your instances need. {ref}`Self-hosted Landscape <explanation-about-self-hosted>` also provides repository management for organizations that need to control which repositories their instances use, mirror selected upstream content, or distribute internal packages.
 
-This page explains how to use Landscape to understand the software across your estate, decide what needs to change, and maintain the software you expect.
+This page explains how to use Landscape to understand and manage software across your estate.
 
 ## Understand the software on your instances
 
