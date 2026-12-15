@@ -106,7 +106,7 @@ variable "model_uuid" {
   type = string
 }
 
-module "landscape_landscape-scalable" {
+module "landscape_scalable" {
   source = "git::https://github.com/canonical/landscape-server-operator//terraform/product/modules/landscape-scalable?ref=24.04"
 
   model_uuid = var.model_uuid
@@ -162,7 +162,7 @@ Once the deployment has finished, get the IPv4 address of the leader `haproxy` u
 juju status -m landscape haproxy/leader
 ```
 
-HAProxy routes traffic based on the `hostname` configured in `landscape_server.config.root_url`, not by IP address alone, so point that hostname at the HAProxy unit's address (via DNS, or `curl --resolve`/a `/etc/hosts` entry for testing) and access Landscape using that hostname in your browser.
+Point the hostname from `landscape_server.config.root_url` at the HAProxy unit's address (via DNS, or `curl --resolve`/a `/etc/hosts` entry for testing) and access Landscape using that hostname in your browser. With multiple HAProxy units, resolve the hostname to every unit's address.
 
 ## Get the initial credentials and finish setup (optional)
 
@@ -200,7 +200,13 @@ postgresql = {
 rabbitmq_server = {
   units = 3
 }
+
+haproxy = {
+  units = 3
+}
 ```
+
+HAProxy units do not share an address, each unit has its own IP. Point the hostname from `root_url` at all HAProxy unit addresses (for example, with DNS round-robin) or front them with a virtual IP or load balancer of your own.
 
 Do not use `juju add-unit` to scale a Terraform-managed model; the next `terraform apply` would reconcile the drift.
 
@@ -210,6 +216,10 @@ Do not use `juju add-unit` to scale a Terraform-managed model; the next `terrafo
 The HAProxy application in this deployment uses self-signed SSL certificates by default (`ssl_cert = "SELFSIGNED"` in the variable file). Landscape Clients and your browser won't trust this certificate.
 
 **Option 1: Manual certificate configuration**
+
+```{caution}
+Terraform stores the applied configuration, including the private key, in plaintext in its state file. For production deployments, use a remote backend with encryption and access controls, and restrict access to the state.
+```
 
 If you have a valid SSL certificate, configure HAProxy to use it by setting `ssl_cert` and `ssl_key` in the `haproxy` configuration map in `terraform.tfvars`. `fullchain.pem` is the public, full-chain SSL certificate and `privkey.pem` is the certificate's private key. Both values are base64-encoded (`base64 fullchain.pem` and `base64 privkey.pem`):
 
@@ -225,6 +235,8 @@ haproxy = {
 }
 ```
 
+Do not commit `terraform.tfvars` to version control if it contains the private key. If you need to commit the rest of the file, you could move the entire `haproxy` block into a separate, uncommitted file passed via a second `-var-file` flag (since later files override earlier values completely), or inject the sensitive values from a secrets manager or your CI/CD system.
+
 Apply the plan for the change to take effect:
 
 ```sh
@@ -237,12 +249,13 @@ Do not set `ssl_cert` or `ssl_key` with `juju config`. Terraform owns the applic
 
 **Option 2: Let's Encrypt with certbot**
 
-If your Landscape instance has a public IP and your FQDN resolves to it:
+HAProxy already occupies ports 80 and 443 on the HAProxy units, so the usual `certbot --standalone` HTTP challenge cannot run on the same machines. Use the DNS challenge instead, which needs no ports on the deployment:
 
 ```bash
-# On a machine with port 80 accessible
-sudo certbot certonly --standalone -d $FQDN --non-interactive --agree-tos --email admin@example.com
+sudo certbot certonly --manual --preferred-challenges dns -d $FQDN --agree-tos --email admin@example.com
 ```
+
+Certbot prompts you to create a DNS TXT record for the domain; create it with your DNS provider to complete the validation. For automated issuance and renewal, use a [certbot DNS plugin](https://eff-certbot.readthedocs.io/en/stable/using.html#dns-plugins) for your provider instead of `--manual`.
 
 This produces `fullchain.pem` and `privkey.pem` files under `/etc/letsencrypt/live/$FQDN/`. Configure HAProxy with them as in Option 1, then apply the plan.
 
