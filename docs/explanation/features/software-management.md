@@ -60,7 +60,7 @@ Repository management becomes useful when your organization needs more control o
 
 Repository management controls which packages are available to instances. The package operations, requirements, and upgrade schedules described earlier control what Landscape installs or updates.
 
-### How repository management fits together
+### Control repository content and package sources
 
 {ref}`Repository mirroring <explanation-repo-mirroring>` lets your organization maintain a copy of selected upstream content or supply packages from an internal repository. You control the content made available from those repositories and when new content becomes available.
 
