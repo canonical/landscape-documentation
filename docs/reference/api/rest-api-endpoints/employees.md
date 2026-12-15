@@ -10,7 +10,7 @@ myst:
 The employee endpoints manage employee records and the computers associated with them. These endpoints require the employee management feature to be enabled.
 
 ```{note}
-This feature is available from Landscape server `25.10` onwards, and only on self-hosted deployments. It is not intended for {ref}`Quickstart <how-to-quickstart-installation>` deployments.
+This employee provisioning feature is supported from Landscape Server `25.10` onwards, and only on self-hosted deployments. It is not intended for {ref}`Quickstart <how-to-quickstart-installation>` deployments.
 
 To enable employee management features in self-hosted Landscape, add:
 
@@ -27,9 +27,9 @@ List employees in the account.
 
 Query parameters:
 
-- `limit`: The maximum number of employees to return.
-- `offset`: The offset inside the list of employees.
-- `search`: Return employees whose names match the search string.
+- `limit`: The maximum number of employees to return. Must be non-negative.
+- `offset`: The offset inside the list of employees. Must be non-negative.
+- `search`: Return employees whose names contain the search string, case-insensitively.
 - `is_active`: If true, return active employees. If false, return inactive employees.
 - `issuer_ids`: A comma-separated list of OIDC issuer IDs. Return only employees associated with one of these issuers.
 - `with_computers`: If true, include the computers associated with each employee. Defaults to false.
@@ -59,29 +59,34 @@ Example response:
         {
           "access_group": "global",
           "archived": false,
-          "clone_id": 0,
+          "clone_id": null,
           "cloud_init": {},
           "cloud_instance_metadata": {},
           "comment": "",
-          "container_info": "",
-          "default_child": "",
+          "container_info": null,
+          "default_child": null,
           "distribution": "24.04",
-          "distribution_info": {},
+          "distribution_info": {
+            "code_name": "noble",
+            "description": "Ubuntu 24.04 LTS",
+            "distributor": "Ubuntu",
+            "release": "24.04"
+          },
           "hostname": "workstation-23",
           "id": 23,
           "last_exchange_time": "2026-09-22T10:15:00Z",
           "last_ping_time": "2026-09-22T10:15:00Z",
-          "livepatch_info": {},
+          "livepatch_info": null,
           "num_child": 0,
           "reboot_required_flag": false,
           "tags": ["desktop"],
           "title": "Alex's workstation",
           "total_memory": 16777216,
           "total_swap": 8388608,
-          "ubuntu_pro_info": {},
-          "ubuntu_pro_reboot_required_info": {},
-          "updated_manager_prompt": "",
-          "vm_info": ""
+          "ubuntu_pro_info": null,
+          "ubuntu_pro_reboot_required_info": null,
+          "vm_info": null,
+          "alerts": null
         }
       ]
     }
@@ -91,18 +96,18 @@ Example response:
 }
 ```
 
-Each object in `computers` contains the fields shown in the example. The field is `null` unless `with_computers` is true.
+When `with_computers` is true, `computers` contains the computer objects associated with the employee. Otherwise, it is `null`. Soft-deleted computers are omitted. Each computer's `alerts` field is `null` when it has no active alerts, or a list of alert objects with `type`, `summary`, and `severity` fields.
 
 ## POST `/employees`
 
-Create an employee record. Employees are usually created automatically during authentication; use this endpoint when an employee record must be created explicitly.
+Create an employee record. Employees are usually created automatically during authentication; use this endpoint when an employee record must be created explicitly. An account can have at most 100,000 employees.
 
 Required request body parameters:
 
 - `name`: The employee's name.
 - `email`: The employee's email address.
 - `issuer_id`: The ID of the configured OIDC issuer for the employee.
-- `subject`: The employee's subject identifier from the OIDC issuer.
+- `subject`: The employee's subject identifier from the OIDC issuer. It must be unique within the issuer.
 
 Optional request body parameters:
 
@@ -152,7 +157,7 @@ Query parameters:
 Example request:
 
 ```bash
-curl -X GET "https://landscape.canonical.com/api/v2/employees/12?with_computers=true" \
+curl -X GET https://landscape.canonical.com/api/v2/employees/12 \
   -H "Authorization: Bearer $JWT"
 ```
 
@@ -179,10 +184,10 @@ The response contains:
 - `issuer_id`: The ID of the employee's OIDC issuer.
 - `subject`: The employee's subject identifier from the OIDC issuer.
 - `is_active`: Whether the employee is active.
-- `autoinstall_file`: Always `null`. This field is reserved for future use.
+- `autoinstall_file`: Currently always `null`.
 - `computers`: The associated computers, or `null` unless `with_computers` is true.
 
-All employees currently receive the account's default autoinstall file. The API does not yet support different autoinstall files for individual employees, so `autoinstall_file` is always returned as `null` and is reserved for future use.
+When an account has a default autoinstall file configured, its employees receive that file. The API does not support different autoinstall files for individual employees.
 
 ## PATCH `/employees/<int:id>`
 
@@ -197,7 +202,7 @@ Optional request body parameters:
 - `name`: The employee's new name.
 - `email`: The employee's new email address.
 - `issuer_id`: The ID of the employee's new OIDC issuer.
-- `subject`: The employee's new subject identifier from the OIDC issuer.
+- `subject`: The employee's new subject identifier from the OIDC issuer. It must be unique within the issuer.
 - `is_active`: Whether the employee is active.
 
 Example request:
@@ -226,7 +231,11 @@ Example response (`200 OK`):
 
 ## DELETE `/employees/<int:id>`
 
-Delete an employee record.
+Delete an employee record and its associated auditing data. This is a break-glass operation that is not exposed in the web portal.
+
+```{warning}
+Deleting an employee permanently removes the employee and their associated auditing data from Landscape.
+```
 
 Path parameters:
 
@@ -267,7 +276,7 @@ Example response (`202 Accepted`):
 
 ```json
 {
-  "activity_status": "succeeded",
+  "activity_status": "scheduled",
   "approval_time": null,
   "completion_time": null,
   "creation_time": "2026-09-22T10:15:00Z",
@@ -288,7 +297,7 @@ Example response (`202 Accepted`):
 
 ## POST `/employees/<int:employee_id>/computers`
 
-Associate an employee with a computer.
+Associate an employee with a computer. An employee can have at most 10 associated computers, and a computer can be associated with only one employee. Duplicate associations are rejected.
 
 Path parameters:
 
