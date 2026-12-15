@@ -33,7 +33,7 @@ Once you know which instances need attention, you can change their software now 
 
 You can {ref}`install, remove, and upgrade <how-to-web-portal-manage-snaps>` deb packages on one instance or make the same change to several selected instances.
 
-Landscape records each requested operation as an activity, where you can check whether it succeeded. A later software report from the instance shows the resulting package state.
+Landscape records each requested operation as an activity, where you can check whether it succeeded. After the instance reports its updated software information, Landscape shows the resulting package state.
 
 ### Define ongoing package requirements
 
@@ -47,12 +47,12 @@ Package requirements maintain whether specific packages are installed or absent.
 
 Landscape starts upgrades according to the schedule, although the installation time can vary between instances. For other ways to apply security updates, see {ref}`how-to-apply-security-updates`. For kernel updates and Livepatch, see {ref}`how-to-web-portal-manage-livepatch`.
 
-Package requirements and scheduled upgrades both depend on the software available to each instance, as explained in the next section.
+Installing required packages and applying scheduled upgrades both depend on the software available to each instance, as explained in the next section.
 
 (explanation-software-management-sources)=
 ## Understand and control package availability
 
-Every deb package operation depends on whether the requested package or update is available to the instance. This is why Landscape can report different available versions for instances that otherwise appear similar.
+Installing or upgrading a deb package depends on whether the requested package or update is available to the instance. This is why Landscape can show different available versions for instances that otherwise appear similar.
 
 An instance gets deb packages from its configured repositories. Its APT sources identify those repositories and determine which packages and versions are available. If the configured repositories provide the software you need, you can use Landscape to install packages, maintain package requirements, and schedule upgrades without changing the sources.
 
@@ -78,8 +78,8 @@ To mirror snaps, use [Enterprise Store](https://documentation.ubuntu.com/enterpr
 
 ## Example: Managing a security update across regions
 
-For example, an administrator might use Landscape to manage a security update across instances in two regions. Landscape's software reports show which instances have reported the update as available and when each instance last reported. The administrator can install the update on selected instances immediately or use upgrade profiles to schedule security upgrades for each region's maintenance window.
+For example, an administrator might use Landscape to manage a security update across instances in two regions. Landscape shows which instances have reported the update as available. The administrator can install the update on selected instances immediately or use upgrade profiles to schedule security upgrades for each region's maintenance window.
 
-If the update isn't available on an instance, the administrator can check which repositories the instance uses and whether its software information is current. An organization that manages its repositories can also control when it makes new repository content available to different instances.
+If the update isn't available on an instance, its repositories might not provide it yet, or the instance might not have reported its latest package information. An organization that manages its repositories can also control when it makes new repository content available to different instances.
 
-Activities show whether the upgrade operations succeeded, and later software reports show the version installed on each instance. This gives the administrator a way to identify where the update is needed, manage when it becomes available and when upgrades begin, and confirm the result.
+Activities show whether the upgrade operations succeeded. After the instances report their updated software information, Landscape shows the version installed on each one. This gives the administrator a way to identify where the update is needed, manage when it becomes available and when upgrades begin, and confirm the result.
