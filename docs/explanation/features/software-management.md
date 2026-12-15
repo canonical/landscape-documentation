@@ -17,7 +17,7 @@ This page explains how these parts of software management work together.
 
 ## Understand the software on your instances
 
-Landscape shows the software installed on each managed instance and the deb package versions available to it. Landscape Client reports this information from the client instance to Landscape Server. For deb packages, you can see the installed version, other available versions, and whether an upgrade is available. For snaps, you can see the installed version, the tracked channel, and whether the snap is held.
+Landscape shows the software installed on each managed instance and the deb package versions available to it. Landscape Client reports this information from each managed instance to Landscape Server. For deb packages, you can see the installed version, other available versions, and whether an upgrade is available. For snaps, you can see the installed version, the tracked channel, and whether the snap is held.
 
 Two instances with the same package installed might not have the same versions or upgrades available. Differences in package availability can result from how the instances receive their software, which is explained later in {ref}`explanation-software-management-sources`.
 
@@ -31,7 +31,7 @@ Once you know which instances need attention, you can change their software now 
 
 ### Make an immediate change
 
-You can {ref}`install, remove, and upgrade <how-to-web-portal-manage-snaps>` deb packages on one instance or make the same change to several selected instances. To manage packages on several instances, see {ref}`how-to-web-portal-manage-packages-multiple-instances`.
+You can {ref}`install, remove, and upgrade <how-to-web-portal-manage-snaps>` deb packages on one instance or make the same change to several selected instances.
 
 Landscape records each requested operation as an activity, where you can check whether it succeeded. A later software report from the instance shows the resulting package state.
 
@@ -82,4 +82,4 @@ For example, an administrator might use Landscape to manage a security update ac
 
 If the update isn't available on an instance, the administrator can check which repositories the instance uses and whether its software information is current. An organization that manages its repositories can also control when it makes new repository content available to different instances.
 
-Activities show whether the upgrade operations succeeded, and later software reports show the version installed on each instance. This gives the administrator a way to identify where the update is needed, control when it's available and installed, and confirm the result.
+Activities show whether the upgrade operations succeeded, and later software reports show the version installed on each instance. This gives the administrator a way to identify where the update is needed, manage when it becomes available and when upgrades begin, and confirm the result.

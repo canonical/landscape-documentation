@@ -71,7 +71,7 @@ This feature requires Landscape Server 26.10 or later. It's available on self-ho
    - **Unhold** shows packages held on at least 1 of the selected instances.
    - **Upgrade** shows packages with upgrades available on the selected instances.
    - For **Change version**, select the version to switch to for each package. Only versions available on the selected instances are listed.
-4. Click **Next** to review the summary, then confirm the action. The summary also shows, for each package, how many selected instances the action won't apply to. Click the count to see those instances.
+4. Click **Next** to review the summary, then confirm the action.
 
 As with per-instance actions, these operations are queued as activities. You can track their progress on the **Activities** page.
 
