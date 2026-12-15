@@ -260,8 +260,8 @@ Path parameters:
 
 Optional request body parameters:
 
-- `sanitize_instances`: If true, sanitize all computers associated with the employee. Defaults to false.
-- `remove_instances`: If true, remove all computers associated with the employee from Landscape. Defaults to false.
+- `sanitize_instances`: If true, sanitize all associated computers that are not soft-deleted. Soft-deleted computers are skipped. Defaults to false.
+- `remove_instances`: If true, remove all associated computers that are not soft-deleted from Landscape. Soft-deleted computers are skipped. Defaults to false.
 
 Example request:
 
@@ -297,7 +297,7 @@ Example response (`202 Accepted`):
 
 ## POST `/employees/<int:employee_id>/computers`
 
-Associate an employee with a computer. An employee can have at most 10 associated computers, and a computer can be associated with only one employee. Duplicate associations are rejected.
+Associate an employee with a computer. An employee can have at most 10 associated computers, and a computer can be associated with only one employee. Duplicate associations are rejected. Attempting to associate a soft-deleted computer returns `404 Not Found`.
 
 Path parameters:
 
@@ -327,7 +327,7 @@ Example response (`201 Created`):
 
 ## DELETE `/employees/<int:employee_id>/computers/<int:computer_id>`
 
-Disassociate an employee from a computer.
+Disassociate an employee from a computer. Attempting to disassociate a soft-deleted computer returns `404 Not Found`.
 
 Path parameters:
 
