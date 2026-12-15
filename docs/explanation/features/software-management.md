@@ -1,79 +1,85 @@
 ---
 myst:
   html_meta:
-    description: "Understand how Landscape reports and manages deb packages and snaps across Ubuntu instances, and how APT sources and repository management affect what instances can install."
+    description: "Understand how Landscape helps you review, change, and maintain the software installed across your Ubuntu estate."
 ---
 
 (explanation-software-management)=
 # Software management with Landscape
 
-Landscape helps you manage software across a group of Ubuntu instances. You can see which deb packages and snaps are installed on each instance and use that information to decide where changes are needed. From there, you can install, remove, or update software on the instances you select.
+Landscape helps you understand and manage software across your Ubuntu estate. It reports the deb packages and snaps installed on each managed instance, helping you identify where software needs to be installed, removed, or updated.
 
-Landscape also helps you manage what stays installed over time. You can define which deb packages a group of instances should have and schedule regular upgrades for that group. Those requirements and schedules also apply to instances that join the group later. You can manage the repositories a group uses to control which package versions are available to its instances.
+These reports help you decide how to manage the software on your estate. You can make changes on selected instances, keep required deb packages installed or absent as your estate changes, and schedule regular upgrades. Landscape records these operations and continues to report each instance's software, giving you an ongoing view of the software across your estate.
 
-This page gives an overview of these capabilities and how they work together.
+The packages available to each instance determine what Landscape can install or update. Existing repositories may already provide everything your instances need. {ref}`Self-hosted Landscape <explanation-about-self-hosted>` also provides repository management for organizations that need to control which repositories their instances use, mirror selected upstream content, or distribute internal packages.
 
-## Installed software and available versions
+This page explains how these parts of software management work together.
 
-Landscape Client runs on each managed instance and reports its software to Landscape Server. For deb packages, Landscape shows what's installed, which versions the instance can obtain, and which upgrades are available. For snaps, it shows each snap's version, the channel it tracks, and whether it's held.
+## Understand the software on your instances
 
-Two instances can have the same deb package installed and still have different upgrades available. For example, one might use the Ubuntu archive while the other uses an internal repository that hasn’t published the latest version. The timing of each instance’s last report also matters. If an instance has been offline, Landscape still shows the package information it reported before it went offline.
+Landscape shows the software installed on each managed instance and the deb package versions available to it. Landscape Client reports this information from the client instance to Landscape Server. For deb packages, you can see the installed version, other available versions, and whether an upgrade is available. For snaps, you can see the installed version, the tracked channel, and whether the snap is held.
 
-## One-time changes to selected instances
+Two instances with the same package installed might not have the same versions or upgrades available. Differences in package availability can result from how the instances receive their software, which is explained later in {ref}`explanation-software-management-sources`.
 
-You can {ref}`install, remove, and upgrade <how-to-web-portal-manage-snaps>` deb packages on one instance, or select several instances and make the same change to all of them. You don't need a tag, a profile, or a predefined group to do this. To manage packages on several instances, see {ref}`how-to-web-portal-manage-packages-multiple-instances`.
+Landscape shows the software information most recently reported by each instance rather than querying the instance when you view it. If an instance hasn't reported recently, the information might no longer reflect its current state.
 
-Landscape makes each change by creating an activity for each instance, which records whether the change succeeded. The instance's next report then shows what's installed.
+These reports help you decide what needs to change across your estate.
 
-## Ongoing package requirements
+## Change and maintain installed software
 
-A one-time change doesn't affect instances that are added later. To make certain deb packages a standing requirement for a group of instances, you can use a {ref}`package profile <how-to-web-portal-use-package-profiles>`. A package profile lists the packages that the instances should have, and can also list packages that they shouldn't have.
+Once you know which instances need attention, you can change their software now or define how Landscape should maintain it over time.
 
-Each package profile belongs to an {ref}`access group <how-to-web-portal-manage-access-groups>`, which determines the instances that the profile can apply to. Access groups also determine which administrators can manage which instances. A package profile can apply to all instances in its access group, or only to instances that have specific {ref}`tags <reference-terms-tags>`, which are labels that administrators assign to instances. Landscape applies matching profiles to newly accepted instances, and updates an instance's profiles when its tags or access group change. A package profile therefore also covers instances that come into scope later.
+### Make an immediate change
 
-If a required package isn't available from an instance's sources, the installation fails and Landscape reports the instance as not compliant. Make sure that the instances can obtain the packages, as described in {ref}`explanation-software-management-sources`, before you rely on a package profile to install them.
+You can {ref}`install, remove, and upgrade <how-to-web-portal-manage-snaps>` deb packages on one instance or make the same change to several selected instances. To manage packages on several instances, see {ref}`how-to-web-portal-manage-packages-multiple-instances`.
 
-A package profile only covers the packages you list, so other software on the instances can still differ. To prevent a package from being installed, you can combine a package profile with APT preferences that you create using remote script execution, as described in {ref}`how-to-web-portal-manage-snaps`.
+Landscape records each requested operation as an activity, where you can check whether it succeeded. A later software report from the instance shows the resulting package state.
 
-## Scheduled upgrades
+### Define ongoing package requirements
 
-To keep instances up to date without starting each upgrade yourself, you can use an {ref}`upgrade profile <how-to-web-portal-use-upgrade-profiles>`. An upgrade profile sets a recurring upgrade schedule for the instances in its scope. It upgrades deb packages, and can install all available upgrades or only security upgrades. The schedule sets when Landscape starts the upgrades, not the exact time they're installed on each instance.
+Installing or removing a package manually is a one-time change. If a group of instances should continue to have the same packages installed or absent, you can define an ongoing requirement with a {ref}`package profile <how-to-web-portal-use-package-profiles>`. Landscape attempts to install packages that should be present and remove packages that should be absent.
 
-An upgrade profile controls when upgrades happen. The upgrades that each instance can obtain still depend on its APT sources. If you use repository mirroring to control which updates are available to a group, the upgrade profile still decides when they're installed.
+Every package profile belongs to an {ref}`access group <how-to-web-portal-manage-access-groups>`, which establishes where the profile can apply. The profile can apply to all instances in that scope or only to instances with specific {ref}`tags <reference-terms-tags>`. Landscape continues to apply the requirement as instances enter the profile's scope and reports any instances whose packages don't match the profile. The profile only covers the packages listed in it, so other software on the instances can still differ.
 
-For other ways to apply security updates, see {ref}`how-to-apply-security-updates`. For kernel updates and Livepatch, see {ref}`how-to-web-portal-manage-livepatch`.
+### Keep installed software updated
+
+Package requirements maintain whether specific packages are installed or absent. Regular upgrade schedules serve a different purpose: they keep eligible software current without requiring an administrator to start each upgrade. An {ref}`upgrade profile <how-to-web-portal-use-upgrade-profiles>` can apply all available deb package upgrades or only security upgrades. Different groups of instances can follow schedules that match their maintenance needs.
+
+Landscape starts upgrades according to the schedule, although the installation time can vary between instances. For other ways to apply security updates, see {ref}`how-to-apply-security-updates`. For kernel updates and Livepatch, see {ref}`how-to-web-portal-manage-livepatch`.
+
+Package requirements and scheduled upgrades both depend on the software available to each instance, as explained in the next section.
 
 (explanation-software-management-sources)=
-## Controlling which packages are available
+## Understand and control package availability
 
-Landscape installs and upgrades deb packages through APT on each instance, so an instance can only get the versions that its APT sources offer.
+Every deb package operation depends on whether the requested package or update is available to the instance. This is why Landscape can report different available versions for instances that otherwise appear similar.
 
-If your instances use their default APT sources, such as the Ubuntu archive, and those sources offer what you need, you don't need to change anything. You can install packages, set requirements for a group, and schedule upgrades directly.
+An instance gets deb packages from its configured repositories. Its APT sources identify those repositories and determine which packages and versions are available. If the configured repositories provide the software you need, you can use Landscape to install packages, maintain package requirements, and schedule upgrades without changing the sources.
 
-With repository management, you can also control which packages your instances can obtain, and when. For example, you might make updates available to a test group before production, or distribute packages that you build yourself. Repository management is available in self-hosted Landscape and Managed Landscape, but not in Landscape SaaS. Configuring sources makes packages available, but it doesn't install them. Packages are installed and upgraded through the options described in the previous sections.
+Repository management becomes useful when your organization needs more control over the packages it distributes. For example, you might want to limit the content copied from an upstream repository, make new content available to a test group before production, or distribute deb packages that your organization builds. Repository management is available in self-hosted Landscape, but not in Landscape SaaS.
 
-### Sources configured through Landscape
+Repository management controls which packages are available to instances. The package operations, requirements, and upgrade schedules described earlier control what Landscape installs or updates.
 
-Instances already have APT sources configured. You can use a {ref}`repository profile <how-to-create-repo-profile>` to set the APT sources for a group of instances instead. By default, the profile's sources replace the instance's existing sources, so include every source that the instances still need, such as the Ubuntu archive. You can also {ref}`configure Landscape Client <howto-heading-repository-configuration-enforcement>` to leave the source files in `/etc/apt/sources.list.d` in place.
+### How repository management fits together
 
-### Mirrored and internal repositories
+{ref}`Repository mirroring <explanation-repo-mirroring>` lets your organization maintain a copy of selected upstream content or supply packages from an internal repository. You control the content made available from those repositories and when new content becomes available.
 
-With {ref}`repository mirroring <explanation-repo-mirroring>`, you can keep your own copy of an upstream repository, optionally limited to selected packages, or create a repository for packages that you supply. Your instances then get packages from your repository.
+A {ref}`repository profile <how-to-create-repo-profile>` configures the APT sources used by its applicable instances. This connects the instances to the repositories intended for them. Configuring a source doesn't install its packages or determine when they're upgraded.
 
-You decide when new content is made available to your instances, which is how you control when updates arrive. For example, making the same content available to a test group first, and later to production, lets you try updates before they reach all instances. In Landscape Server 26.04 LTS and later, you can follow {ref}`how-to-set-up-repository-mirroring-end-to-end` to set this up. Earlier releases are described in the {ref}`repository mirroring explanation <explanation-repo-mirroring>`.
+The details of setting up a mirror depend on your Landscape Server release. For Landscape Server 26.04 LTS and later, see {ref}`how-to-set-up-repository-mirroring-end-to-end`. For earlier releases, see the version-specific information in the {ref}`repository mirroring explanation <explanation-repo-mirroring>`.
 
-## Snaps
+## Manage snaps
 
-Snaps are updated differently from deb packages. On each instance, snaps refresh automatically in the background to the latest revision in the channel they track. Changing a snap's channel changes what it refreshes to, and holding a snap stops it from refreshing in the background until you remove the hold.
+Snaps use a different distribution and update model from deb packages. Landscape reports each installed snap's version, tracked channel, and hold state. You can {ref}`install, remove, refresh, hold, and unhold snaps <how-to-web-portal-manage-snaps>`, and change the channel they track.
 
-You can {ref}`install, remove, refresh, hold, and unhold snaps <how-to-web-portal-manage-snaps>`, and change the channel they track.
+Snaps refresh automatically to the latest revision in their tracked channel unless they're held. They don't use APT, so the deb package requirements, upgrade schedules, and repository management described earlier don't apply to them.
 
-The deb features on this page don't apply to snaps. Snaps don't come from APT sources, so repository profiles and repository mirroring don't affect them. To mirror snaps, use [Enterprise Store](https://documentation.ubuntu.com/enterprise-store/main/). Package profiles and upgrade profiles also only manage deb packages.
+To mirror snaps, use [Enterprise Store](https://documentation.ubuntu.com/enterprise-store/main/). For Ubuntu Core devices, which use the Landscape Client snap, see {ref}`how-to-guides-iot-for-devices-index`.
 
-For Ubuntu Core devices, which use the Landscape Client snap, see {ref}`how-to-guides-iot-for-devices-index`.
+## Example: Managing a security update across regions
 
-## Example: Rolling out a security update across regions
+For example, an administrator might use Landscape to manage a security update across instances in two regions. Landscape's software reports show which instances have reported the update as available and when each instance last reported. The administrator can install the update on selected instances immediately or use upgrade profiles to schedule security upgrades for each region's maintenance window.
 
-Consider an organization with servers in two regions, each tagged by region. It wants security updates installed outside business hours in each region. To do this, it uses two upgrade profiles that only install security upgrades. Each profile applies to the servers with one region's tag and is scheduled for a quiet time in that region.
+If the update isn't available on an instance, the administrator can check which repositories the instance uses and whether its software information is current. An organization that manages its repositories can also control when it makes new repository content available to different instances.
 
-When a security update is released, an upgrade profile can only install it on a server once the server's APT sources offer the update and the server has reported it to Landscape. The upgrade profiles decide when the upgrades start in each region, not which updates are available. If the servers use the Ubuntu archive, each server gets the update from there, and its region's profile starts the upgrade at the scheduled time.
+Activities show whether the upgrade operations succeeded, and later software reports show the version installed on each instance. This gives the administrator a way to identify where the update is needed, control when it's available and installed, and confirm the result.
