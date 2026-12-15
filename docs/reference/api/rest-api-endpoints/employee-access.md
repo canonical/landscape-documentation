@@ -9,7 +9,7 @@ myst:
 
 These endpoints provide employee authentication and access to data associated with the authenticated employee. The computer endpoints require the employee management feature to be enabled. See {ref}`reference-rest-api-employees` for employee administration endpoints.
 
-```{note}
+````{note}
 This employee provisioning feature is supported from Landscape Server `25.10` onwards, and only on self-hosted deployments. It is not intended for {ref}`Quickstart <how-to-quickstart-installation>` deployments.
 
 To enable employee management features in self-hosted Landscape, add:
@@ -18,6 +18,11 @@ To enable employee management features in self-hosted Landscape, add:
 [features]
 employee_management = true
 ```
+
+The employee management feature is intended to be used with autoinstall provisioning. See {ref}`how-to-ubuntu-installer-configure-landscape-deployment` for deployment-specific instructions to enable employee management and autoinstall provisioning.
+
+Replace `landscape.example.com` in the examples with your self-hosted Landscape Server hostname.
+````
 
 ## GET `/employee-access/auth/start`
 
@@ -33,18 +38,32 @@ Query parameters:
 Example request:
 
 ```bash
-curl -X GET "https://landscape.canonical.com/api/v2/employee-access/auth/start?return_to=/employee-access/computers"
+curl -X GET "https://landscape.example.com/api/v2/employee-access/auth/start?return_to=/employee-access/computers" \
+  -c cookies.txt
 ```
 
 Example response (`200 OK`):
 
 ```json
 {
-  "location": "https://idp.example.com/authorize?client_id=landscape&response_type=code&scope=<scopes>&nonce=<nonce>&redirect_uri=https%3A%2F%2Flandscape.canonical.com%2Fportal%2Fhandle-auth%2Foidc&state=<state>"
+  "location": "https://idp.example.com/authorize?client_id=landscape&response_type=code&scope=<scopes>&nonce=<nonce>&redirect_uri=https%3A%2F%2Flandscape.example.com%2Fportal%2Fhandle-auth%2Foidc&state=<state>"
 }
 ```
 
-The shown redirect URI is the default. Deployments can configure a different OIDC redirect URI, and account OIDC configurations can include the account subdomain. The endpoint also sets encrypted state and nonce cookies. The user agent must preserve these cookies through authentication because the callback validates them.
+The shown redirect URI is the default in Landscape Server 26.10 onwards. In 25.10 and 26.04, the default is `/new_dashboard/handle-auth/oidc`. Deployments can configure a different OIDC redirect URI, and account OIDC configurations can include the account subdomain. The endpoint also sets encrypted state and nonce cookies. The user agent must preserve these cookies through authentication because the callback validates them.
+
+After the OIDC provider redirects back with `code` and `state`, complete the flow by calling `GET /auth/handle-code` with those values and the cookies saved when starting the flow:
+
+```bash
+curl -X GET "https://landscape.example.com/api/v2/auth/handle-code?code=<authorization-code>&state=<state>" \
+  -b cookies.txt
+```
+
+For an employee authentication flow, this endpoint returns a login response whose `token` field contains the employee JWT. It also sets the `landscape_session_jwt` cookie. Set the token from the response as the `JWT` environment variable used in the remaining examples:
+
+```bash
+export JWT="<employee-jwt>"
+```
 
 ## GET `/employee-access/login/methods`
 
@@ -53,7 +72,7 @@ Get the login methods available to employees for the current deployment and acco
 Example request:
 
 ```bash
-curl -X GET https://landscape.canonical.com/api/v2/employee-access/login/methods
+curl -X GET https://landscape.example.com/api/v2/employee-access/login/methods
 ```
 
 Example response (`200 OK`):
@@ -92,7 +111,7 @@ Get information about the currently authenticated employee. An unauthenticated r
 Example request:
 
 ```bash
-curl -X GET https://landscape.canonical.com/api/v2/employee-access/me \
+curl -X GET https://landscape.example.com/api/v2/employee-access/me \
   -H "Authorization: Bearer $JWT"
 ```
 
@@ -109,7 +128,7 @@ Example response for an authenticated employee (`200 OK`):
       "name": "onward",
       "title": "Onward, Inc.",
       "subdomain": "onward",
-      "classic_dashboard_url": "https://landscape.canonical.com/account/onward"
+      "classic_dashboard_url": "https://landscape.example.com/account/onward"
     }
   ],
   "has_password": false,
@@ -121,7 +140,7 @@ Example response for an authenticated employee (`200 OK`):
 }
 ```
 
-The `token` field is always `"<HIDDEN>"`; use the employee JWT supplied in the request to authenticate subsequent requests.
+The `global_roles` field is returned from Landscape Server 26.10 onwards; earlier releases omit it. The `token` field is always `"<HIDDEN>"`; use the employee JWT obtained from the OIDC completion step to authenticate subsequent requests.
 
 ## GET `/employee-access/computers`
 
@@ -130,7 +149,7 @@ List the computers associated with the authenticated employee. This endpoint req
 Example request:
 
 ```bash
-curl -X GET https://landscape.canonical.com/api/v2/employee-access/computers \
+curl -X GET https://landscape.example.com/api/v2/employee-access/computers \
   -H "Authorization: Bearer $JWT"
 ```
 
@@ -201,7 +220,7 @@ Path parameters:
 Example request:
 
 ```bash
-curl -X GET https://landscape.canonical.com/api/v2/employee-access/computers/23 \
+curl -X GET https://landscape.example.com/api/v2/employee-access/computers/23 \
   -H "Authorization: Bearer $JWT"
 ```
 

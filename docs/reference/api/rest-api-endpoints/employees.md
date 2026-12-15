@@ -9,7 +9,7 @@ myst:
 
 The employee endpoints manage employee records and the computers associated with them. These endpoints require the employee management feature to be enabled.
 
-```{note}
+````{note}
 This employee provisioning feature is supported from Landscape Server `25.10` onwards, and only on self-hosted deployments. It is not intended for {ref}`Quickstart <how-to-quickstart-installation>` deployments.
 
 To enable employee management features in self-hosted Landscape, add:
@@ -19,7 +19,10 @@ To enable employee management features in self-hosted Landscape, add:
 employee_management = true
 ```
 
-The employee management feature is intended to be used with autoinstall provisioning. See {ref}`how-to-ubuntu-installer-configure-landscape-deployment` to configure the deployment and enable employee management and autoinstall provisioning.
+The employee management feature is intended to be used with autoinstall provisioning. See {ref}`how-to-ubuntu-installer-configure-landscape-deployment` for deployment-specific instructions to enable employee management and autoinstall provisioning.
+
+Replace `landscape.example.com` in the examples with your self-hosted Landscape Server hostname.
+````
 
 ## GET `/employees`
 
@@ -37,7 +40,7 @@ Query parameters:
 Example request:
 
 ```bash
-curl -X GET "https://landscape.canonical.com/api/v2/employees?is_active=true&with_computers=true" \
+curl -X GET "https://landscape.example.com/api/v2/employees?is_active=true&with_computers=true" \
   -H "Authorization: Bearer $JWT"
 ```
 
@@ -85,8 +88,7 @@ Example response:
           "total_swap": 8388608,
           "ubuntu_pro_info": null,
           "ubuntu_pro_reboot_required_info": null,
-          "vm_info": null,
-          "alerts": null
+          "vm_info": null
         }
       ]
     }
@@ -96,7 +98,7 @@ Example response:
 }
 ```
 
-When `with_computers` is true, `computers` contains the computer objects associated with the employee. Otherwise, it is `null`. Soft-deleted computers are omitted. Each computer's `alerts` field is `null` when it has no active alerts, or a list of alert objects with `type`, `summary`, and `severity` fields.
+When `with_computers` is true, `computers` contains the computer objects associated with the employee. Otherwise, it is `null`. Soft-deleted computers are omitted.
 
 ## POST `/employees`
 
@@ -116,7 +118,7 @@ Optional request body parameters:
 Example request:
 
 ```bash
-curl -X POST https://landscape.canonical.com/api/v2/employees \
+curl -X POST https://landscape.example.com/api/v2/employees \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $JWT" \
   -d '{
@@ -157,7 +159,7 @@ Query parameters:
 Example request:
 
 ```bash
-curl -X GET https://landscape.canonical.com/api/v2/employees/12 \
+curl -X GET https://landscape.example.com/api/v2/employees/12 \
   -H "Authorization: Bearer $JWT"
 ```
 
@@ -208,7 +210,7 @@ Optional request body parameters:
 Example request:
 
 ```bash
-curl -X PATCH https://landscape.canonical.com/api/v2/employees/12 \
+curl -X PATCH https://landscape.example.com/api/v2/employees/12 \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $JWT" \
   -d '{"is_active": false}'
@@ -244,7 +246,7 @@ Path parameters:
 Example request:
 
 ```bash
-curl -X DELETE https://landscape.canonical.com/api/v2/employees/12 \
+curl -X DELETE https://landscape.example.com/api/v2/employees/12 \
   -H "Authorization: Bearer $JWT"
 ```
 
@@ -263,10 +265,14 @@ Optional request body parameters:
 - `sanitize_instances`: If true, sanitize all associated computers that are not soft-deleted. Soft-deleted computers are skipped. Defaults to false.
 - `remove_instances`: If true, remove all associated computers that are not soft-deleted from Landscape. Soft-deleted computers are skipped. Defaults to false.
 
+```{warning}
+Sanitizing the associated computers is irreversible. It erases the keyslots of every encrypted volume, making the data permanently unrecoverable. Confirm that you have selected the correct employee and computers before setting `sanitize_instances` to true.
+```
+
 Example request:
 
 ```bash
-curl -X POST https://landscape.canonical.com/api/v2/employees/12/offboard \
+curl -X POST https://landscape.example.com/api/v2/employees/12/offboard \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $JWT" \
   -d '{"sanitize_instances": true}'
@@ -295,6 +301,8 @@ Example response (`202 Accepted`):
 }
 ```
 
+The `activity_status` reflects the created offboarding activity. For example, it is `scheduled` when sanitization is delayed, or `succeeded` when no child activities are needed.
+
 ## POST `/employees/<int:employee_id>/computers`
 
 Associate an employee with a computer. An employee can have at most 10 associated computers, and a computer can be associated with only one employee. Duplicate associations are rejected. Attempting to associate a soft-deleted computer returns `404 Not Found`.
@@ -310,7 +318,7 @@ Required request body parameters:
 Example request:
 
 ```bash
-curl -X POST https://landscape.canonical.com/api/v2/employees/12/computers \
+curl -X POST https://landscape.example.com/api/v2/employees/12/computers \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $JWT" \
   -d '{"computer_id": 23}'
@@ -337,7 +345,7 @@ Path parameters:
 Example request:
 
 ```bash
-curl -X DELETE https://landscape.canonical.com/api/v2/employees/12/computers/23 \
+curl -X DELETE https://landscape.example.com/api/v2/employees/12/computers/23 \
   -H "Authorization: Bearer $JWT"
 ```
 
