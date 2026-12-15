@@ -109,7 +109,7 @@ variable "model_uuid" {
   type = string
 }
 
-module "landscape_landscape-scalable" {
+module "landscape_scalable" {
   source = "git::https://github.com/canonical/landscape-server-operator//terraform/product/modules/landscape-scalable?ref=26.04"
 
   model_uuid = var.model_uuid
@@ -269,7 +269,7 @@ resource "juju_integration" "pgbouncer_postgresql" {
   model_uuid = var.model_uuid
 
   application {
-    name     = module.landscape_landscape-scalable.applications.pgbouncer.name
+    name     = module.landscape_scalable.applications.pgbouncer.name
     endpoint = "backend-database"
   }
 
@@ -287,7 +287,7 @@ resource "juju_integration" "debarchive_postgresql" {
   model_uuid = var.model_uuid
 
   application {
-    name     = module.landscape_landscape-scalable.applications.landscape_debarchive.name
+    name     = module.landscape_scalable.applications.landscape_debarchive.name
     endpoint = "database"
   }
 
@@ -301,7 +301,7 @@ resource "juju_integration" "task_handler_postgresql" {
   model_uuid = var.model_uuid
 
   application {
-    name     = module.landscape_landscape-scalable.applications.landscape_task_handler.name
+    name     = module.landscape_scalable.applications.landscape_task_handler.name
     endpoint = "task-db"
   }
 
