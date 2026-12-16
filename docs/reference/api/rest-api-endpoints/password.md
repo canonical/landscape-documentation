@@ -18,7 +18,7 @@ Path parameters:
 Required parameters:
 
 - `password`: The current password.
-- `new_password`: The new password with a minimum length of 3 and maximum length of 50.
+- `new_password`: The new password with a minimum length of 3 and maximum length of 30.
 
 Optional parameters:
 
