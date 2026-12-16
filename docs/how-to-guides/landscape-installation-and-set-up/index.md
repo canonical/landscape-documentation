@@ -43,8 +43,7 @@ Install Landscape Server for production use with manual configuration or Juju-ma
 :maxdepth: 1
 
 Manual installation <manual-installation>
-Juju installation <juju-installation>
-Juju HA installation <juju-ha-installation>
+Terraform and Juju deployment <terraform-juju-deployment>
 Install in a LXD container <install-in-a-lxd-container>
 ```
 

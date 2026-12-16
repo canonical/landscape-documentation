@@ -116,6 +116,7 @@ epoll
 ESM
 FDE
 eu
+failover
 falsy
 FDERecoveryKeyManager
 Fernet

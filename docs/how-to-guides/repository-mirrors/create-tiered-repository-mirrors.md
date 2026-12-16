@@ -36,7 +36,7 @@ You can use the Landscape web portal to create role-isolated repository mirrors.
 
 #### Step #1: Create your Mirror servers
 
-Create your Mirror server(s) using the same installation method as your existing Management server: {ref}`Quickstart <how-to-quickstart-installation>`, {ref}`Manual <how-to-manual-installation>`, or {ref}`Juju <how-to-juju-installation>`.
+Create your Mirror server(s) using the same installation method as your existing Management server: {ref}`Quickstart <how-to-quickstart-installation>`, {ref}`Manual <how-to-manual-installation>`, or {ref}`Terraform and Juju <how-to-terraform-juju-deployment>`.
 
 #### Step #2: Create and import your GPG key
 
@@ -99,7 +99,7 @@ You can use the Landscape web portal to create network-isolated repository mirro
 
 #### Step #1: Create a Tier 1 Global server
 
-Create your Tier 1 Global server using the same installation method as your existing Tier 2 Network server: {ref}`Quickstart <how-to-quickstart-installation>`, {ref}`Manual <how-to-manual-installation>`, or {ref}`Juju <how-to-juju-installation>`.
+Create your Tier 1 Global server using the same installation method as your existing Tier 2 Network server: {ref}`Quickstart <how-to-quickstart-installation>`, {ref}`Manual <how-to-manual-installation>`, or {ref}`Terraform and Juju <how-to-terraform-juju-deployment>`.
 
 #### Step #2: Create and import your GPG key on your Tier 1 Global server
 
