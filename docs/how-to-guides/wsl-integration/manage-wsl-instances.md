@@ -47,7 +47,7 @@ You can register new WSL instances via the legacy API. To register new WSL insta
 ?action=CreateChildComputer&parent_id=20&computer_name=Ubuntu-24.04
 ```
 
-The `parent_id` is assigned by Landscape. You assign `computer_name` as the name of the child computer you're creating. If you don't know the ID of your parent computer, visit {ref}`how to get computer IDs <howto-heading-manage-computers-get-ids>`.
+The `parent_id` is assigned by Landscape. The `computer_name` value is the name of the Ubuntu WSL image to install, such as `Ubuntu-24.04`. For the available image names, see {ref}`the WSL REST API reference <reference-rest-api-wsl>`. If you don't know the ID of your parent computer, visit {ref}`how to get computer IDs <howto-heading-manage-computers-get-ids>`.
 
 ## Create and register new WSL instances with the API and cloud-init
 
