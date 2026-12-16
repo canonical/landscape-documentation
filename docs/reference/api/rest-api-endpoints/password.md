@@ -33,24 +33,32 @@ curl -X PUT "https://landscape.canonical.com/api/v2/password" \
   -d '{"password": "pwd", "new_password": "more_secure_pwd"}' 
 ```
 
-## POST `/password-reset/request`
+## POST `/password-reset:request`
 
 Landscape version: 27.04 and later
 
-Request a password reset email for a local account on a self-hosted Landscape deployment. This endpoint does not require authentication.
+Request a password reset email for a local account on a self-hosted Landscape deployment. This endpoint does not require authentication. Both password-reset endpoints return errors as JSON objects with `error` and `message` fields.
 
-The `202` response is the same for eligible accounts, unknown email addresses, accounts without a local password, and failures to queue the recovery email. A recovery email is sent only when the email address belongs to an account with a local password. Repeated requests within five minutes do not replace the existing recovery token or send another email.
+Required JSON body parameters:
 
-Required parameters:
-
-- `email`: The email address associated with the local account.
+- `email` (string): The email address associated with the local account. Landscape validates and normalizes this value using the same `EmailStr` rules as login and self-hosted account creation. The complete normalized address is matched case-insensitively, with SQL wildcard characters treated literally.
 
 Example request:
 
 ```bash
-curl -X POST "https://landscape.example.com/api/v2/password-reset/request" \
+curl -X POST "https://landscape.example.com/api/password-reset:request" \
   -H "Content-Type: application/json" \
   -d '{"email": "administrator@example.com"}'
+```
+
+Every valid email submission returns the same empty `202` response, whether or not an eligible person exists or an email is sent. The response does not confirm that the address is registered or that an email was sent. Landscape sends recovery email only when exactly one matching person has a password. External-only people do not affect this selection. If no matching person has a password, or more than one does, Landscape sends no email.
+
+For an eligible person, Landscape creates a one-time token valid for 24 hours and queues a recovery email. Repeated requests within 15 minutes of an accepted recovery email return `202` without replacing the token or sending another email. After this cool-down, a new request creates a replacement token and invalidates earlier tokens.
+
+The recovery email links to the configured externally reachable UI URL. The link carries the token in a URI fragment:
+
+```text
+<ui-root>/reset-password#token=<token>
 ```
 
 Response codes:
@@ -59,63 +67,29 @@ Response codes:
 - `400`: The request body or email address is invalid.
 - `404`: Password recovery is unavailable on this deployment.
 
-## GET `/password-reset/<secure-token>/status`
+## POST `/password-reset:confirm`
 
 Landscape version: 27.04 and later
 
-Check whether a password reset token is valid without consuming it. This endpoint does not require authentication and is available only on self-hosted deployments with local password authentication.
+Set a new local password using a valid recovery token. This endpoint does not require authentication and is available only on self-hosted deployments with local password authentication. The token identifies the person, so no email address or account identifier is required.
 
-Tokens expire after 24 hours. The response includes `Cache-Control: no-store`.
+Required JSON body parameters:
 
-Path parameters:
-
-- `secure-token`: The opaque token from the password reset email.
+- `token` (string): The opaque, one-time token from the password reset email.
+- `new_password` (string): The new password. It must contain 3 to 50 characters and satisfy the configurable password-strength rules used by self-hosted account creation. When strength enforcement is enabled, the password must contain at least eight characters, an uppercase letter, a lowercase letter, and a digit. When disabled, only the 3-to-50-character constraint applies.
 
 Example request:
 
 ```bash
-curl -X GET "https://landscape.example.com/api/v2/password-reset/<secure-token>/status"
-```
-
-Example response:
-
-```json
-{
-  "valid": true
-}
-```
-
-Response codes:
-
-- `200`: The token is valid.
-- `400`: The token is invalid, expired, superseded, or already used.
-- `404`: Password recovery is unavailable on this deployment.
-
-## POST `/password-reset/confirm`
-
-Landscape version: 27.04 and later
-
-Set a new local password using a valid recovery token. This endpoint does not require authentication and is available only on self-hosted deployments with local password authentication.
-
-The email address must match the account associated with the token. A successful reset consumes the token and invalidates all existing API and web-portal JWTs for that user across all Landscape accounts. JWTs belonging to other users are unaffected. It does not log the user in.
-
-Required parameters:
-
-- `token`: The opaque token from the password reset email.
-- `email_address`: The email address associated with the token.
-- `new_password`: The new password with a minimum length of 3 and maximum length of 50.
-
-Example request:
-
-```bash
-curl -X POST "https://landscape.example.com/api/v2/password-reset/confirm" \
+curl -X POST "https://landscape.example.com/api/password-reset:confirm" \
   -H "Content-Type: application/json" \
-  -d '{"token": "<secure-token>", "email_address": "administrator@example.com", "new_password": "more_secure_pwd"}'
+  -d '{"token": "<secure-token>", "new_password": "more_secure_pwd"}'
 ```
+
+A successful request changes the password and consumes all recovery tokens for that person. It does not issue a login token. Unknown, expired, replaced, consumed, and password-ineligible tokens all return the same generic `400` response with error `InvalidPasswordResetToken`; the response does not identify which condition occurred.
 
 Response codes:
 
 - `204`: The password was changed. There is no response body.
-- `400`: The request is invalid, or the token is invalid, expired, superseded, or already used.
-- `401`: The email address does not match the token.
+- `400`: The request body, password, or token is invalid.
 - `404`: Password recovery is unavailable on this deployment.
