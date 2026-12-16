@@ -109,7 +109,7 @@ variable "model_uuid" {
   type = string
 }
 
-module "landscape_landscape-scalable" {
+module "landscape_scalable" {
   source = "git::https://github.com/canonical/landscape-server-operator//terraform/product/modules/landscape-scalable?ref=26.04"
 
   model_uuid = var.model_uuid
@@ -227,6 +227,8 @@ tls_certificates = {
 }
 ```
 
+When the Hostagent Messenger or Ubuntu Installer Attach service is enabled, the module also integrates `tls_certificates` with `landscape-server:certificates`, so the provider must be able to issue certificates for private IP addresses. Public ACME providers such as `lego` can't issue the Landscape Server unit certificates.
+
 ## Using a shared, cross-model HAProxy (LBaaS)
 
 Instead of deploying a dedicated HAProxy into the same model, you can integrate Landscape Server with an HAProxy already deployed in another model and shared out as a [Juju cross-model offer](https://canonical.com/juju/docs/juju-cli/latest/howto/manage-offers/) of its `haproxy-route` endpoint. This is useful when a single HAProxy fronts multiple applications or models.
@@ -277,7 +279,7 @@ resource "juju_integration" "pgbouncer_postgresql" {
   model_uuid = var.model_uuid
 
   application {
-    name     = module.landscape_landscape-scalable.applications.pgbouncer.name
+    name     = module.landscape_scalable.applications.pgbouncer.name
     endpoint = "backend-database"
   }
 
@@ -295,7 +297,7 @@ resource "juju_integration" "debarchive_postgresql" {
   model_uuid = var.model_uuid
 
   application {
-    name     = module.landscape_landscape-scalable.applications.landscape_debarchive.name
+    name     = module.landscape_scalable.applications.landscape_debarchive.name
     endpoint = "database"
   }
 
@@ -309,7 +311,7 @@ resource "juju_integration" "task_handler_postgresql" {
   model_uuid = var.model_uuid
 
   application {
-    name     = module.landscape_landscape-scalable.applications.landscape_task_handler.name
+    name     = module.landscape_scalable.applications.landscape_task_handler.name
     endpoint = "task-db"
   }
 
