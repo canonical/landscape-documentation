@@ -37,11 +37,11 @@ curl -X PUT "https://landscape.canonical.com/api/v2/password" \
 
 Landscape version: 27.04 and later
 
-Request a password reset email for a local account on a self-hosted Landscape deployment. This endpoint does not require authentication. Both password-reset endpoints return errors as JSON objects with `error` and `message` fields.
+Request a password reset email for an account with password authentication on a self-hosted Landscape deployment. This endpoint does not require authentication. Both password-reset endpoints return errors as JSON objects with `error` and `message` fields.
 
 Required JSON body parameters:
 
-- `email` (string): The email address associated with the local account. Landscape validates and normalizes this value using the same `EmailStr` rules as login and self-hosted account creation. The complete normalized address is matched case-insensitively, with SQL wildcard characters treated literally.
+- `email` (string): The email address associated with the account. Landscape validates and normalizes this value using the same `EmailStr` rules as login and self-hosted account creation. The complete normalized address is matched case-insensitively, with SQL wildcard characters treated literally.
 
 Example request:
 
@@ -71,7 +71,7 @@ Response codes:
 
 Landscape version: 27.04 and later
 
-Set a new local password using a valid recovery token. This endpoint does not require authentication and is available only on self-hosted deployments with local password authentication. The token identifies the person, so no email address or account identifier is required.
+Set a new password using a valid recovery token. This endpoint does not require authentication and is available only on self-hosted deployments with password authentication. The token identifies the person, so no email address or account identifier is required.
 
 Required JSON body parameters:
 
