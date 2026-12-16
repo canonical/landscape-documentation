@@ -95,7 +95,7 @@ To create the signature:
     ```
 
 - The `HTTPRequestURI` component is the HTTP absolute path component of the URI up to, but not including, the query string. If the `HTTPRequestURI` is empty, use a forward slash (`/`).
-- Calculate an RFC 2104-compliant HMAC with the string you just created, your secret key as the key, and SHA256 as the hash algorithm. For more information, go to [http://www.ietf.org/rfc/rfc2104.txt](http://www.ietf.org/rfc/rfc2104.txt).
+- Calculate an RFC 2104-compliant HMAC with the string you just created, your secret key as the key, and SHA256 as the hash algorithm. For more information, go to [RFC 2104](http://www.ietf.org/rfc/rfc2104.txt).
 - Convert the resulting value to base64.
 - Use the resulting value as the value of the signature request parameter. Here is an example string to sign:
 
