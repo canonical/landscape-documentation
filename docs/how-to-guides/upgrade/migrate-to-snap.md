@@ -129,7 +129,7 @@ sudo snap connect landscape-debarchive:landscape-conf landscape-server:landscape
 If you are not using Apache as a web server and reverse proxy in your Landscape installation, you can skip this step.
 ```
 
-Your Apache configuration file may need to be updated. Usually this file will be in the  `/etc/apache2/sites-available/` directory. Back it up if you haven't already as part of your backup before starting the migration. If you would like to overwrite your current configuration with a file that works with snapped installations without making manual changes, skip to the {ref}`example file <example-file>`.
+Your Apache configuration file may need to be updated. Usually this file will be in the  `/etc/apache2/sites-available/` directory. Back it up if you haven't already as part of your backup before starting the migration. If you would like to overwrite your current configuration with a file that works with snapped installations, skip to the {ref}`example file <example-file>`.
 
 ### Ensure Apache allows access to the modern web portal
 
