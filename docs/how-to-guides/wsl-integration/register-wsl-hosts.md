@@ -30,7 +30,7 @@ To use the WSL-Landscape integration, you must have the following applications d
 - [Windows Subsystem for Linux](https://apps.microsoft.com/detail/9P9TQF7MRM4R)
 - [Ubuntu 24.04 LTS](https://apps.microsoft.com/detail/9NZ3KLHXDJP5)
 
-The 24.04 version of this guide uses the Ubuntu 24.04 LTS application. Don't use Ubuntu (Preview) or the generic Ubuntu application for this path. The generic application can install a later Ubuntu LTS release.
+Make sure you select Ubuntu 24.04 LTS in the Microsoft Store. The Ubuntu application without a version number can install a later LTS release.
 
 Also, you must have WSL 2 installed instead of WSL 1. If you've just now installed WSL from the Microsoft Store, then you've installed WSL 2 and can proceed to the next steps. If you've previously installed WSL and aren't sure if it's WSL 1 or WSL 2, run `wsl -l -v` in PowerShell or Command Prompt to get the version. If you have WSL 1, you need to upgrade to WSL 2. For more information, see [Microsoft's guide on upgrading from WSL 1 to WSL 2](https://learn.microsoft.com/en-us/windows/wsl/install#upgrade-version-from-wsl-1-to-wsl-2).
 
