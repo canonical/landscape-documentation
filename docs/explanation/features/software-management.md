@@ -25,6 +25,7 @@ Landscape shows the latest software information it has received from each instan
 
 This information helps you decide what needs to change across your estate.
 
+(explanation-software-management-installed)=
 ## Change and maintain installed software
 
 Landscape provides different ways to manage installed software depending on whether you need to make a change now, maintain an ongoing package requirement, or apply available upgrades on a schedule.
@@ -54,11 +55,11 @@ Installing required packages and applying scheduled upgrades both depend on the 
 
 Installing or upgrading a deb package depends on whether the requested package or update is available to the instance. This is why Landscape can show different available versions for instances that otherwise appear similar.
 
-An instance gets deb packages from its configured repositories. Its APT sources identify those repositories and determine which packages and versions are available. If the configured repositories provide the software you need, you can use Landscape to install packages, maintain package requirements, and schedule upgrades without changing the sources.
+An instance gets deb packages from its configured repositories. Its APT sources identify those repositories and determine which packages and versions are available. The configured repositories may already provide the software you need. In that case, you can install packages, maintain package requirements, and schedule upgrades without changing the sources.
 
-Repository management gives your organization more control over the packages it distributes. For example, you might want to limit the content copied from an upstream repository, make new content available to a test group before production, or distribute deb packages that your organization builds. Repository management is available in self-hosted Landscape, but not in Landscape SaaS.
+Repository management supports organizations that need more control over which packages those sources provide. For example, you might want to limit the content copied from an upstream repository, make new content available to a test group before production, or distribute deb packages that your organization builds. Repository management is available in self-hosted Landscape, but not in Landscape SaaS.
 
-Repository management controls which packages are available to instances. The package operations, requirements, and upgrade schedules described earlier control what Landscape installs or updates.
+Repository management controls which packages are available to instances. The {ref}`package operations, requirements, and upgrade schedules <explanation-software-management-installed>` control what Landscape installs or updates.
 
 ### Control repository content and package sources
 
