@@ -86,7 +86,7 @@ curl -X POST "https://landscape.example.com/api/password-reset:confirm" \
   -d '{"token": "<secure-token>", "new_password": "more_secure_pwd"}'
 ```
 
-A successful request changes the password and consumes all recovery tokens for that person. It does not issue a login token. Unknown, expired, replaced, consumed, and password-ineligible tokens all return the same generic `400` response with error `InvalidPasswordResetToken`; the response does not identify which condition occurred.
+A successful request changes the password, consumes all recovery tokens for that person, and invalidates previously issued JWTs. It does not issue a login token. JWTs issued after the reset remain valid. Unknown, expired, replaced, consumed, and password-ineligible tokens all return the same generic `400` response with error `InvalidPasswordResetToken`; the response does not identify which condition occurred.
 
 Response codes:
 
