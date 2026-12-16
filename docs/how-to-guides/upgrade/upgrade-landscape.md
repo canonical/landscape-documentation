@@ -15,6 +15,8 @@ Note that you don’t need to upgrade your client machines when you upgrade your
 
 > See also: {ref}`how-to-backup-and-restore`
 
+You must be running Ubuntu 22.04 LTS (Jammy Jellyfish) or Ubuntu 24.04 LTS (Noble Numbat) to upgrade to Landscape 24.04 LTS.
+
 We strongly recommend you backup your database and configuration files before performing an upgrade. You should backup:
 
 - **Database**

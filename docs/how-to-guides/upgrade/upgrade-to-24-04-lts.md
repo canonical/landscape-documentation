@@ -43,6 +43,10 @@ Landscape Server 24.04 LTS uses percent signs `%` for templated configuration. I
 
 ### Update Apache config
 
+```{note}
+These steps apply to Quickstart and manual installations that use Apache. Juju deployments that use HAProxy instead of Apache do not need these configuration changes.
+```
+
 In your Apache config file (commonly in `/etc/apache2/sites-available/landscape.conf`), you need to add the following RewriteRule.
 
 ```apache
