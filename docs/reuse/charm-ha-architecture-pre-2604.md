@@ -1,5 +1,7 @@
 ```{mermaid}
 flowchart TD
+    accTitle: Landscape Server 25.10 and earlier charm architecture
+    accDescr: A client connects to HAProxy over HTTPS. HAProxy routes traffic to three Landscape Server units, which connect to PostgreSQL 14 and RabbitMQ Server.
     Client([Client])
     subgraph model[Juju model]
         HAProxy["HAProxy<br/>latest/stable"]

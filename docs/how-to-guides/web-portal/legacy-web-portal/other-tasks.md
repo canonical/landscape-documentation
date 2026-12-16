@@ -39,7 +39,7 @@ Starting the upgrade:
 3. Click **Packages**
 4. Scroll to the bottom of the page and click **Request upgrades**. This will create a queued activity for upgrading the computers. You can view this activity in the **Activities** tab.
 
-![Activities - Upgrade pending approval](https://assets.ubuntu.com/v1/320a4d2b-usecases1.png)
+![Activities - Upgrade pending approval](/assets/images/activities-upgrade-pending-approval.png)
 
 Note: While the upgrade tasks are now in the queue, they will not be executed until you approve them. To approve the tasks, click **All**, then click **Approve**.
 
@@ -65,7 +65,7 @@ You must then add computers to the access group:
 4. In the **Access group** section, select the access group you want to move the machines to
 5. Click **Update access group**.
 
-![Update access group](https://assets.ubuntu.com/v1/c2ac90d0-accessgroups4.png)
+![Update access group](/assets/images/update-access-group.png)
 
 Once you've added machines to an access group, you'll need to create an upgrade profile:
 
@@ -91,7 +91,7 @@ Once you've added machines to an access group, you'll need to create an upgrade 
 1. Now click on the icon to the left of the package name. A new icon with a lock will replace the old icon, indicating that this package is to be held during upgrades.
 1. Click **Apply changes**
 
-![Locked packages](https://assets.ubuntu.com/v1/d34df398-usecases2.png)
+![Locked packages](/assets/images/locked-packages.png)
 
 ## Create a custom graph
 
@@ -114,7 +114,7 @@ Suppose you want to monitor the size of the PostgreSQL database on your database
 
 1. Click **Save**
 
-![Create custom graph](https://assets.ubuntu.com/v1/53b56b4f-usecases3.png)
+![Create custom graph](/assets/images/create-custom-graph.png)
 
 To view the graph, click **Computers** in the header, then click **Monitoring**. You can select the monitoring period from the dropdown menu at the top of the window.
 

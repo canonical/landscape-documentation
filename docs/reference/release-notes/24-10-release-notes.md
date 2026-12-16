@@ -21,11 +21,11 @@ Note that 24.10 is not an LTS release. For self-hosted production deployments, w
 
 * **Manage kernel versions and view Livepatch status information**: Upgrade (and downgrade) installed kernel versions on managed clients using Landscape’s web portal and view Livepatch status and kernel package information for Livepatch-enabled clients. For more information, see {ref}`how-to-web-portal-manage-livepatch`.
 
-   ![Manage Landscape kernel versions](https://assets.ubuntu.com/v1/b0bb4263-manage_kernel_versions.png)
+   ![Manage Landscape kernel versions](/assets/images/manage-kernel-versions.png)
 
 * **Okta login for select subdomain-hosted accounts**: Select customers may configure their own Okta server to authenticate their Landscape users.
 
-    ![Okta login](https://assets.ubuntu.com/v1/7c2763c0-okta_login.png)
+    ![Okta login](/assets/images/okta-login.png)
 
 * **New login page**: SaaS and self-hosted accounts have the option to authenticate with SSO, and self-hosted also continues to have password authentication. You don’t need to make any changes to your service configuration to access the new login page.
 
@@ -35,7 +35,7 @@ Note that 24.10 is not an LTS release. For self-hosted production deployments, w
 
 * **WSL management features**: WSL users now have the ability to provide a cloud-init YAML file to configure your WSL instances at creation time, and the choice to provide a custom root filesystem for the instances. Note that Ubuntu Pro for WSL is in beta, and is not generally available yet in the Microsoft Store.
 
-    ![WSL management from the web portal](https://assets.ubuntu.com/v1/bc8cf059-wsl_management.png)
+    ![WSL management from the web portal](/assets/images/wsl-management.png)
 
 ## Upgrade
 
