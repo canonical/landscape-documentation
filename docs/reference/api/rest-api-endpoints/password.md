@@ -90,6 +90,6 @@ A successful request changes the password and consumes all recovery tokens for t
 
 Response codes:
 
-- `204`: The password was changed. There is no response body.
-- `400`: The request body, password, or token is invalid.
+- `204`: The password was changed. There is no response body. The response includes `Cache-Control: no-store`.
+- `400`: The request body, password, or token is invalid. Password validation failures leave the current password and recovery token unchanged, so the request can be corrected and retried with the same token.
 - `404`: Password recovery is unavailable on this deployment.
