@@ -60,7 +60,6 @@ Example response:
   "results": [
     {
       "id": 1,
-      "secure_id": "EbXOD9yH4SCmIoTmO60AZkdFNVuMZ5",
       "account": "Onward, Inc.",
       "name": "Joe Wright",
       "email": "joe@example.com",
@@ -68,7 +67,6 @@ Example response:
     },
     {
       "id": 2,
-      "secure_id": "YE6XEiWr5V0HUBgMhZAwgyofwY5EKd",
       "account": "Onward, Inc.",
       "name": "Ted Support",
       "email": "ted@example.com",
@@ -152,7 +150,6 @@ Example response:
 ```json
 {
   "id": 2,
-  "secure_id": "YE6XEiWr5T0HUBgMhXAwgyofwY5EKd",
   "account": "Onward, Inc.",
   "name": "Ted Support",
   "email": "ted@example.com",
