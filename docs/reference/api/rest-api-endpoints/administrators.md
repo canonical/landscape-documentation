@@ -70,6 +70,6 @@ Example response:
 
 ```json
 {
-  "max_people_count": 5
+  "max_people_count": 100
 }
 ```

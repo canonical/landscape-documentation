@@ -1,5 +1,7 @@
 ```{mermaid}
 flowchart TD
+    accTitle: Landscape Server 26.04 LTS and later charm architecture
+    accDescr: A client connects to HAProxy over HTTPS. A TLS provider supplies certificates to HAProxy and the task handler. HAProxy routes traffic to three Landscape Server units, Debarchive, and the task handler. The Landscape Server units connect to PostgreSQL and RabbitMQ Server, and the first unit also connects to Debarchive and the task handler. Debarchive and the task handler connect to PostgreSQL.
     Client([Client])
     TLS[TLS Provider]
     subgraph model[Juju model]

@@ -87,6 +87,26 @@ You can perform certain actions on multiple instances at once, such as restartin
 
 All actions will require you to confirm or provide more details in a side panel.
 
+(how-to-web-portal-replace-existing-instances)=
+## Replace existing instances from pending registrations
+
+If an existing instance loses its registration and then registers again, use its pending registration to replace the existing instance. This may happen after a reinstall or lost client key.
+
+1. Go to **Instances**.
+1. Open the **Pending instances** notification and select **Review Pending Instances**.
+1. Select one or more pending instances.
+1. Select **Replace existing**.
+1. Match each pending instance with an existing instance.
+1. Select **Replace** and confirm the listed replacements.
+
+No duplicate instance is created. Each existing instance keeps its access group and takes the pending instance's title and hostname. Its package, user, and network inventory is re-synchronized.
+
+```{note}
+For a pending WSL instance, Landscape automatically looks for a registered WSL instance on the same host with exactly the same title. Matching is case-sensitive and does not use the hostname.
+
+If an exact match exists, Landscape replaces it instead of the selected instance. If no exact match exists, Landscape replaces the selected instance.
+```
+
 ## Remove instances
 
 To remove an instance from Landscape, go to **Instances** > click the name of the instance to delete > **More actions** > **Remove from Landscape**. You'll need to complete a prompt to confirm the removal.

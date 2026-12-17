@@ -10,6 +10,7 @@ myst:
 
 Landscape tracks the progress of various tasks using activities, such as script execution and installing packages. There are two types of activities: client activities and server activities. This document explains how each type of activity is tracked and their possible states.
 
+(client-activities)=
 ## Client activities
 
 Client activities are tasks that execute on Landscape Client. For example, {ref}`remote script execution <explanation-remote-script-execution>`. They are processed by the `message-system` when an instance exchanges messages with Landscape Server.

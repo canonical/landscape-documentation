@@ -78,12 +78,10 @@ You also need the following, depending on your publication target type:
 
 ## Disk space requirements
 
-This guide uses the `main` component and `amd64` architecture in `noble-backports` to keep the example mirror small. Larger distributions with more components and architectures require more storage.
+This guide uses the `main` component and `amd64` architecture in `noble-backports` to keep the example mirror small. Larger distributions with more components and architectures require more storage. If you plan to mirror more of the Ubuntu archive, see the {ref}`disk space estimates by Ubuntu release and architecture <how-to-heading-disk-space-requirements-2604>`.
 
-```{include} /reuse/filesystem-publication-target-disk-space.md
+```{include} /reuse/publication-target-disk-space.md
 ```
-
-For disk space estimates, see {ref}`how-to-heading-disk-space-requirements-2604`.
 
 ## Step 1: Create a publication target
 
@@ -104,7 +102,7 @@ A publication target is the storage location where your published repository is 
     - **Bucket name**: the bucket's name.
     - **AWS access key ID**: your access key ID.
     - **AWS secret access key**: your secret access key.
-    - **Endpoint** (optional): leave this empty for Amazon S3. For other S3-compatible object stores, enter the object store's hostname. If you set an endpoint, the region is ignored.
+    - **Endpoint** (optional): leave this empty for Amazon S3. For other S3-compatible object stores, enter the object store's hostname. If you set an endpoint, the region is ignored. If your object store is on a private network, endpoint validation fails unless you enable `deb.archive.allow-private-ips` on the Debarchive snap; see {ref}`how-to-debarchive-allow-private-ips`.
     - **Prefix** (optional): a path in the bucket to publish under. This guide leaves it empty, so the repository is published at the root of the bucket.
 1. Click **Add publication target**.
 ````

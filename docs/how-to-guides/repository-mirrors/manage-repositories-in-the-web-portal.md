@@ -32,6 +32,11 @@ This guide demonstrates how to mirror Ubuntu and other third-party debian reposi
 (how-to-heading-disk-space-requirements-2604)=
 ## Disk space requirements
 
+```{include} /reuse/publication-target-disk-space.md
+```
+
+### Ubuntu archive size estimates
+
 ```{include} /reuse/repository-disk-space.md
 ```
 
@@ -89,10 +94,9 @@ For filesystem publication targets:
 
 Landscape doesn't serve filesystem publication targets. To serve them with Apache or Nginx or to change the published root, see {ref}`how-to-debarchive-filesystem-publications`.
 
-```{include} /reuse/filesystem-publication-target-disk-space.md
-```
-
 For S3 publication targets, if you use an S3-compatible object store other than Amazon S3, enter the object store's hostname in the **Endpoint** field. If you set a **Prefix**, the repository is published under that path in the bucket, and the URL in your repository profile must include it.
+
+For S3 and Swift publication targets, if the object store's endpoint or authentication URL is on a private network, endpoint validation fails unless you enable `deb.archive.allow-private-ips` on the Debarchive snap; see {ref}`how-to-debarchive-allow-private-ips`.
 
 For a complete example with S3 and filesystem publication targets, see {ref}`how-to-set-up-repository-mirroring-end-to-end`.
 

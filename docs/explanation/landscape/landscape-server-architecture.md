@@ -9,7 +9,7 @@ myst:
 
 Landscape Server is the server-side component of the Landscape ecosystem. It is made up of a collection of services. This document explains these services, their purposes, and their relationships to each other and external components.
 
-![Landscape Service Diagram](/assets/images/landscape-services.jpg "Landscape Services")
+![Web browsers, API clients, dput or FTP clients, Landscape Clients, and Ubuntu Pro for WSL connect through a reverse proxy to the services in a Landscape Server unit. Most services connect to PostgreSQL, several connect to RabbitMQ Server, and Secrets connects to HashiCorp Vault.](/assets/images/landscape-services.jpg "Landscape Services")
 
 A Landscape Server deployment has eight required services:
 

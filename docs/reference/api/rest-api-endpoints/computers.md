@@ -50,6 +50,7 @@ Query parameters:
 - `with_alerts`: If true, includes alert information in each computer object if that alert is active. Defaults to false.
 - `with_upgrades`: If true, includes how many regular and security upgrades that computer has. Defaults to false.
 - `with_release_upgrades`: (Landscape 26.04+) If true, includes a `has_release_upgrades` boolean in each computer object indicating whether an Ubuntu release upgrade is available. Defaults to false.
+- `with_recovery_key`: If true, includes a `has_recovery_key` boolean in each computer object indicating whether an FDE recovery key is stored for the computer, and a `recovery_key_activity_status` field with the status of the computer's latest recovery key generation activity: `in_progress`, `failed`, `canceled`, or null if the activity succeeded or none exists. Defaults to false.
 - `with_reboot_packages`: Show packages needing reboot. Defaults to false.
 - `with_network`: If true, include the details of all network devices attached to the computer. Defaults to false.
 - `with_all_network`: If true, include the details of all active and inactive network devices attached to the computer. Defaults to false.
@@ -306,6 +307,7 @@ Query parameters:
 - `with_network`: If true, include the details of all network devices attached to the computer.
 - `with_profiles`: If true, include details about all profiles the computer is associated with.
 - `with_alerts`: If true, includes alert information if that alert is active.
+- `with_recovery_key`: If true, includes a `has_recovery_key` boolean indicating whether an FDE recovery key is stored for the computer, and a `recovery_key_activity_status` field with the status of the computer's latest recovery key generation activity: `in_progress`, `failed`, `canceled`, or null if the activity succeeded or none exists. Defaults to false.
 
 Example request:
 

@@ -171,7 +171,7 @@ Eventually a steady state is reached, where:
 
 At this point, `package-reporting` ends, restarting only when new differences are detected in the package state. This means only steps *2* through *6* (skipping *5*) are performed.
 
-![Landscape package reporting sequence diagram](/assets/package-reporting.jpg "Landscape package reporting sequence diagram")
+![Sequence diagram of the 13 package reporting steps between Landscape Client and Landscape Server, described in the steps above.](/assets/package-reporting.jpg "Landscape package reporting sequence diagram")
 
 ### Exceptional situations
 
