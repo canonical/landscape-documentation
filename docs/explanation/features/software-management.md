@@ -21,7 +21,7 @@ Landscape shows the software installed on each managed instance. For deb package
 
 This information helps you identify differences across your estate. Two instances can have the same package installed but have different versions or upgrades available. Package availability can differ between instances, as explained later in {ref}`explanation-software-management-sources`.
 
-Landscape shows the latest software information it has received from each instance. If an instance hasn't reported recently, the information might not reflect its current state.
+Landscape shows the latest software information it has received from each instance. The information is updated after the instance reports again, so connectivity can affect how current it is.
 
 This information helps you decide what needs to change across your estate.
 
@@ -34,7 +34,7 @@ Landscape provides different ways to manage installed software depending on whet
 
 You can {ref}`install, remove, and upgrade <how-to-web-portal-manage-snaps>` deb packages on one instance or make the same change to several selected instances.
 
-Landscape records each requested operation as an activity, where you can check whether it succeeded. After the instance reports its updated software information, Landscape shows the resulting package state.
+Landscape records each requested operation as an {ref}`activity <explanation-activities>`, where you can check whether it succeeded. After the instance reports its updated software information, Landscape shows the resulting package state.
 
 ### Define ongoing package requirements
 
@@ -46,7 +46,7 @@ Every package profile belongs to an {ref}`access group <how-to-web-portal-manage
 
 You can use an {ref}`upgrade profile <how-to-web-portal-use-upgrade-profiles>` to apply available deb package upgrades on a recurring schedule. The profile can apply all available upgrades or limit the schedule to security upgrades. Different groups of instances can follow schedules that match their maintenance needs.
 
-Landscape starts upgrades according to the schedule, although the installation time can vary between instances. For other ways to apply security updates, see {ref}`how-to-apply-security-updates`. For kernel updates and Livepatch, see {ref}`how-to-web-portal-manage-livepatch`.
+Landscape starts upgrades according to the schedule. Each instance receives its upgrade activity when it communicates with Landscape, so connectivity can affect the installation time and when the result appears. For other ways to apply security updates, see {ref}`how-to-apply-security-updates`. For kernel updates and Livepatch, see {ref}`how-to-web-portal-manage-livepatch`.
 
 Installing required packages and applying scheduled upgrades both depend on the software available to each instance, as explained in the next section.
 
@@ -55,7 +55,9 @@ Installing required packages and applying scheduled upgrades both depend on the 
 
 Installing or upgrading a deb package depends on whether the requested package or update is available to the instance. This is why Landscape can show different available versions for instances that otherwise appear similar.
 
-An instance gets deb packages from its configured repositories. Its APT sources identify those repositories and determine which packages and versions are available. The configured repositories may already provide the software you need. In that case, you can install packages, maintain package requirements, and schedule upgrades without changing the sources.
+An instance gets deb packages from its configured repositories. Its APT sources identify those repositories and determine which packages and versions are available. Access to Expanded Security Maintenance (ESM) updates also depends on whether the instance is {ref}`attached to Ubuntu Pro <how-to-attach-ubuntu-pro>` and the relevant ESM services are enabled.
+
+The configured repositories may already provide the software you need. In that case, you can install packages, maintain package requirements, and schedule upgrades without changing the sources.
 
 Repository management supports organizations that need more control over which packages those sources provide. For example, you might want to limit the content copied from an upstream repository, make new content available to a test group before production, or distribute deb packages that your organization builds. Repository management is available in self-hosted Landscape, but not in Landscape SaaS.
 
