@@ -248,10 +248,11 @@ exclude_patterns = [
 ]
 
 # Adds custom CSS files, located remotely or in 'html_static_path'.
-# custom.css styles rubrics, which the Ulwazi theme doesn't style.
+# ulwazi.css styles rubrics, which the Ulwazi theme doesn't style. Keep the
+# legacy custom.css for cached HTML from before the Ulwazi migration.
 html_css_files = [
     "https://assets.ubuntu.com/v1/d86746ef-cookie_banner.css",
-    "custom.css",
+    "ulwazi.css",
 ]
 
 # Adds custom JavaScript files, located remotely or in 'html_static_path'.
