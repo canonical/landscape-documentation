@@ -43,7 +43,7 @@ A TLS certificate encrypts traffic, but on its own it still lets the reverse pro
 
 **Apache**
 
-Apache is the reverse proxy for {ref}`Quickstart <how-to-quickstart-installation>` and most {ref}`Manual <how-to-manual-installation>` installations of Landscape. Its virtual host configuration is at `/etc/apache2/sites-available/landscape.conf`. In each TLS virtual host (each `<VirtualHost>` block with `SSLEngine On`), set these directives, replacing the installer's defaults:
+Apache is the reverse proxy for {ref}`Quickstart <how-to-quickstart-installation>` and most {ref}`Manual <how-to-manual-installation>` installations of Landscape. Its virtual host configuration is at `/etc/apache2/sites-available/landscape.conf` for manual installations, and at `/etc/apache2/sites-available/<FQDN>.conf` for quickstart installations, where `<FQDN>` is the server's host name (for example, `landscape.example.com.conf`). In each TLS virtual host (each `<VirtualHost>` block with `SSLEngine On`), set these directives, replacing the installer's defaults:
 
 ```apache
 SSLProtocol all -SSLv3 -SSLv2 -TLSv1 -TLSv1.1
@@ -94,7 +94,12 @@ sudo postfix reload
 
 Landscape Server runs all of its services as the service account `landscape`. `landscape`'s home directory is `/var/lib/landscape`.
 
-The `landscape` user should not be granted write permission to any other directories other than `/var/lib/landscape` and `/tmp`.
+The installation also gives the `landscape` user write access to two directories:
+
+* `/var/log/landscape`, for service logs.
+* `/run/landscape` (`/var/run/landscape`), for PID files.
+
+Apart from these directories and `/tmp`, the `landscape` user should not be granted write permission to any other directories.
 
 ## Harden Landscape Client
 
