@@ -119,7 +119,7 @@ applications:
     base: ubuntu@24.04
 
   rabbitmq-server:
-    channel: latest/edge
+    channel: 3.12/stable
     charm: ch:rabbitmq-server
     num_units: 3
     options:
@@ -208,7 +208,7 @@ landscape-debarchive               active      1  landscape-debarchive       lat
 landscape-server                   active      3  landscape-server           26.04/stable   505
 landscape-task-handler             active      1  landscape-task-handler     latest/stable  3 
 postgresql                16.11    active      3  postgresql                 16/stable      1047 
-rabbitmq-server           3.12.1   active      3  rabbitmq-server            latest/edge    252
+rabbitmq-server           3.12.1   active      3  rabbitmq-server            3.12/stable    252
 self-signed-certificates           active      1  self-signed-certificates   1/stable       22
 ```
 

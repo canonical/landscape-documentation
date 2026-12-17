@@ -31,12 +31,14 @@ declare -A VARIABLES=(
   [TOKEN]='<PRO_TOKEN>'
   [HOSTNAME]='<HOST_NAME>'
   [DOMAIN]='<DOMAIN>'
+  [CERTBOT]='<CERTBOT>'
   [TIMEZONE]='<TIME_ZONE>'
   [SMTP_HOST]='<SMTP_HOST>'
   [SMTP_PORT]='<SMTP_PORT>'
   [SMTP_USERNAME]='<SMTP_USERNAME>'
   [SMTP_PASSWORD]='<SMTP_PASSWORD>'
   [LANDSCAPE_PPA_NAME]='<LANDSCAPE_PPA_NAME>'
+  [DEBARCHIVE_DB_PASSWORD]='<DEBARCHIVE_DB_PASSWORD>'
 )
 ```
 
@@ -49,6 +51,8 @@ Replace the following values with your configuration:
 `<HOST_NAME>`: The hostname from your FQDN. For example, `server` from `server.domain.com`.
 
 `<DOMAIN>`: The top-level domain (TLD) for your FQDN. For example, `domain.com` from `server.domain.com`.
+
+`<CERTBOT>`: Set to `snap` or `apt` to install certbot, which requests a Let’s Encrypt certificate for your FQDN. Leave it empty to skip certbot and use a self-signed certificate.
 
 `<TIME_ZONE>`: Your timezone as represented in `/usr/share/zoneinfo`. If you leave this as an empty string, UTC time will be used.
 
@@ -63,6 +67,8 @@ Replace the following values with your configuration:
 ```{include} /reuse/landscape-ppa-name-description.md
 ```
 
+`<DEBARCHIVE_DB_PASSWORD>`: The password for the debarchive database user. Replace the default value with your own.
+
 ### Apply variables to cloud-init
 
 Populate the cloud-init configuration file with your variables:
@@ -76,7 +82,7 @@ for VALUE in "${!VARIABLES[@]}"; do sed -i "s|{% set $VALUE = '.*' %}|{% set $VA
 Install or update LXD to the latest stable version:
 
 ```bash
-snap list lxd &> /dev/null && sudo snap refresh lxd --channel latest/stable || sudo snap install lxd --channel latest/stable
+snap list lxd &> /dev/null && sudo snap refresh lxd --channel 6/stable || sudo snap install lxd --channel 6/stable
 ```
 
 This command checks if the LXD snap is installed. If it’s already installed, this command updates it to the latest version. If it’s not installed, this command installs the latest version.
@@ -105,7 +111,7 @@ lxc network set lxdbr0 bridge.mtu=$(ip link show $INTERFACE | awk '/mtu/ {print 
 
 ## Deploy Landscape with cloud-init
 
-cloud-init will automatically deploy Landscape and configure port forwarding for ports 80, 443, and 6554 to make the instance accessible.
+cloud-init deploys Landscape automatically. You then configure port forwarding for ports 80, 443, and 6554 to make the instance accessible.
 
 **Step 1:** Install Landscape Quickstart inside a LXD container using `cloud-init.yaml`. This command installs Landscape on Ubuntu 24.04 LTS.
 

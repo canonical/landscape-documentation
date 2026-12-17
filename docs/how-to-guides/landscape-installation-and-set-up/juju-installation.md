@@ -18,7 +18,7 @@ For detailed instructions on deploying Landscape with Juju in a high-availabilit
 [Install Juju](https://canonical.com/juju/docs/juju-cli/latest/howto/manage-juju/) as a snap with this command:
 
 ```bash
-sudo snap install juju --classic
+sudo snap install juju --classic --channel=3/stable
 ```
 
 To learn more about Juju and to bootstrap a Juju controller, check out their [getting started](https://canonical.com/juju/docs/juju-cli/latest/tutorial/) page.
