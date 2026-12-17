@@ -200,8 +200,8 @@ Provide the invite URL to the user. The user should be able to accept the invita
 
 Landscape Server expects to be able to access the following external resources that likely won’t be available in an offline environment:
 
-* [https://landscape.canonical.com](https://landscape.canonical.com)
-* [https://usn.ubuntu.com/usn-db/database.json.bz2](https://usn.ubuntu.com/usn-db/database.json.bz2)
+* `https://landscape.canonical.com`
+* [USN database](https://usn.ubuntu.com/usn-db/database.json.bz2): `https://usn.ubuntu.com/usn-db/database.json.bz2`
 
 Without access to these resources, you may get some errors.
 

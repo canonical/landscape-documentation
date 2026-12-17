@@ -26,7 +26,7 @@ The conceptual information here generally applies across all versions of Landsca
 
 You may want to separate your servers by their role or function. See the following diagram for an example of how this could be configured.
 
-![Role-isolated configuration](https://assets.ubuntu.com/v1/f2e33f10-Role-isolated-repo-mirrors-landscape.png)
+![Role-isolated configuration: a public repository feeds two mirror servers. A separate management server manages the clients, and clients with different profiles get packages from different mirror servers.](/assets/images/tiered-mirrors-role-isolated.png)
 
 In the diagram, there are three separate Landscape Server instances. The management server functions as a global management server that manages the clients, which can also be grouped into different repository profiles that are assigned by the management server. The repository mirror servers are separated from the management server and contain the packages available to the clients based on the clients’ profiles.
 
@@ -59,7 +59,7 @@ In this example, we discuss mirroring the Landscape PPA. Since the PPA is treate
 1. In your Mirror Server web portal, {ref}`create a new distribution <how-to-heading-create-new-repo>`.
 2. Then {ref}`how-to-heading-manage-repos-create-mirror`, with the following additional options:
     * Select **Third-party** as the **Type**
-    * Enter the PPA location under **Mirror URI**. For example, the Landscape Server 24.04 LTS mirror URI is [https://ppa.launchpadcontent.net/landscape/self-hosted-24.04/ubuntu](https://ppa.launchpadcontent.net/landscape/self-hosted-24.04/ubuntu)
+    * Enter the PPA location under **Mirror URI**. For example, the Landscape Server 24.04 LTS mirror URI is `https://ppa.launchpadcontent.net/landscape/self-hosted-24.04/ubuntu`
     * In the **Mirror GPG Key** dropdown menu, select the public key from the PPA that you just imported
 
 #### Step #5: Sync the mirror
@@ -91,7 +91,7 @@ In the **Activities** menu in the sidebar, a new activity named "Apply repositor
 
 You may want completely isolated networks. See the following diagram for an example of how this could be configured.
 
-![Network-isolated configuration](https://assets.ubuntu.com/v1/354e4a2c-Network-isolated-repo-mirrors-landscape%20(1).png)
+![Network-isolated configuration: a public repository feeds a Tier 1 global server, which feeds three Tier 2 network servers. Each Tier 2 server is in its own network and serves its own clients.](/assets/images/tiered-mirrors-network-isolated.png)
 
 In the diagram, there are two layers of Landscape Server instances: Tier 1 and Tier 2. The Tier 1 server acts as a global server that filters packages from the public repositories, and the Tier 2 servers contain the packages that will be distributed to the clients.
 
@@ -128,7 +128,7 @@ If you’re mirroring the Ubuntu repositories, these keys are already known in L
 1. In your Tier 1 Global server web portal, {ref}`create a new distribution <how-to-heading-create-new-repo>`.
 2. Then {ref}`how-to-heading-manage-repos-create-mirror`, with the following additional options:
     * Select the appropriate mirror type. If you’re *not* mirroring an Ubuntu repository, the type is **Third party**. Otherwise, select the appropriate Ubuntu mirror type.
-    * Enter the URL for the repository location under **Mirror URI**. For example, the Landscape Server 24.04 LTS mirror URI is [https://ppa.launchpadcontent.net/landscape/self-hosted-24.04/ubuntu](https://ppa.launchpadcontent.net/landscape/self-hosted-24.04/ubuntu)
+    * Enter the URL for the repository location under **Mirror URI**. For example, the Landscape Server 24.04 LTS mirror URI is `https://ppa.launchpadcontent.net/landscape/self-hosted-24.04/ubuntu`
     * In the **Mirror GPG Key** dropdown menu, select the public key from the public repository that you just imported
     * In the **GPG Key** dropdown, select your private key that you created and imported on the Tier 1 server earlier.
 

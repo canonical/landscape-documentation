@@ -14,7 +14,7 @@ Landscape is used by system administrators, security teams, IT managers, and com
 
 ## In this documentation
 
-|                    |                                                                     |
+| Section            | Pages                                                               |
 |--------------------|---------------------------------------------------------------------|
 | **Getting started** | {ref}`Tutorial <getting-started-with-landscape>` • {ref}`What is Landscape? <what-is-landscape>` |
 | **Deployment** | {ref}`Quickstart installation <how-to-quickstart-installation>` • {ref}`Manual installation <how-to-manual-installation>` • {ref}`Juju installation <how-to-juju-installation>` • {ref}`High availability <how-to-juju-ha-installation>` • {ref}`Cloud providers <how-to-guides-landscape-installation-and-set-up-cloud-index>` • {ref}`Offline environments <how-to-install-airgapped>` |

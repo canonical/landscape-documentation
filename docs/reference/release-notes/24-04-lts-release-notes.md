@@ -17,7 +17,7 @@ myst:
 
 - **New web portal**: Use Landscape’s new, early-access web portal built with Canonical’s [Vanilla Framework](https://vanillaframework.io).
 
-    ![Landscape 24.04 LTS new web portal](https://assets.ubuntu.com/v1/ef0d70d5-24.04LandscapeWebPortal.png)
+    ![Landscape 24.04 LTS new web portal](/assets/images/24-04-web-portal.png)
 
     This portal is available to self-hosted Landscape users. To access it, click **Try the new UI** from the header of the default web portal.
 

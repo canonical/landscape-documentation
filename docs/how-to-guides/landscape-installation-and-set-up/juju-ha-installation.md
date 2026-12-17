@@ -375,6 +375,8 @@ Access Landscape via: `https://landscape.example.com/`
 
 ```{mermaid}
 flowchart TD
+    accTitle: Cross-model high availability deployment
+    accDescr: A client connects to HAProxy over HTTPS in the lbaas Juju model, where a TLS provider supplies the HAProxy certificates. HAProxy routes traffic across models to three Landscape Server units in the landscape-ha Juju model, which connect to PostgreSQL and RabbitMQ Server.
     Client([Client])
     subgraph lbaas[Juju model: lbaas]
         HAProxy["HAProxy<br/>2.8/stable"]
