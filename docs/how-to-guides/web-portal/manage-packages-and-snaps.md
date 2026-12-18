@@ -7,6 +7,8 @@ myst:
 (how-to-web-portal-manage-snaps)=
 # Manage packages and snaps
 
+> See also: {ref}`explanation-software-management`
+
 You can manage packages (Debian) and snaps from the web portal for each managed instance in your Landscape account. You can also use package profiles and remote script execution to apply package management policies across multiple instances.
 
 ## Packages
@@ -56,6 +58,10 @@ To allow the package again later, remove the APT preferences file from target in
 ### Manage packages across multiple instances
 
 You can upgrade, install, uninstall, change the version of, hold, or unhold packages on up to 100 instances at once from the **Instances** page. You can add at most 500 packages per action.
+
+```{note}
+This feature requires Landscape Server 26.10 or later. It's available on self-hosted Landscape and to select Landscape SaaS accounts.
+```
 
 1. On the **Instances** page, select anywhere from 1 to 100 instances.
 2. Click **Deb management** and choose the operation you want. Each operation opens a side panel.
