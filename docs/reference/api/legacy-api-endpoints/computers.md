@@ -298,6 +298,9 @@ The following errors may be raised:
 - `InsufficientLicenses`: Insufficient licenses available to accept new computers.
 - `UnknownComputer`: The provided computers are not known or have been already accepted or rejected.
 - `UnknownAccessGroup`: The access group is not known or the person is not authorized to accept pending computers into the access group.
+- `UnknownHostagentUID`: The pending computer is a WSL child instance whose host machine has not been accepted into the account yet.
+- `WSLFeatureDisabled`: WSL features are disabled for the account.
+- `TooManyWindowsInstances`: Accepting the computer would exceed the account's limit on Windows instances.
 
 ## RejectPendingComputers
 
