@@ -88,6 +88,10 @@ explanation/features/repository-mirroring-2604/ explanation/features/repository-
 
 # Reference
 
+reference/api/legacy-api-endpoints/gpg/ reference/api/legacy-api-endpoints/
+
+reference/api/rest-api-endpoints/gpg-key/ reference/api/rest-api-endpoints/
+
 reference/api/rest-api-endpoints/security_profiles/ reference/api/rest-api-endpoints/usg_profiles/
 
 reference/known-issues/known-issues/ reference/known-issues/
