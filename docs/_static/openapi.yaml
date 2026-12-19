@@ -1199,6 +1199,8 @@ components:
                          were unreachable in the [BatchGetOperationsResponse.unreachable] field.
             description: The request message for retrieving a batch of long-running operations.
         BatchGetOperationsResponse:
+            required:
+                - operations
             type: object
             properties:
                 operations:
